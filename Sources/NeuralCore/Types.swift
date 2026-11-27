@@ -24,6 +24,7 @@ public struct CommandRecord: Identifiable, Codable, Sendable, Equatable {
     public var category = "unknown"
     public var errorCategory = "unknown"
     public var embedding: [Float] = []
+    public var embeddingVersion: String?
     public var isRemote: Bool { command.range(of: #"(^|[;&|]\s*)\s*(ssh|mosh)\s"#, options: .regularExpression) != nil }
     public init(command: String, directory: String, shell: String = "zsh", started: Date = Date(), duration: Double = 0, exitCode: Int = 0, output: String = "") {
         self.command = command; self.directory = directory; self.shell = shell

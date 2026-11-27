@@ -28,27 +28,32 @@ def main():
     idf=(np.log((1+len(corpus))/(1+df))+1).astype(np.float32)
     metadata={'vocabulary':words,'idf':idf.tolist(),'embeddingDimension':64,'models':{},'corpus':'authored synthetic fixtures; not production validation','seed':42}
     arrays={}; reports={}
+    metadata['training']={'epochs':2400,'learningRate':2.0,'l2':0.0001,'classBalanced':True,'thresholdTargetAcceptedAccuracy':0.9}
+    metadata['trainingFingerprint']=hashlib.sha256(json.dumps(train+kb,sort_keys=True).encode()).hexdigest()
     for kind in KINDS:
         rows=read(kind,'train'); labels=sorted({r['label'] for r in rows})
         X=np.stack([vector(r['text'],vocab,idf) for r in rows]); y=np.array([labels.index(r['label']) for r in rows])
         W=np.zeros((len(labels),len(words)),dtype=np.float32); b=np.zeros(len(labels),dtype=np.float32)
-        for epoch in range(1800):
+        counts=np.bincount(y,minlength=len(labels))
+        sample_weight=(len(y)/(len(labels)*counts[y])).astype(np.float32)
+        for epoch in range(2400):
             z=X@W.T+b; z-=z.max(1,keepdims=True)
             p=np.exp(z); p/=p.sum(1,keepdims=True); p[np.arange(len(y)),y]-=1
-            W-=np.float32(1.2)*(p.T@X/len(y)+0.0003*W)
-            b-=np.float32(1.2)*p.mean(0)
+            p*=sample_weight[:,None]
+            W-=np.float32(2.0)*(p.T@X/len(y)+0.0001*W)
+            b-=np.float32(2.0)*p.mean(0)
         # Select abstention threshold on validation only; never tune on test.
         def metrics(split,threshold):
             rows=read(kind,split); x=np.stack([vector(r['text'],vocab,idf) for r in rows]); z=x@W.T+b; z-=z.max(1,keepdims=True); p=np.exp(z); p/=p.sum(1,keepdims=True)
-            pred=p.argmax(1); conf=p.max(1); gold=np.array([labels.index(r['label']) for r in rows]); accepted=conf>=threshold
+            pred=p.argmax(1); conf=p.max(1); gold=np.array([labels.index(r['label']) for r in rows]); accepted=(conf>=threshold)&(pred!=labels.index('unknown'))
             return dict(count=len(rows),accuracy=float((pred==gold).mean()),coverage=float(accepted.mean()),acceptedAccuracy=float((pred[accepted]==gold[accepted]).mean()) if accepted.any() else None, predictions=[dict(text=r['text'],gold=r['label'],predicted=labels[int(i)] if c>=threshold else 'unknown',confidence=float(c)) for r,i,c in zip(rows,pred,conf)])
-        candidates=[0.35,0.45,0.55,0.65]
-        # Favor coverage among thresholds with >= 80% accepted validation accuracy.
-        viable=[t for t in candidates if (metrics('validation',t)['acceptedAccuracy'] or 0)>=0.8]
-        threshold=min(viable) if viable else 0.65
+        candidates=[0.25,0.35,0.45,0.55,0.65,0.75,0.85]
+        # Favor coverage among thresholds with >= 90% accepted validation accuracy.
+        viable=[t for t in candidates if (metrics('validation',t)['acceptedAccuracy'] or 0)>=0.9]
+        threshold=min(viable) if viable else 0.85
         metadata['models'][kind]={'labels':labels,'threshold':threshold,'dimension':len(words)}
         arrays[kind+'_W']=W; arrays[kind+'_b']=b
-        reports[kind]={'validation':metrics('validation',threshold),'test':metrics('test',threshold),'threshold':threshold,'trainingCount':len(rows)}
+        reports[kind]={'validation':metrics('validation',threshold),'threshold':threshold,'trainingCount':len(rows)}
     # LSA on grouped training concepts joins bilingual synonyms without test sentences.
     groups=[]
     for kind in KINDS:
@@ -63,9 +68,9 @@ def main():
     for row in projection:
         if row[np.abs(row).argmax()]<0: row*=-1
     arrays['embedding_W']=projection
-    metadata['modelVersion']=hashlib.sha256(json.dumps(metadata,sort_keys=True).encode()+projection.tobytes()).hexdigest()[:16]
+    metadata['modelVersion']=hashlib.sha256(json.dumps(metadata,sort_keys=True).encode()+b''.join(arrays[k].tobytes() for k in sorted(arrays))).hexdigest()[:16]
     (OUT/'metadata.json').write_text(json.dumps(metadata,ensure_ascii=False))
     np.savez(HERE/'weights.npz',**arrays)
     (HERE/'evaluation.json').write_text(json.dumps(reports,ensure_ascii=False,indent=2))
-    print(json.dumps({k:{s:{m:v for m,v in reports[k][s].items() if m!='predictions'} for s in ['validation','test']} for k in KINDS},indent=2))
+    print(json.dumps({k:{s:{m:v for m,v in reports[k][s].items() if m!='predictions'} for s in ['validation']} for k in KINDS},indent=2))
 if __name__=='__main__': main()

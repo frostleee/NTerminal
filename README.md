@@ -1,5 +1,9 @@
 # Neural Terminal
 
+[![CI](https://img.shields.io/github/actions/workflow/status/frostleee/NTerminal/ci.yml?branch=main&label=CI&logo=github)](https://github.com/frostleee/NTerminal/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/frostleee/NTerminal?color=blue)](https://github.com/frostleee/NTerminal/releases/latest)
+[![License: MIT](https://img.shields.io/github/license/frostleee/NTerminal?color=blue)](https://github.com/frostleee/NTerminal/blob/main/LICENSE)
+
 **Offline error assistance inside the standard macOS Terminal.app.**
 
 [Русская инструкция](README.ru.md) · [Architecture](ARCHITECTURE.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
@@ -13,7 +17,7 @@ The interface is English. Models and synthetic training data are included. Swift
 - Zsh and Bash command lifecycle, exit status and bounded error-output capture.
 - Inline cards with likely causes, diagnostic commands, deterministic risk and source links.
 - Local command/error/intent/risk classifiers and learned embeddings, with honest Unknown/Unavailable states.
-- 105 authored knowledge entries for Git, Docker, Kubernetes, Node.js, Python, Go, Rust, PHP and system errors.
+- 149 authored knowledge entries for Git, Docker, Kubernetes, Node.js, Python, Go, Rust, PHP, SQL, Bash, POSIX sh and system errors.
 - Go compiler cards extract mismatched types, undefined names, unused declarations/imports and syntax details from the first source diagnostic, including its file and line. This is deterministic output parsing, not source-code generation; source files are not read or edited.
 - Explicit copy/explain commands, natural-language templates and semantic history in SQLite.
 - Private/no-history/no-ai modes; selectable Core ML compute configuration and measured model metrics.
@@ -44,7 +48,7 @@ If the tools are missing, install Xcode or compatible Apple developer tools and 
 
 ## Quick start from source
 
-Clone the repository and build version 0.0.1:
+Clone the repository and build version 0.1.0:
 
 ```sh
 git clone https://github.com/frostleee/NTerminal.git
@@ -260,6 +264,7 @@ CPU-only is the default based on the recorded compact-model measurements. `MLCom
 
 - [Model definitions and evaluation](ML_MODELS.md)
 - [Training and conversion](Tools/ModelTraining/README.md)
+- [Go/PHP/SQL/Bash/SH quality report](Tools/ModelTraining/QUALITY.md)
 - [ANE limitations](NEURAL_ENGINE.md)
 - [Recorded benchmark JSON](Tools/benchmark-results.json) and [environment](Tools/benchmark-environment.json)
 

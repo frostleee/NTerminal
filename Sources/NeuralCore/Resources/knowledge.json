@@ -2480,5 +2480,1029 @@
     "applicability": "Use only for php failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
     "source": "https://getcomposer.org/doc/",
     "version": 1
+  },
+  {
+    "id": "go-011",
+    "category": "runtime-panic",
+    "technology": "go",
+    "patterns": [
+      "invalid memory address or nil pointer dereference"
+    ],
+    "title": "Go nil pointer dereference",
+    "explanation": "A value was dereferenced while its pointer was nil.",
+    "causes": [
+      "A value was dereferenced while its pointer was nil."
+    ],
+    "diagnostics": [],
+    "fixes": [
+      "Trace the first application frame and check the pointer initialization and error return before dereferencing."
+    ],
+    "risk": "read-only",
+    "applicability": "Require matching diagnostic evidence. Advice never executes commands or changes source, databases or shell state.",
+    "source": "https://go.dev/doc/",
+    "version": 1
+  },
+  {
+    "id": "go-012",
+    "category": "runtime-panic",
+    "technology": "go",
+    "patterns": [
+      "index out of range",
+      "slice bounds out of range"
+    ],
+    "title": "Go bounds panic",
+    "explanation": "An index or slice boundary exceeds the available length or capacity.",
+    "causes": [
+      "An index or slice boundary exceeds the available length or capacity."
+    ],
+    "diagnostics": [],
+    "fixes": [
+      "Check the reported index against len or cap before indexing; fix the boundary condition rather than suppressing the panic."
+    ],
+    "risk": "read-only",
+    "applicability": "Require matching diagnostic evidence. Advice never executes commands or changes source, databases or shell state.",
+    "source": "https://go.dev/doc/",
+    "version": 1
+  },
+  {
+    "id": "go-013",
+    "category": "runtime-panic",
+    "technology": "go",
+    "patterns": [
+      "send on closed channel",
+      "close of closed channel"
+    ],
+    "title": "Go channel lifecycle panic",
+    "explanation": "A channel operation conflicts with its closed state.",
+    "causes": [
+      "A channel operation conflicts with its closed state."
+    ],
+    "diagnostics": [],
+    "fixes": [
+      "Assign one clear owner for closing the channel and coordinate senders before closing it."
+    ],
+    "risk": "read-only",
+    "applicability": "Require matching diagnostic evidence. Advice never executes commands or changes source, databases or shell state.",
+    "source": "https://go.dev/doc/",
+    "version": 1
+  },
+  {
+    "id": "go-014",
+    "category": "runtime-panic",
+    "technology": "go",
+    "patterns": [
+      "assignment to entry in nil map"
+    ],
+    "title": "Go nil map assignment",
+    "explanation": "A map is nil when code tries to insert an entry.",
+    "causes": [
+      "A map is nil when code tries to insert an entry."
+    ],
+    "diagnostics": [],
+    "fixes": [
+      "Initialize the map with make or a map literal before writing to it."
+    ],
+    "risk": "read-only",
+    "applicability": "Require matching diagnostic evidence. Advice never executes commands or changes source, databases or shell state.",
+    "source": "https://go.dev/doc/",
+    "version": 1
+  },
+  {
+    "id": "go-015",
+    "category": "runtime-panic",
+    "technology": "go",
+    "patterns": [
+      "all goroutines are asleep - deadlock"
+    ],
+    "title": "Go goroutine deadlock",
+    "explanation": "No goroutine can make progress on the pending synchronization operations.",
+    "causes": [
+      "No goroutine can make progress on the pending synchronization operations."
+    ],
+    "diagnostics": [],
+    "fixes": [
+      "Inspect blocked channel sends/receives and lock ordering in the stack trace; ensure another goroutine can unblock each wait."
+    ],
+    "risk": "read-only",
+    "applicability": "Require matching diagnostic evidence. Advice never executes commands or changes source, databases or shell state.",
+    "source": "https://go.dev/doc/",
+    "version": 1
+  },
+  {
+    "id": "go-016",
+    "category": "runtime-panic",
+    "technology": "go",
+    "patterns": [
+      "concurrent map iteration and map write",
+      "concurrent map writes"
+    ],
+    "title": "Go concurrent map access",
+    "explanation": "Concurrent map access includes an unsynchronized write.",
+    "causes": [
+      "Concurrent map access includes an unsynchronized write."
+    ],
+    "diagnostics": [],
+    "fixes": [
+      "Protect shared map accesses with the same synchronization strategy or change ownership; inspect the conflicting goroutines."
+    ],
+    "risk": "read-only",
+    "applicability": "Require matching diagnostic evidence. Advice never executes commands or changes source, databases or shell state.",
+    "source": "https://go.dev/doc/",
+    "version": 1
+  },
+  {
+    "id": "go-017",
+    "category": "data-race",
+    "technology": "go",
+    "patterns": [
+      "WARNING: DATA RACE",
+      "data race(s)"
+    ],
+    "title": "Go data race",
+    "explanation": "The race detector observed unsynchronized conflicting accesses.",
+    "causes": [
+      "The race detector observed unsynchronized conflicting accesses."
+    ],
+    "diagnostics": [],
+    "fixes": [
+      "Compare the two access stacks and synchronize the shared value. A deliberate go test -race run executes project tests; review it before running."
+    ],
+    "risk": "read-only",
+    "applicability": "Require matching diagnostic evidence. Advice never executes commands or changes source, databases or shell state.",
+    "source": "https://go.dev/doc/",
+    "version": 1
+  },
+  {
+    "id": "go-018",
+    "category": "runtime-panic",
+    "technology": "go",
+    "patterns": [
+      "panic: interface conversion:"
+    ],
+    "title": "Go interface conversion panic",
+    "explanation": "A runtime type assertion does not match the dynamic value or the value is nil.",
+    "causes": [
+      "A runtime type assertion does not match the dynamic value or the value is nil."
+    ],
+    "diagnostics": [],
+    "fixes": [
+      "Check the dynamic type and use the comma-ok form when the asserted type is not guaranteed."
+    ],
+    "risk": "read-only",
+    "applicability": "Require matching diagnostic evidence. Advice never executes commands or changes source, databases or shell state.",
+    "source": "https://go.dev/doc/",
+    "version": 1
+  },
+  {
+    "id": "go-019",
+    "category": "unused-code",
+    "technology": "go",
+    "patterns": [
+      "declared and not used",
+      "imported and not used"
+    ],
+    "title": "Go unused declaration",
+    "explanation": "The compiler rejects an unused local variable or import.",
+    "causes": [
+      "The compiler rejects an unused local variable or import."
+    ],
+    "diagnostics": [],
+    "fixes": [
+      "Use the declared name or remove an unnecessary declaration; do not add placeholder uses to hide a mistake."
+    ],
+    "risk": "read-only",
+    "applicability": "Require matching diagnostic evidence. Advice never executes commands or changes source, databases or shell state.",
+    "source": "https://go.dev/doc/",
+    "version": 1
+  },
+  {
+    "id": "go-020",
+    "category": "test-failure",
+    "technology": "go",
+    "patterns": [
+      "--- FAIL:"
+    ],
+    "title": "Go test assertion failed",
+    "explanation": "A named Go test failed; its first assertion or setup message identifies the immediate issue.",
+    "causes": [
+      "A named Go test failed; its first assertion or setup message identifies the immediate issue."
+    ],
+    "diagnostics": [],
+    "fixes": [
+      "Inspect the first failing test and its expected/actual values before changing the implementation or fixture."
+    ],
+    "risk": "read-only",
+    "applicability": "Require matching diagnostic evidence. Advice never executes commands or changes source, databases or shell state.",
+    "source": "https://go.dev/doc/",
+    "version": 1
+  },
+  {
+    "id": "php-006",
+    "category": "type-mismatch",
+    "technology": "php",
+    "patterns": [
+      "Uncaught TypeError:",
+      "must be of type",
+      "Return value must be of type",
+      "Cannot assign"
+    ],
+    "title": "PHP type mismatch",
+    "explanation": "A function argument, return value or typed property has an incompatible type.",
+    "causes": [
+      "A function argument, return value or typed property has an incompatible type."
+    ],
+    "diagnostics": [],
+    "fixes": [
+      "Compare the declared and actual types at the reported location; validate or convert the input intentionally rather than disabling type checks."
+    ],
+    "risk": "read-only",
+    "applicability": "Require matching diagnostic evidence. Advice never executes commands or changes source, databases or shell state.",
+    "source": "https://www.php.net/manual/en/language.errors.basics.php",
+    "version": 1
+  },
+  {
+    "id": "php-007",
+    "category": "undefined-symbol",
+    "technology": "php",
+    "patterns": [
+      "Call to undefined function"
+    ],
+    "title": "PHP undefined function",
+    "explanation": "The called function is unavailable in the active namespace or runtime.",
+    "causes": [
+      "The called function is unavailable in the active namespace or runtime."
+    ],
+    "diagnostics": [],
+    "fixes": [
+      "Check spelling, namespace imports, autoloading and the required extension before changing the call."
+    ],
+    "risk": "read-only",
+    "applicability": "Require matching diagnostic evidence. Advice never executes commands or changes source, databases or shell state.",
+    "source": "https://www.php.net/manual/en/language.errors.basics.php",
+    "version": 1
+  },
+  {
+    "id": "php-008",
+    "category": "undefined-symbol",
+    "technology": "php",
+    "patterns": [
+      "Class \"",
+      "Interface \""
+    ],
+    "title": "PHP class or interface missing",
+    "explanation": "The named class or interface could not be resolved.",
+    "causes": [
+      "The named class or interface could not be resolved."
+    ],
+    "diagnostics": [],
+    "fixes": [
+      "Check its namespace, class name and reviewed Composer autoload configuration; verify dependency installation in this project."
+    ],
+    "risk": "read-only",
+    "applicability": "Require matching diagnostic evidence. Advice never executes commands or changes source, databases or shell state.",
+    "source": "https://www.php.net/manual/en/language.errors.basics.php",
+    "version": 1
+  },
+  {
+    "id": "php-009",
+    "category": "undefined-symbol",
+    "technology": "php",
+    "patterns": [
+      "Undefined variable",
+      "Undefined array key",
+      "Undefined property"
+    ],
+    "title": "PHP undefined variable or key",
+    "explanation": "The variable, array key or object property was not initialized or is absent.",
+    "causes": [
+      "The variable, array key or object property was not initialized or is absent."
+    ],
+    "diagnostics": [],
+    "fixes": [
+      "Validate the input and initialize the value in the correct scope; use an explicit default only when absence is valid."
+    ],
+    "risk": "read-only",
+    "applicability": "Require matching diagnostic evidence. Advice never executes commands or changes source, databases or shell state.",
+    "source": "https://www.php.net/manual/en/language.errors.basics.php",
+    "version": 1
+  },
+  {
+    "id": "php-010",
+    "category": "undefined-symbol",
+    "technology": "php",
+    "patterns": [
+      "Call to undefined method",
+      "Undefined constant"
+    ],
+    "title": "PHP undefined method or constant",
+    "explanation": "The method or constant does not exist in the active code or dependency version.",
+    "causes": [
+      "The method or constant does not exist in the active code or dependency version."
+    ],
+    "diagnostics": [],
+    "fixes": [
+      "Check the receiver type, spelling, namespace and installed API version."
+    ],
+    "risk": "read-only",
+    "applicability": "Require matching diagnostic evidence. Advice never executes commands or changes source, databases or shell state.",
+    "source": "https://www.php.net/manual/en/language.errors.basics.php",
+    "version": 1
+  },
+  {
+    "id": "php-011",
+    "category": "file-not-found",
+    "technology": "php",
+    "patterns": [
+      "Failed opening required",
+      "Failed to open stream: No such file"
+    ],
+    "title": "PHP required file missing",
+    "explanation": "A required file cannot be opened at the resolved path.",
+    "causes": [
+      "A required file cannot be opened at the resolved path."
+    ],
+    "diagnostics": [],
+    "fixes": [
+      "Check the exact path and dependency installation; use a path anchored to the intended project directory."
+    ],
+    "risk": "read-only",
+    "applicability": "Require matching diagnostic evidence. Advice never executes commands or changes source, databases or shell state.",
+    "source": "https://www.php.net/manual/en/language.errors.basics.php",
+    "version": 1
+  },
+  {
+    "id": "php-012",
+    "category": "dependency",
+    "technology": "php",
+    "patterns": [
+      "Unable to load dynamic library",
+      "Module \""
+    ],
+    "title": "PHP startup extension failure",
+    "explanation": "An extension failed to load or was loaded more than once.",
+    "causes": [
+      "An extension failed to load or was loaded more than once."
+    ],
+    "diagnostics": [],
+    "fixes": [
+      "Inspect the active PHP configuration and extension directory; enable only the intended compatible extension once."
+    ],
+    "risk": "read-only",
+    "applicability": "Require matching diagnostic evidence. Advice never executes commands or changes source, databases or shell state.",
+    "source": "https://www.php.net/manual/en/language.errors.basics.php",
+    "version": 1
+  },
+  {
+    "id": "php-013",
+    "category": "runtime-panic",
+    "technology": "php",
+    "patterns": [
+      "Uncaught RuntimeException",
+      "Uncaught Exception:",
+      "Uncaught ValueError:"
+    ],
+    "title": "PHP uncaught exception",
+    "explanation": "An exception or invalid argument was not handled on this execution path.",
+    "causes": [
+      "An exception or invalid argument was not handled on this execution path."
+    ],
+    "diagnostics": [],
+    "fixes": [
+      "Inspect the first application frame and validate the triggering input; handle only exceptions the application can recover from."
+    ],
+    "risk": "read-only",
+    "applicability": "Require matching diagnostic evidence. Advice never executes commands or changes source, databases or shell state.",
+    "source": "https://www.php.net/manual/en/language.errors.basics.php",
+    "version": 1
+  },
+  {
+    "id": "php-014",
+    "category": "test-failure",
+    "technology": "php",
+    "patterns": [
+      "FAILURES!",
+      "There was 1 failure",
+      "Failed asserting that"
+    ],
+    "title": "PHPUnit test failure",
+    "explanation": "A PHPUnit assertion or fixture failed.",
+    "causes": [
+      "A PHPUnit assertion or fixture failed."
+    ],
+    "diagnostics": [],
+    "fixes": [
+      "Compare the first assertion with the expected behavior and inspect fixture setup; do not change expected values merely to make the test pass."
+    ],
+    "risk": "read-only",
+    "applicability": "Require matching diagnostic evidence. Advice never executes commands or changes source, databases or shell state.",
+    "source": "https://www.php.net/manual/en/language.errors.basics.php",
+    "version": 1
+  },
+  {
+    "id": "sql-001",
+    "category": "constraint-violation",
+    "technology": "sql",
+    "patterns": [
+      "duplicate key value violates unique constraint",
+      "Duplicate entry",
+      "UNIQUE constraint failed",
+      "23505"
+    ],
+    "title": "SQL unique constraint violation",
+    "explanation": "A value duplicates an existing unique key.",
+    "causes": [
+      "A value duplicates an existing unique key."
+    ],
+    "diagnostics": [],
+    "fixes": [
+      "Check the reported key and intended insert/update semantics. Do not drop the constraint or delete rows merely to bypass the error."
+    ],
+    "risk": "read-only",
+    "applicability": "Require matching diagnostic evidence. Advice never executes commands or changes source, databases or shell state.",
+    "source": "https://www.postgresql.org/docs/current/errcodes-appendix.html",
+    "version": 1
+  },
+  {
+    "id": "sql-002",
+    "category": "constraint-violation",
+    "technology": "sql",
+    "patterns": [
+      "violates foreign key constraint",
+      "foreign key constraint fails",
+      "FOREIGN KEY constraint failed",
+      "23503"
+    ],
+    "title": "SQL foreign key violation",
+    "explanation": "A child row references a missing parent, or a parent change would orphan children.",
+    "causes": [
+      "A child row references a missing parent, or a parent change would orphan children."
+    ],
+    "diagnostics": [],
+    "fixes": [
+      "Verify the referenced key, migration order and transaction boundaries; preserve referential integrity."
+    ],
+    "risk": "read-only",
+    "applicability": "Require matching diagnostic evidence. Advice never executes commands or changes source, databases or shell state.",
+    "source": "https://www.postgresql.org/docs/current/errcodes-appendix.html",
+    "version": 1
+  },
+  {
+    "id": "sql-003",
+    "category": "constraint-violation",
+    "technology": "sql",
+    "patterns": [
+      "violates not-null constraint",
+      "NOT NULL constraint failed",
+      "cannot be null",
+      "23502"
+    ],
+    "title": "SQL NOT NULL violation",
+    "explanation": "A required column received NULL or was omitted without a default.",
+    "causes": [
+      "A required column received NULL or was omitted without a default."
+    ],
+    "diagnostics": [],
+    "fixes": [
+      "Supply the required value or review the schema/default deliberately; do not disable the constraint as a shortcut."
+    ],
+    "risk": "read-only",
+    "applicability": "Require matching diagnostic evidence. Advice never executes commands or changes source, databases or shell state.",
+    "source": "https://www.postgresql.org/docs/current/errcodes-appendix.html",
+    "version": 1
+  },
+  {
+    "id": "sql-004",
+    "category": "constraint-violation",
+    "technology": "sql",
+    "patterns": [
+      "violates check constraint",
+      "CHECK constraint failed",
+      "23514"
+    ],
+    "title": "SQL CHECK constraint violation",
+    "explanation": "A row does not satisfy a declared CHECK expression.",
+    "causes": [
+      "A row does not satisfy a declared CHECK expression."
+    ],
+    "diagnostics": [],
+    "fixes": [
+      "Compare the input with the named check condition and correct the data or reviewed business rule."
+    ],
+    "risk": "read-only",
+    "applicability": "Require matching diagnostic evidence. Advice never executes commands or changes source, databases or shell state.",
+    "source": "https://www.postgresql.org/docs/current/errcodes-appendix.html",
+    "version": 1
+  },
+  {
+    "id": "sql-005",
+    "category": "constraint-violation",
+    "technology": "sql",
+    "patterns": [
+      "violates exclusion constraint",
+      "23P01"
+    ],
+    "title": "SQL exclusion constraint violation",
+    "explanation": "The new row conflicts with an existing row under an exclusion constraint.",
+    "causes": [
+      "The new row conflicts with an existing row under an exclusion constraint."
+    ],
+    "diagnostics": [],
+    "fixes": [
+      "Inspect the conflicting range or key and the intended scheduling/overlap rule before retrying."
+    ],
+    "risk": "read-only",
+    "applicability": "Require matching diagnostic evidence. Advice never executes commands or changes source, databases or shell state.",
+    "source": "https://www.postgresql.org/docs/current/errcodes-appendix.html",
+    "version": 1
+  },
+  {
+    "id": "sql-006",
+    "category": "syntax",
+    "technology": "sql",
+    "patterns": [
+      "syntax error at or near",
+      "SQL syntax",
+      "syntax error at end",
+      "unterminated quoted string",
+      "near \"",
+      "42601",
+      "1064 (42000)"
+    ],
+    "title": "SQL syntax error",
+    "explanation": "The database parser rejected the statement.",
+    "causes": [
+      "The database parser rejected the statement."
+    ],
+    "diagnostics": [],
+    "fixes": [
+      "Check the indicated token, quoting, separators and SQL dialect. Do not execute a rewritten statement without reviewing its effects."
+    ],
+    "risk": "read-only",
+    "applicability": "Require matching diagnostic evidence. Advice never executes commands or changes source, databases or shell state.",
+    "source": "https://www.postgresql.org/docs/current/errcodes-appendix.html",
+    "version": 1
+  },
+  {
+    "id": "sql-007",
+    "category": "undefined-symbol",
+    "technology": "sql",
+    "patterns": [
+      "relation \"",
+      "no such table",
+      "42P01",
+      "1146 (42S02)"
+    ],
+    "title": "SQL table or relation missing",
+    "explanation": "The named table or relation is absent from the selected database/schema.",
+    "causes": [
+      "The named table or relation is absent from the selected database/schema."
+    ],
+    "diagnostics": [],
+    "fixes": [
+      "Verify the database, schema/search path, identifier case and migration state; do not create an empty replacement table blindly."
+    ],
+    "risk": "read-only",
+    "applicability": "Require matching diagnostic evidence. Advice never executes commands or changes source, databases or shell state.",
+    "source": "https://www.postgresql.org/docs/current/errcodes-appendix.html",
+    "version": 1
+  },
+  {
+    "id": "sql-008",
+    "category": "undefined-symbol",
+    "technology": "sql",
+    "patterns": [
+      "column \"",
+      "Unknown column",
+      "no such column",
+      "42703",
+      "1054 (42S22)"
+    ],
+    "title": "SQL column missing",
+    "explanation": "The referenced column is unavailable in the selected relation or alias.",
+    "causes": [
+      "The referenced column is unavailable in the selected relation or alias."
+    ],
+    "diagnostics": [],
+    "fixes": [
+      "Check column spelling, aliases, quoting and the applied schema version."
+    ],
+    "risk": "read-only",
+    "applicability": "Require matching diagnostic evidence. Advice never executes commands or changes source, databases or shell state.",
+    "source": "https://www.postgresql.org/docs/current/errcodes-appendix.html",
+    "version": 1
+  },
+  {
+    "id": "sql-009",
+    "category": "undefined-symbol",
+    "technology": "sql",
+    "patterns": [
+      "function ",
+      "PROCEDURE ",
+      "schema \"",
+      "no such function"
+    ],
+    "title": "SQL function or schema missing",
+    "explanation": "A referenced function, procedure or schema cannot be resolved.",
+    "causes": [
+      "A referenced function, procedure or schema cannot be resolved."
+    ],
+    "diagnostics": [],
+    "fixes": [
+      "Check the selected schema, argument types, installed extensions and migration state."
+    ],
+    "risk": "read-only",
+    "applicability": "Require matching diagnostic evidence. Advice never executes commands or changes source, databases or shell state.",
+    "source": "https://www.postgresql.org/docs/current/errcodes-appendix.html",
+    "version": 1
+  },
+  {
+    "id": "sql-010",
+    "category": "transaction",
+    "technology": "sql",
+    "patterns": [
+      "deadlock detected",
+      "Deadlock found",
+      "40P01",
+      "1213 (40001)"
+    ],
+    "title": "SQL deadlock",
+    "explanation": "Transactions are waiting on locks held by each other.",
+    "causes": [
+      "Transactions are waiting on locks held by each other."
+    ],
+    "diagnostics": [],
+    "fixes": [
+      "Review the conflicting statements and acquire locks in a consistent order. Retry the complete transaction only when the application makes that retry safe."
+    ],
+    "risk": "read-only",
+    "applicability": "Require matching diagnostic evidence. Advice never executes commands or changes source, databases or shell state.",
+    "source": "https://www.postgresql.org/docs/current/errcodes-appendix.html",
+    "version": 1
+  },
+  {
+    "id": "sql-011",
+    "category": "transaction",
+    "technology": "sql",
+    "patterns": [
+      "could not serialize access",
+      "40001"
+    ],
+    "title": "SQL serialization failure",
+    "explanation": "Concurrent transactions could not be serialized safely.",
+    "causes": [
+      "Concurrent transactions could not be serialized safely."
+    ],
+    "diagnostics": [],
+    "fixes": [
+      "Review transaction isolation and retry the entire transaction with bounded backoff only if its effects are safe to repeat."
+    ],
+    "risk": "read-only",
+    "applicability": "Require matching diagnostic evidence. Advice never executes commands or changes source, databases or shell state.",
+    "source": "https://www.postgresql.org/docs/current/errcodes-appendix.html",
+    "version": 1
+  },
+  {
+    "id": "sql-012",
+    "category": "transaction",
+    "technology": "sql",
+    "patterns": [
+      "current transaction is aborted",
+      "25P02"
+    ],
+    "title": "SQL aborted transaction",
+    "explanation": "An earlier statement failed and the current transaction cannot continue normally.",
+    "causes": [
+      "An earlier statement failed and the current transaction cannot continue normally."
+    ],
+    "diagnostics": [],
+    "fixes": [
+      "Find the first statement error. Deliberately roll back the failed transaction before starting a corrected one; pending work may be discarded."
+    ],
+    "risk": "read-only",
+    "applicability": "Require matching diagnostic evidence. Advice never executes commands or changes source, databases or shell state.",
+    "source": "https://www.postgresql.org/docs/current/errcodes-appendix.html",
+    "version": 1
+  },
+  {
+    "id": "sql-013",
+    "category": "transaction",
+    "technology": "sql",
+    "patterns": [
+      "Lock wait timeout exceeded",
+      "database is locked",
+      "database table is locked",
+      "due to lock timeout",
+      "due to statement timeout",
+      "SQLITE_BUSY"
+    ],
+    "title": "SQL lock or statement timeout",
+    "explanation": "A lock wait or statement exceeded its allowed time.",
+    "causes": [
+      "A lock wait or statement exceeded its allowed time."
+    ],
+    "diagnostics": [],
+    "fixes": [
+      "Inspect the blocking workload and transaction duration; avoid killing sessions or increasing timeouts without understanding the cause."
+    ],
+    "risk": "read-only",
+    "applicability": "Require matching diagnostic evidence. Advice never executes commands or changes source, databases or shell state.",
+    "source": "https://www.postgresql.org/docs/current/errcodes-appendix.html",
+    "version": 1
+  },
+  {
+    "id": "sql-014",
+    "category": "authentication",
+    "technology": "sql",
+    "patterns": [
+      "password authentication failed",
+      "Access denied for user",
+      "authentication failed",
+      "no pg_hba.conf entry",
+      "no password supplied",
+      "role \""
+    ],
+    "title": "SQL authentication failed",
+    "explanation": "The server rejected authentication or has no matching login rule.",
+    "causes": [
+      "The server rejected authentication or has no matching login rule."
+    ],
+    "diagnostics": [],
+    "fixes": [
+      "Verify the intended account, endpoint and approved credential mechanism without printing passwords or connection secrets."
+    ],
+    "risk": "read-only",
+    "applicability": "Require matching diagnostic evidence. Advice never executes commands or changes source, databases or shell state.",
+    "source": "https://www.postgresql.org/docs/current/errcodes-appendix.html",
+    "version": 1
+  },
+  {
+    "id": "sql-015",
+    "category": "permission",
+    "technology": "sql",
+    "patterns": [
+      "permission denied",
+      "command denied to user",
+      "must be owner",
+      "readonly database",
+      "read-only transaction",
+      "need the CREATE privilege"
+    ],
+    "title": "SQL privilege or read-only restriction",
+    "explanation": "The account or current transaction cannot perform this operation.",
+    "causes": [
+      "The account or current transaction cannot perform this operation."
+    ],
+    "diagnostics": [],
+    "fixes": [
+      "Confirm the intended role and transaction mode; request only the necessary privilege rather than granting broad access."
+    ],
+    "risk": "read-only",
+    "applicability": "Require matching diagnostic evidence. Advice never executes commands or changes source, databases or shell state.",
+    "source": "https://www.postgresql.org/docs/current/errcodes-appendix.html",
+    "version": 1
+  },
+  {
+    "id": "sql-016",
+    "category": "type-mismatch",
+    "technology": "sql",
+    "patterns": [
+      "invalid input syntax for type",
+      "is of type",
+      "operator does not exist",
+      "Incorrect integer value",
+      "Incorrect datetime value",
+      "date/time field value out of range",
+      "value too long for type"
+    ],
+    "title": "SQL input type mismatch",
+    "explanation": "An input value, expression or comparison does not satisfy the expected SQL type or range.",
+    "causes": [
+      "An input value, expression or comparison does not satisfy the expected SQL type or range."
+    ],
+    "diagnostics": [],
+    "fixes": [
+      "Validate the input and parameter types. Add a conversion only when it preserves the intended value; check lengths and date formats."
+    ],
+    "risk": "read-only",
+    "applicability": "Require matching diagnostic evidence. Advice never executes commands or changes source, databases or shell state.",
+    "source": "https://www.postgresql.org/docs/current/errcodes-appendix.html",
+    "version": 1
+  },
+  {
+    "id": "sql-017",
+    "category": "connection-refused",
+    "technology": "sql",
+    "patterns": [
+      "could not connect to server",
+      "Connection refused",
+      "server has gone away",
+      "connection to server failed"
+    ],
+    "title": "SQL server connection failed",
+    "explanation": "The configured database connection could not be established or was lost.",
+    "causes": [
+      "The configured database connection could not be established or was lost."
+    ],
+    "diagnostics": [],
+    "fixes": [
+      "Verify the endpoint and service availability without exposing credentials; do not retry writes unless their outcome is known."
+    ],
+    "risk": "read-only",
+    "applicability": "Require matching diagnostic evidence. Advice never executes commands or changes source, databases or shell state.",
+    "source": "https://www.postgresql.org/docs/current/errcodes-appendix.html",
+    "version": 1
+  },
+  {
+    "id": "bash-001",
+    "category": "syntax",
+    "technology": "bash",
+    "patterns": [
+      "syntax error near unexpected token",
+      "syntax error: unexpected end of file",
+      "unexpected EOF"
+    ],
+    "title": "Bash syntax error",
+    "explanation": "Bash could not parse the script.",
+    "causes": [
+      "Bash could not parse the script."
+    ],
+    "diagnostics": [],
+    "fixes": [
+      "Check the indicated token and preceding quotes, if/fi, loops/done and braces. bash -n checks parsing without running the script body."
+    ],
+    "risk": "read-only",
+    "applicability": "Require matching diagnostic evidence. Advice never executes commands or changes source, databases or shell state.",
+    "source": "https://www.gnu.org/software/bash/manual/",
+    "version": 1
+  },
+  {
+    "id": "bash-002",
+    "category": "environment",
+    "technology": "bash",
+    "patterns": [
+      "unbound variable",
+      "parameter null or not set",
+      "parameter not set"
+    ],
+    "title": "Bash required variable unset",
+    "explanation": "A required variable is unset or empty under the active shell options.",
+    "causes": [
+      "A required variable is unset or empty under the active shell options."
+    ],
+    "diagnostics": [],
+    "fixes": [
+      "Initialize the named variable from documented configuration, or add a deliberate default if absence is valid. Do not print all environment values."
+    ],
+    "risk": "read-only",
+    "applicability": "Require matching diagnostic evidence. Advice never executes commands or changes source, databases or shell state.",
+    "source": "https://www.gnu.org/software/bash/manual/",
+    "version": 1
+  },
+  {
+    "id": "bash-003",
+    "category": "command-not-found",
+    "technology": "bash",
+    "patterns": [
+      "command not found"
+    ],
+    "title": "Bash command unavailable",
+    "explanation": "A command or function cannot be resolved in the current shell.",
+    "causes": [
+      "A command or function cannot be resolved in the current shell."
+    ],
+    "diagnostics": [],
+    "fixes": [
+      "Check spelling, PATH, function definitions and the intended interpreter; do not install a similarly named package blindly."
+    ],
+    "risk": "read-only",
+    "applicability": "Require matching diagnostic evidence. Advice never executes commands or changes source, databases or shell state.",
+    "source": "https://www.gnu.org/software/bash/manual/",
+    "version": 1
+  },
+  {
+    "id": "bash-004",
+    "category": "shell-portability",
+    "technology": "bash",
+    "patterns": [
+      "conditional binary operator expected",
+      "conditional unary operator expected",
+      "unary operator expected",
+      "integer expression expected",
+      "too many arguments",
+      "missing `]`",
+      "bad substitution",
+      "bad array subscript",
+      "argument expected",
+      "binary operator expected"
+    ],
+    "title": "Bash expression or expansion error",
+    "explanation": "A test expression or expansion is invalid for its arguments or Bash version.",
+    "causes": [
+      "A test expression or expansion is invalid for its arguments or Bash version."
+    ],
+    "diagnostics": [],
+    "fixes": [
+      "Check quoting, test operators, array indexes and the installed Bash version. macOS may use an older Bash than the project expects."
+    ],
+    "risk": "read-only",
+    "applicability": "Require matching diagnostic evidence. Advice never executes commands or changes source, databases or shell state.",
+    "source": "https://www.gnu.org/software/bash/manual/",
+    "version": 1
+  },
+  {
+    "id": "sh-001",
+    "category": "syntax",
+    "technology": "sh",
+    "patterns": [
+      "Syntax error:",
+      "syntax error near",
+      "unexpected EOF"
+    ],
+    "title": "POSIX sh syntax error",
+    "explanation": "The sh interpreter cannot parse the script using its supported syntax.",
+    "causes": [
+      "The sh interpreter cannot parse the script using its supported syntax."
+    ],
+    "diagnostics": [],
+    "fixes": [
+      "Check quotes, then/fi, do/done and the intended interpreter. sh -n checks parsing without running the script body."
+    ],
+    "risk": "read-only",
+    "applicability": "Require matching diagnostic evidence. Advice never executes commands or changes source, databases or shell state.",
+    "source": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html",
+    "version": 1
+  },
+  {
+    "id": "sh-002",
+    "category": "environment",
+    "technology": "sh",
+    "patterns": [
+      "parameter not set",
+      "parameter null or not set",
+      "unbound variable"
+    ],
+    "title": "POSIX sh required variable unset",
+    "explanation": "A required shell variable is unset or empty.",
+    "causes": [
+      "A required shell variable is unset or empty."
+    ],
+    "diagnostics": [],
+    "fixes": [
+      "Initialize the named variable or use a deliberate POSIX-compatible default when absence is valid; do not dump environment secrets."
+    ],
+    "risk": "read-only",
+    "applicability": "Require matching diagnostic evidence. Advice never executes commands or changes source, databases or shell state.",
+    "source": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html",
+    "version": 1
+  },
+  {
+    "id": "sh-003",
+    "category": "shell-portability",
+    "technology": "sh",
+    "patterns": [
+      "Bad substitution",
+      "[[: not found",
+      "source: not found",
+      "Illegal option -o pipefail",
+      "declare: not found",
+      "typeset: not found",
+      "shopt: not found",
+      "local: not in a function"
+    ],
+    "title": "Bash-specific syntax under sh",
+    "explanation": "The script uses a construct unsupported by this sh implementation.",
+    "causes": [
+      "The script uses a construct unsupported by this sh implementation."
+    ],
+    "diagnostics": [],
+    "fixes": [
+      "Use portable POSIX syntax, or deliberately run the script with its documented Bash interpreter. sh does not guarantee Bash arrays, [[ ]], source or shopt."
+    ],
+    "risk": "read-only",
+    "applicability": "Require matching diagnostic evidence. Advice never executes commands or changes source, databases or shell state.",
+    "source": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html",
+    "version": 1
+  },
+  {
+    "id": "sh-004",
+    "category": "command-not-found",
+    "technology": "sh",
+    "patterns": [
+      ": not found",
+      "command not found"
+    ],
+    "title": "POSIX sh command unavailable",
+    "explanation": "A command or function is unavailable to the sh process.",
+    "causes": [
+      "A command or function is unavailable to the sh process."
+    ],
+    "diagnostics": [],
+    "fixes": [
+      "Check the command spelling, PATH and function definitions in the intended shell. A Bash-only builtin may require a portability fix."
+    ],
+    "risk": "read-only",
+    "applicability": "Require matching diagnostic evidence. Advice never executes commands or changes source, databases or shell state.",
+    "source": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html",
+    "version": 1
   }
 ]

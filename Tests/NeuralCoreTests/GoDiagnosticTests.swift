@@ -32,9 +32,9 @@ final class GoDiagnosticTests: XCTestCase {
     func testUndefinedUnusedAndSyntaxDiagnostics() async throws {
         let cases = [
             ("undefined: unknownValue", "go-003", "`unknownValue` is not defined", "spelling and scope"),
-            ("declared and not used: count", "go-003", "`count` is declared but never used", "remove its declaration"),
-            ("count declared and not used", "go-003", "`count` is declared but never used", "remove its declaration"),
-            ("\"fmt\" imported and not used", "go-003", "import \"fmt\" is not used", "remove this import"),
+            ("declared and not used: count", "go-019", "`count` is declared but never used", "remove its declaration"),
+            ("count declared and not used", "go-019", "`count` is declared but never used", "remove its declaration"),
+            ("\"fmt\" imported and not used", "go-019", "import \"fmt\" is not used", "remove this import"),
             ("syntax error: unexpected }, expected expression", "go-004", "unexpected }, expected expression", "reported location")
         ]
         for (message, id, detail, fix) in cases {

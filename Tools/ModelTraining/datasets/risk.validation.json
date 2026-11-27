@@ -2,26 +2,26 @@
   {
     "text": "ps -ax",
     "label": "read-only",
-    "group": "risk/read-only/8"
+    "group": "template/85039f5ddd3526c56785"
   },
   {
     "text": "git commit -m change",
     "label": "modification",
-    "group": "risk/modification/8"
+    "group": "template/e808a08d5de9ed50b3d3"
   },
   {
     "text": "docker system prune",
     "label": "destructive",
-    "group": "risk/destructive/8"
+    "group": "template/268a069c3c9f8ac67ed6"
   },
   {
     "text": "sudo mkdir path",
     "label": "elevated",
-    "group": "risk/elevated/8"
+    "group": "template/03b82c5856c353da9a4e"
   },
   {
     "text": "ssh host command",
     "label": "unknown",
-    "group": "risk/unknown/8"
+    "group": "template/c50377c687a61681b7e8"
   }
 ]

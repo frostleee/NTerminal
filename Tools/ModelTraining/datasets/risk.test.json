@@ -2,26 +2,26 @@
   {
     "text": "du -sh .",
     "label": "read-only",
-    "group": "risk/read-only/9"
+    "group": "template/c374a2053286a3ff3018"
   },
   {
     "text": "pnpm add vite",
     "label": "modification",
-    "group": "risk/modification/9"
+    "group": "template/8f201777c8d018c3dcf0"
   },
   {
     "text": "rm important.txt",
     "label": "destructive",
-    "group": "risk/destructive/9"
+    "group": "template/8578f1c61d177fd01049"
   },
   {
     "text": "sudo diskutil list",
     "label": "elevated",
-    "group": "risk/elevated/9"
+    "group": "template/e42f0d41d0f2ec4dddab"
   },
   {
     "text": "env tool",
     "label": "unknown",
-    "group": "risk/unknown/9"
+    "group": "template/b4fa85316114511a341c"
   }
 ]

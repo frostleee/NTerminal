@@ -25,15 +25,15 @@ public actor KnowledgeBase {
         let lower=query.lowercased()
         let vector = try? await provider?.embedding(query)
         var ranked: [(Double,KnowledgeEntry)] = []
-        let executable = SecurityEngine.tokens(record.command)?.first.map { URL(fileURLWithPath:$0).lastPathComponent } ?? ""
-        let aliases = ["npm":"node","pnpm":"node","yarn":"node","bun":"node","node":"node","npx":"node","python":"python","python3":"python","pip":"python","pip3":"python","cargo":"rust","rustc":"rust","kubectl":"kubernetes","helm":"kubernetes","composer":"php","php":"php","git":"git","docker":"docker","go":"go"]
-        let commandTech = aliases[executable] ?? "system"
+        let commandTech = CommandTechnology.primary(record.command)
+        let sqlException = commandTech == "php" && record.output.contains("SQLSTATE[")
         for e in entries {
-            guard e.technology=="system" || e.technology==commandTech else { continue }
+            guard e.technology=="system" || e.technology==commandTech || (sqlException && e.technology=="sql") else { continue }
             try Task.checkCancellation()
             let matches = e.patterns.filter { lower.contains($0.lowercased()) }.count
+            let allocatedPort = e.technology == "system" && e.category == "port-in-use" && lower.contains("port is already allocated")
             // Retrieve only evidence-backed entries. Similarity alone never implies an error diagnosis.
-            guard matches>0 || (category != "unknown" && e.category==category) else { continue }
+            guard matches>0 || allocatedPort else { continue }
             var score = Double(matches)*3 + (e.category==category && category != "unknown" ? 2 : 0)
             if e.technology==commandTech { score+=3 }
             if context.technologies.contains(e.technology) { score+=0.5 }
@@ -45,6 +45,9 @@ public actor KnowledgeBase {
         }
         let matches = ranked.sorted { $0.0 == $1.0 ? $0.1.id<$1.1.id : $0.0>$1.0 }.map(\.1)
         if let specific = GoCompilerDiagnostic.refine(record, entries: entries) {
+            return [specific] + matches.filter { $0.id != specific.id }.prefix(2)
+        }
+        if let specific = LanguageDiagnostic.refine(record, entries: entries) {
             return [specific] + matches.filter { $0.id != specific.id }.prefix(2)
         }
         return Array(matches.prefix(3))
@@ -68,7 +71,10 @@ public actor AnalysisEngine {
         record.category=commandClass?.label ?? "unknown"
         let classification = enabled && record.exitCode != 0 ? (try? await provider.classify(record.output,kind:.error)) ?? Classification() : Classification(backend:enabled ? "No error" : "AI disabled")
         record.errorCategory=classification.label
-        if enabled { record.embedding = (try? await provider.embedding(record.command)) ?? [] }
+        if enabled {
+            record.embedding = (try? await provider.embedding(record.command)) ?? []
+            if !record.embedding.isEmpty { record.embeddingVersion = try? await provider.version() }
+        }
         let entries = record.exitCode != 0 && enabled ? try await knowledge.retrieve(record,category:classification.label,context:c,provider:provider) : []
         var commands: [SuggestedCommand] = []
         if !c.remote {
@@ -122,11 +128,15 @@ public struct TemplateProvider: AIProvider {
 public enum SemanticHistory {
     public static func search(query: String, records: [CommandRecord], provider: CoreMLProvider) async throws -> [CommandRecord] {
         let vector=try await provider.embedding(SecretRedactor.redact(query))
+        let version = try await provider.version()
         guard vector.contains(where: { abs($0)>1e-6 }) else { return [] }
         var scored: [(Float,CommandRecord)] = []
         for var r in records.prefix(10000) {
             try Task.checkCancellation()
-            if r.embedding.count != vector.count || r.embedding.isEmpty { r.embedding=try await provider.embedding(r.command) }
+            if r.embeddingVersion != version || r.embedding.count != vector.count || r.embedding.isEmpty {
+                r.embedding=try await provider.embedding(r.command)
+                r.embeddingVersion=version
+            }
             let score=CoreMLProvider.cosine(vector,r.embedding)
             if score>0.1 { scored.append((score,r)) }
         }

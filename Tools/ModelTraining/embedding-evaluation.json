@@ -1,7 +1,7 @@
 {
   "description": "8 authored queries against 8 candidate commands. Independent of classifier held-out sets; small illustrative fixture, not production validation.",
   "top1": 0.875,
-  "mrr": 0.890625,
+  "mrr": 0.8928571428571429,
   "queries": [
     {
       "query": "docker containers",
@@ -30,8 +30,8 @@
     {
       "query": "disk usage folder",
       "expected": "du -sh .",
-      "top": "docker compose up",
-      "rank": 8
+      "top": "npm install",
+      "rank": 7
     },
     {
       "query": "kubernetes events",

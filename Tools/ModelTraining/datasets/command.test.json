@@ -2,56 +2,126 @@
   {
     "text": "git cherry-pick abc123",
     "label": "git",
-    "group": "command/git/9"
+    "group": "template/c28e127a509544cc7582"
   },
   {
     "text": "docker compose config",
     "label": "docker",
-    "group": "command/docker/9"
+    "group": "template/03db7e9069f8ceef1eb2"
   },
   {
     "text": "kubectl get namespaces",
     "label": "kubernetes",
-    "group": "command/kubernetes/9"
+    "group": "template/940be3fb64f0e57afa8d"
   },
   {
     "text": "python3 -m pip install numpy",
     "label": "package",
-    "group": "command/package/9"
+    "group": "template/9605cef22694f5f28a52"
   },
   {
     "text": "yarn build",
     "label": "build",
-    "group": "command/build/9"
+    "group": "template/ae287edb5fb49b5d3cc0"
   },
   {
     "text": "make test",
     "label": "test",
-    "group": "command/test/9"
+    "group": "template/03f7d1826fe299d4549d"
   },
   {
     "text": "scutil --dns",
     "label": "network",
-    "group": "command/network/9"
+    "group": "template/58982a165386c38cfd99"
   },
   {
     "text": "wc -l file",
     "label": "files",
-    "group": "command/files/9"
+    "group": "template/ee4173f8fbb970638b7c"
   },
   {
     "text": "psql -d app",
     "label": "database",
-    "group": "command/database/9"
+    "group": "template/95c5b8cec2a62efea1f5"
   },
   {
     "text": "launchctl list",
     "label": "system",
-    "group": "command/system/9"
+    "group": "template/9d5b3876c013f813258f"
   },
   {
     "text": "randomword task",
     "label": "unknown",
-    "group": "command/unknown/9"
+    "group": "template/9dae29c0fcc2eac57d4b"
+  },
+  {
+    "text": "go test -run TestInvoice ./billing",
+    "label": "go",
+    "technology": "go",
+    "group": "template/f1de23c0198fbef9062c",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "go build -trimpath ./cmd/export",
+    "label": "go",
+    "technology": "go",
+    "group": "template/0fec30fb58fe58a1202e",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "php -f scripts/report.php",
+    "label": "php",
+    "technology": "php",
+    "group": "template/9bd7af1b50ba0fef0857",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "php bin/console cache:warmup",
+    "label": "php",
+    "technology": "php",
+    "group": "template/f9850cb2fb9b2a0e245d",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "mysql --table inventory",
+    "label": "database",
+    "technology": "sql",
+    "group": "template/294cada97d4145ed67b4",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "sqlite3 -readonly records.db",
+    "label": "database",
+    "technology": "sql",
+    "group": "template/581458da1ea28bedde27",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "bash --norc scripts/health.sh",
+    "label": "shell",
+    "technology": "bash",
+    "group": "template/3ccac885b8a81f49a3f0",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "bash -eu scripts/publish.sh",
+    "label": "shell",
+    "technology": "bash",
+    "group": "template/e6c909745e6196a0c84e",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "sh -s -- report",
+    "label": "shell",
+    "technology": "sh",
+    "group": "template/d5a107c28b082e4924b0",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "/bin/sh scripts/archive.sh",
+    "label": "shell",
+    "technology": "sh",
+    "group": "template/79f4b0eb3dd0719e6bab",
+    "provenance": "authored-synthetic-cc0"
   }
 ]

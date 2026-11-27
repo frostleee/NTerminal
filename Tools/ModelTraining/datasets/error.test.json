@@ -2,76 +2,406 @@
   {
     "text": "EACCES mkdir project",
     "label": "permission",
-    "group": "error/permission/9"
+    "group": "template/5063d24fad1dbe3b88b4",
+    "technology": "legacy"
   },
   {
     "text": "bash: pnpm: command not found",
     "label": "command-not-found",
-    "group": "error/command-not-found/9"
+    "group": "template/fccea6a3eed2c48bcda5",
+    "technology": "legacy"
   },
   {
     "text": "conflicting package constraints",
     "label": "dependency",
-    "group": "error/dependency/9"
+    "group": "template/7fc120446a4039a15a11",
+    "technology": "legacy"
   },
   {
     "text": "rustc error E0502 cannot borrow",
     "label": "compilation",
-    "group": "error/compilation/9"
+    "group": "template/8c2c0530424db20e0517",
+    "technology": "legacy"
   },
   {
     "text": "zsh parse error near fi",
     "label": "syntax",
-    "group": "error/syntax/9"
+    "group": "template/47f01b76b91f4c64345f",
+    "technology": "legacy"
   },
   {
     "text": "curl failed to connect localhost",
     "label": "connection-refused",
-    "group": "error/connection-refused/9"
+    "group": "template/954d1a126781f5a43ad5",
+    "technology": "legacy"
   },
   {
     "text": "docker port is already allocated 5432",
     "label": "port-in-use",
-    "group": "error/port-in-use/9"
+    "group": "template/cf3522680c922419dcf5",
+    "technology": "legacy"
   },
   {
     "text": "registry unauthorized access token expired",
     "label": "authentication",
-    "group": "error/authentication/9"
+    "group": "template/d6d944e50cb665515ca1",
+    "technology": "legacy"
   },
   {
     "text": "git conflict requires manual resolution",
     "label": "git-conflict",
-    "group": "error/git-conflict/9"
+    "group": "template/909faaac4bf488a41b61",
+    "technology": "legacy"
   },
   {
     "text": "container terminated reason OOMKilled",
     "label": "out-of-memory",
-    "group": "error/out-of-memory/9"
+    "group": "template/b86e9d9bf1b3a3da6f78",
+    "technology": "legacy"
   },
   {
     "text": "variable APP_CONFIG is not set",
     "label": "environment",
-    "group": "error/environment/9"
+    "group": "template/2a8e0914d9f2de62e2ea",
+    "technology": "legacy"
   },
   {
     "text": "database connection failed PostgreSQL server",
     "label": "database",
-    "group": "error/database/9"
+    "group": "template/2bd9f3346a72910306b2",
+    "technology": "legacy"
   },
   {
     "text": "ERR_MODULE_NOT_FOUND cannot find package",
     "label": "file-not-found",
-    "group": "error/file-not-found/9"
+    "group": "template/bad20d3571f421f66972",
+    "technology": "legacy"
   },
   {
     "text": "DNS resolution failed for registry",
     "label": "network-dns",
-    "group": "error/network-dns/9"
+    "group": "template/086aba2d9ffaeab04c6c",
+    "technology": "legacy"
   },
   {
     "text": "exit status 9 no details",
     "label": "unknown",
-    "group": "error/unknown/9"
+    "group": "template/62434979a4a3602459ae",
+    "technology": "legacy"
+  },
+  {
+    "text": "cannot use handler (variable of type func()) as error value in return statement",
+    "label": "type-mismatch",
+    "group": "template/5cf101dcc37195497eaa",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "cannot use ratio (variable of type float32) as time.Duration value in argument to schedule",
+    "label": "type-mismatch",
+    "group": "template/caae978156ded2fe9aa7",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "syntax error: unexpected keyword case, expected }",
+    "label": "syntax",
+    "group": "template/7af52df51feef9134164",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "syntax error: unexpected literal 7 in parameter list; possibly missing comma or )",
+    "label": "syntax",
+    "group": "template/1fd03fa05ca9f196fc7f",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "panic: interface conversion: interface {} is nil, not string",
+    "label": "runtime-panic",
+    "group": "template/e024645ecc0d6663af42",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "fatal error: concurrent map iteration and map write",
+    "label": "runtime-panic",
+    "group": "template/41738c1b7a7e1c8f403b",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "WARNING: DATA RACE\nPrevious write by goroutine 83: session.Close\nRead by goroutine 85: session.Send",
+    "label": "data-race",
+    "group": "template/4d950c7db3336f46637b",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "WARNING: DATA RACE\nWrite at field by goroutine 41: registry.Replace\nPrevious write by goroutine 40: registry.Remove",
+    "label": "data-race",
+    "group": "template/5fe6d797bf6e34600fe3",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "--- FAIL: TestQueue/cancelled (0.01s)\nqueue_test.go:71: callback was not called",
+    "label": "test-failure",
+    "group": "template/d6670a1dad3a8bad7be5",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "--- FAIL: TestInvoice (0.00s)\ninvoice_test.go:64: unexpected currency",
+    "label": "test-failure",
+    "group": "template/ad31c22151ea0f5697a6",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "go: module example.invalid/cache requires go >= 1.26",
+    "label": "dependency",
+    "group": "template/ca9ab2141398c548d9c1",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "go: replacement directory ../shared does not exist",
+    "label": "dependency",
+    "group": "template/7754abc3618ef6aac9fd",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "PHP Fatal error: Uncaught TypeError: publish(): Argument #3 ($event) must be of type Event, stdClass given",
+    "label": "type-mismatch",
+    "group": "template/d13da8dd2623d8c27e25",
+    "technology": "php",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "PHP Fatal error: Uncaught TypeError: calculate(): Return value must be of type float, array returned",
+    "label": "type-mismatch",
+    "group": "template/2b68cef2e5f59bc3ba7d",
+    "technology": "php",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "PHP Parse error: syntax error, unexpected token \"match\", expecting identifier",
+    "label": "syntax",
+    "group": "template/13efb34c9d3774867b93",
+    "technology": "php",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "PHP Parse error: syntax error, unexpected token \",\", expecting \"]\"",
+    "label": "syntax",
+    "group": "template/3162c94e26fba5eded2b",
+    "technology": "php",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "Composer: requires php ^8.4 but your php version 8.1 does not satisfy that requirement",
+    "label": "dependency",
+    "group": "template/7aae8ef0e8812d101709",
+    "technology": "php",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "Composer: lock file does not contain a compatible set of packages for the platform",
+    "label": "dependency",
+    "group": "template/96db8e5c13c72f97f188",
+    "technology": "php",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "PHP Fatal error: Allowed memory size of 1073741824 bytes exhausted while decoding a response",
+    "label": "out-of-memory",
+    "group": "template/121aaf38fbab8fe072df",
+    "technology": "php",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "PHP Fatal error: Out of memory in image conversion worker",
+    "label": "out-of-memory",
+    "group": "template/05309f9c8d9f709ecf78",
+    "technology": "php",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "ERROR 1064 (42000): You have an error in your SQL syntax near ORDER BY",
+    "label": "syntax",
+    "group": "template/202b3a71c1257bc1ed8d",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "ERROR: conflicting key value violates exclusion constraint \"appointments_overlap\"",
+    "label": "constraint-violation",
+    "group": "template/40e66284dc1e0d1c602f",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "Runtime error: CHECK constraint failed: valid_quantity (19)",
+    "label": "constraint-violation",
+    "group": "template/b95a281a90a3c330154a",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "Runtime error: database table is locked (6)",
+    "label": "transaction",
+    "group": "template/c923f2181003e0c67bc8",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "ERROR: canceling statement due to statement timeout",
+    "label": "transaction",
+    "group": "template/046fc61d4b25ad6027d7",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "ERROR 1305 (42000): PROCEDURE ledger.rebuild_summary does not exist",
+    "label": "undefined-symbol",
+    "group": "template/4b4055dff64427ca8b52",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "Parse error: no such function: currency_round",
+    "label": "undefined-symbol",
+    "group": "template/412e012b12dc8f7df6b4",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "FATAL: PAM authentication failed for user \"operator\"",
+    "label": "authentication",
+    "group": "template/ff00d1be528c87493607",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "ERROR 1698 (28000): Access denied for user maintenance",
+    "label": "authentication",
+    "group": "template/ef5b2ce402d5451451a5",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "ERROR: must be owner of schema audit",
+    "label": "permission",
+    "group": "template/76e41000ad53d00a06ee",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "ERROR: cannot execute INSERT in a read-only transaction",
+    "label": "permission",
+    "group": "template/fbd5d23d440b0d764c96",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "ERROR: invalid input syntax for type numeric: \"twelve\"",
+    "label": "type-mismatch",
+    "group": "template/04f69e100c1415205b9e",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "ERROR: value too long for type character varying(32)",
+    "label": "type-mismatch",
+    "group": "template/88800d3d84a427d4cf27",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "release.sh: line 22: syntax error near unexpected token `then'",
+    "label": "syntax",
+    "group": "template/d9d7315beb92340c90ec",
+    "technology": "bash",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "verify.sh: line 11: syntax error near unexpected token `;;'",
+    "label": "syntax",
+    "group": "template/bbe7f035ba4d9c0b193e",
+    "technology": "bash",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "release.sh: line 10: [: binary operator expected",
+    "label": "shell-portability",
+    "group": "template/56dd33ee3adfa776ff85",
+    "technology": "bash",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "sync.sh: line 13: bad array subscript",
+    "label": "shell-portability",
+    "group": "template/677bd89f390f922f74f1",
+    "technology": "bash",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "release.sh: 17: Syntax error: \"esac\" unexpected",
+    "label": "syntax",
+    "group": "template/dc096de09a1aff982efb",
+    "technology": "sh",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "verify.sh: 11: Syntax error: Bad function name",
+    "label": "syntax",
+    "group": "template/d3384fa223c52fc12e28",
+    "technology": "sh",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "bash checks completed with no failures",
+    "label": "unknown",
+    "group": "template/f51cef84c93a1f375fd5",
+    "technology": "negative",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "Go compiler produced the executable",
+    "label": "unknown",
+    "group": "template/57204400abc0516e0565",
+    "technology": "negative",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "PHP application served its request successfully",
+    "label": "unknown",
+    "group": "template/ae8fa9965a22eca16979",
+    "technology": "negative",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "SQL query returned the expected rows",
+    "label": "unknown",
+    "group": "template/e2520eb8ef8900545718",
+    "technology": "negative",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "exit status 7 with no diagnostic text",
+    "label": "unknown",
+    "group": "template/45adeff2797c03469be3",
+    "technology": "negative",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "an unfamiliar service emitted opaque code ZX81",
+    "label": "unknown",
+    "group": "template/adc6e533ca864c88f112",
+    "technology": "negative",
+    "provenance": "authored-synthetic-cc0"
   }
 ]

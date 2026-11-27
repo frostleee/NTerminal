@@ -1,32 +1,38 @@
 # ML models
 
-Packaged model version: `167306dc2af0ac62`. Vocabulary: 832 binary TF-IDF features; L2 normalization uses Accelerate at runtime.
+Packaged model version: `0a591b5313fcddb3`. Vocabulary: 1244 binary TF-IDF features, normalized with Accelerate at runtime. Four L2-regularized softmax classifiers and a 64-dimensional learned LSA projection run through real Core ML. The five raw model files total 588,937 bytes.
 
-Four L2-regularized learned softmax classifiers and a 64-dimensional corpus-trained LSA embedding projection execute through real Core ML. Total raw protobuf weights are under 400 KB. No regex is presented as machine learning. Regex/literal evidence and deterministic security rules are documented separately.
+## Current evaluation
 
-## Classifier evaluation
+Original authored CC0-1.0 synthetic data only. No pretrained model, collected user history or external training dataset is included. The error classifier has 24 classes, including type mismatch, undefined symbols, unused code, runtime panic, data races, failed tests, SQL constraints/transactions and shell portability. Command recognition includes Go, PHP, database clients and shell invocations.
 
-Authored synthetic data only. Each class has eight training, one validation and one test example. Threshold selection uses validation; the following is the untouched test split. “Accepted accuracy” excludes abstentions, while “raw accuracy” is argmax accuracy before abstention. Confidence is a softmax score, not a calibrated probability.
+Thresholds are selected using validation only, with a 90% accepted-accuracy target where achievable. Test text never fits vocabulary, IDF, weights or thresholds. Coverage counts predictions other than Unknown; accepted accuracy excludes those abstentions. Raw accuracy uses argmax before abstention. Softmax scores are not calibrated probabilities.
 
-| Model | Train | Test | Threshold | Raw accuracy | Coverage | Accepted accuracy |
-|---|---:|---:|---:|---:|---:|---:|
-| command | 88 | 11 | 0.35 | 72.7% | 72.7% | 87.5% |
-| error | 120 | 15 | 0.35 | 86.7% | 66.7% | 100.0% |
-| intent | 88 | 11 | 0.35 | 81.8% | 90.9% | 80.0% |
-| risk | 40 | 5 | 0.45 | 80.0% | 60.0% | 100.0% |
+| Model | Train | Validation | Test | Threshold | Raw accuracy | Coverage | Accepted accuracy |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| command | 117 | 20 | 21 | 0.25 | 85.7% | 85.7% | 94.4% |
+| error | 327 | 60 | 60 | 0.25 | 91.7% | 78.3% | 95.7% |
+| intent | 88 | 11 | 11 | 0.65 | 90.9% | 63.6% | 100.0% |
+| risk | 40 | 5 | 5 | 0.45 | 80.0% | 60.0% | 100.0% |
 
-The datasets are small, synthetic and strongly correlated by class. These percentages do not establish production readiness or open-world accuracy. Per-example predictions and validation data are in [evaluation.json](Tools/ModelTraining/evaluation.json). The risk classifier is supplementary; deterministic assessment remains authoritative.
+On the same expanded error test set, the previous model gives 66.7% coarse-category accuracy and the new model gives 91.7%. This maps new classes to their old parent categories; raw baseline accuracy is lower partly because the old model cannot output new labels. See the full [quality report](Tools/ModelTraining/QUALITY.md), [per-example predictions](Tools/ModelTraining/evaluation.json) and [baseline comparison](Tools/ModelTraining/language-evaluation.json).
 
-## Embedding evaluation
+These estimates are small, synthetic, closed-knowledge-base measurements. SH has only two held-out examples; unused-code has no independently held-out template after duplicate grouping. Intent coverage is lower than the baseline under the stricter abstention target. Do not interpret successful smoke tests as unseen-error accuracy.
 
-[Eight retrieval fixtures](Tools/ModelTraining/embedding-evaluation.json) against eight candidate commands give top-1 7/8 (87.5%) and MRR 0.890625. The “disk usage folder” query ranks its relevant command last: this is a known limitation, not hidden behind the aggregate score. This small fixture is illustrative, not an external benchmark. Russian coverage is narrow and task-specific.
+## Learned and deterministic components
 
-## Loading and failure behavior
+The classifiers learn error/command categories; LSA learns retrieval features. Literal evidence selects authored recommendations. Deterministic Go/PHP/SQL/Bash/SH parsers add names, types, SQLSTATE or source locations when actually present. Model category alone does not invent a recommendation. No regex is presented as a learned model, no source file is read to generate a fix, and suggestions are never executed automatically.
 
-Models are compiled and loaded lazily in a serial actor. Disabled/missing/invalid models return typed failures; the analysis pipeline still allows the terminal to run and uses evidence-based knowledge retrieval where possible. Classifier uncertainty yields Unknown. Embedding failure yields no fabricated vector. A CPU retry is attempted after a non-CPU load failure. Four requested configurations are tested; lack of forced CPU fallback on this machine is not proof that every future device will support ANE.
+## Embeddings and history
 
-## Reproduction and licensing
+The existing eight-query retrieval fixture remains 7/8 top-1 (87.5%); its known disk-usage failure remains visible in [embedding-evaluation.json](Tools/ModelTraining/embedding-evaluation.json). It is an illustrative regression fixture, not a new external benchmark.
 
-See [training instructions](Tools/ModelTraining/README.md). The original synthetic data, knowledge text and learned weights are dedicated under CC0-1.0; source documentation links are references, not scraped training text. SwiftTerm is MIT. No external pretrained model or third-party dataset is redistributed.
+History records now include an optional embedding model version. Old JSON remains readable. Semantic search recomputes vectors from redacted command text when their version differs or is missing; it does not delete history. Recomputed search results are not automatically persisted, so old stored vectors can add work to subsequent searches.
 
-Adding a model requires maintaining feature/tokenizer equivalence, labels/dimensions, confidence behavior, license provenance, Core ML validation and native tests. Re-evaluate semantic history after retraining; automatic embedding-version migration remains future work.
+## Runtime verification and limitations
+
+Native Swift tests load the exported Core ML files and compare every frozen test prediction/confidence to Python, within 0.0001. They also exercise Unknown, missing/disabled models, all four compute configurations, PTY behavior and old-history compatibility. Real Go, SQLite, Bash, SH and containerized PHP fixtures are recorded separately in [runtime-evaluation.json](Tools/ModelTraining/runtime-evaluation.json).
+
+Existing benchmark JSON predates this retraining. It is historical evidence for the previous weights, not fresh latency or ANE evidence for the new model. Models load lazily; a non-CPU load failure retries CPU, and unavailable measurements remain Unavailable.
+
+See [reproduction instructions](Tools/ModelTraining/README.md). Data/knowledge/weights are CC0-1.0; code is MIT. Automatic source editing, SQL execution and recommendation execution are not part of this feature.

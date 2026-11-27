@@ -1,5 +1,9 @@
 # Neural Terminal — инструкция на русском
 
+[![CI](https://img.shields.io/github/actions/workflow/status/frostleee/NTerminal/ci.yml?branch=main&label=CI&logo=github)](https://github.com/frostleee/NTerminal/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/frostleee/NTerminal?color=blue)](https://github.com/frostleee/NTerminal/releases/latest)
+[![License: MIT](https://img.shields.io/github/license/frostleee/NTerminal?color=blue)](https://github.com/frostleee/NTerminal/blob/main/LICENSE)
+
 **Локальный AI-помощник внутри стандартного Terminal.app в macOS.**
 
 [English README](README.md) · [Архитектура](ARCHITECTURE.md) · [Безопасность](SECURITY.md) · [Участие в разработке](CONTRIBUTING.md)
@@ -13,13 +17,15 @@ Neural подключается к интерактивному shell, полу�
 - Учёт команд, exit code и ограниченного вывода ошибок в Zsh/Bash.
 - Карточки с причиной, диагностическими командами, риском и ссылкой на источник.
 - Реальные локальные классификаторы Core ML и embeddings; состояния Unknown/Unavailable отображаются честно.
-- 105 записей по Git, Docker, Kubernetes, Node.js, Python, Go, Rust, PHP и системным ошибкам.
+- 149 записей по Git, Docker, Kubernetes, Node.js, Python, Go, Rust, PHP, SQL, Bash, POSIX sh и системным ошибкам.
 - Для ошибок компилятора Go карточки показывают несовместимые типы, неизвестные имена, неиспользуемые объявления/импорты и детали синтаксической ошибки с файлом и строкой. Данные берутся из первой ошибки в выводе компилятора; это детерминированный разбор, исходники не читаются и не редактируются.
 - Явные команды копирования и объяснения, шаблоны по текстовому запросу, семантический поиск в SQLite-истории.
 - Приватный режим, отключение AI/истории, выбор Compute Units и измеренные метрики.
 - Обратимый автозапуск в новых окнах и вкладках Terminal.app с резервной копией `.zshrc`.
 
 Окнами, вкладками, темой, шрифтом, поиском, прокруткой и обычным Copy/Paste управляет Terminal.app. Neural пересылает исходный поток PTY, не заменяя эмулятор экрана.
+
+Обученная модель и база рекомендаций расширены для Go, PHP, SQL, Bash и POSIX sh. Точность и ограничения синтетической проверки приведены в [отчёте о качестве](Tools/ModelTraining/QUALITY.md). Детали ошибок извлекаются из вывода; команды и изменения кода автоматически не выполняются.
 
 ## Требования
 
@@ -44,7 +50,7 @@ python3 --version
 
 ## Сборка и первый запуск
 
-Клонируйте репозиторий и соберите версию 0.0.1:
+Клонируйте репозиторий и соберите версию 0.1.0:
 
 ```sh
 git clone https://github.com/frostleee/NTerminal.git

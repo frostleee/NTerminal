@@ -1,544 +1,3176 @@
 {
   "command": {
+    "threshold": 0.25,
+    "trainingCount": 117,
     "validation": {
-      "count": 11,
-      "accuracy": 0.5454545454545454,
-      "coverage": 0.45454545454545453,
+      "count": 20,
+      "accuracy": 0.75,
+      "coverage": 0.7,
       "acceptedAccuracy": 1.0,
+      "macroF1": 0.5918367346938777,
+      "coarseAccuracy": 0.75,
+      "unknownRejection": 1.0,
+      "perClass": {
+        "build": {
+          "support": 1,
+          "f1": 0.0
+        },
+        "database": {
+          "support": 2,
+          "f1": 1.0
+        },
+        "docker": {
+          "support": 1,
+          "f1": 1.0
+        },
+        "files": {
+          "support": 1,
+          "f1": 0.0
+        },
+        "git": {
+          "support": 1,
+          "f1": 1.0
+        },
+        "go": {
+          "support": 2,
+          "f1": 1.0
+        },
+        "kubernetes": {
+          "support": 1,
+          "f1": 1.0
+        },
+        "network": {
+          "support": 1,
+          "f1": 1.0
+        },
+        "package": {
+          "support": 1,
+          "f1": 0.0
+        },
+        "php": {
+          "support": 2,
+          "f1": 1.0
+        },
+        "shell": {
+          "support": 4,
+          "f1": 1.0
+        },
+        "system": {
+          "support": 1,
+          "f1": 0.0
+        },
+        "test": {
+          "support": 1,
+          "f1": 0.0
+        },
+        "unknown": {
+          "support": 1,
+          "f1": 0.2857142857142857
+        }
+      },
+      "confusion": {
+        "package -> unknown": 1,
+        "build -> unknown": 1,
+        "test -> unknown": 1,
+        "files -> unknown": 1,
+        "system -> unknown": 1
+      },
+      "byTechnology": {
+        "bash": {
+          "count": 2,
+          "accuracy": 1.0,
+          "coverage": 1.0,
+          "acceptedAccuracy": 1.0,
+          "macroF1": 1.0,
+          "coarseAccuracy": 1.0,
+          "unknownRejection": null,
+          "perClass": {
+            "shell": {
+              "support": 2,
+              "f1": 1.0
+            }
+          },
+          "confusion": {}
+        },
+        "go": {
+          "count": 2,
+          "accuracy": 1.0,
+          "coverage": 1.0,
+          "acceptedAccuracy": 1.0,
+          "macroF1": 1.0,
+          "coarseAccuracy": 1.0,
+          "unknownRejection": null,
+          "perClass": {
+            "go": {
+              "support": 2,
+              "f1": 1.0
+            }
+          },
+          "confusion": {}
+        },
+        "legacy": {
+          "count": 11,
+          "accuracy": 0.5454545454545454,
+          "coverage": 0.45454545454545453,
+          "acceptedAccuracy": 1.0,
+          "macroF1": 0.4805194805194805,
+          "coarseAccuracy": 0.5454545454545454,
+          "unknownRejection": 1.0,
+          "perClass": {
+            "build": {
+              "support": 1,
+              "f1": 0.0
+            },
+            "database": {
+              "support": 1,
+              "f1": 1.0
+            },
+            "docker": {
+              "support": 1,
+              "f1": 1.0
+            },
+            "files": {
+              "support": 1,
+              "f1": 0.0
+            },
+            "git": {
+              "support": 1,
+              "f1": 1.0
+            },
+            "kubernetes": {
+              "support": 1,
+              "f1": 1.0
+            },
+            "network": {
+              "support": 1,
+              "f1": 1.0
+            },
+            "package": {
+              "support": 1,
+              "f1": 0.0
+            },
+            "system": {
+              "support": 1,
+              "f1": 0.0
+            },
+            "test": {
+              "support": 1,
+              "f1": 0.0
+            },
+            "unknown": {
+              "support": 1,
+              "f1": 0.2857142857142857
+            }
+          },
+          "confusion": {
+            "package -> unknown": 1,
+            "build -> unknown": 1,
+            "test -> unknown": 1,
+            "files -> unknown": 1,
+            "system -> unknown": 1
+          }
+        },
+        "php": {
+          "count": 2,
+          "accuracy": 1.0,
+          "coverage": 1.0,
+          "acceptedAccuracy": 1.0,
+          "macroF1": 1.0,
+          "coarseAccuracy": 1.0,
+          "unknownRejection": null,
+          "perClass": {
+            "php": {
+              "support": 2,
+              "f1": 1.0
+            }
+          },
+          "confusion": {}
+        },
+        "sh": {
+          "count": 2,
+          "accuracy": 1.0,
+          "coverage": 1.0,
+          "acceptedAccuracy": 1.0,
+          "macroF1": 1.0,
+          "coarseAccuracy": 1.0,
+          "unknownRejection": null,
+          "perClass": {
+            "shell": {
+              "support": 2,
+              "f1": 1.0
+            }
+          },
+          "confusion": {}
+        },
+        "sql": {
+          "count": 1,
+          "accuracy": 1.0,
+          "coverage": 1.0,
+          "acceptedAccuracy": 1.0,
+          "macroF1": 1.0,
+          "coarseAccuracy": 1.0,
+          "unknownRejection": null,
+          "perClass": {
+            "database": {
+              "support": 1,
+              "f1": 1.0
+            }
+          },
+          "confusion": {}
+        }
+      },
       "predictions": [
         {
           "text": "git stash list",
+          "group": "template/19dc9320aedf0a1fc733",
+          "technology": "legacy",
           "gold": "git",
+          "argmax": "git",
           "predicted": "git",
-          "confidence": 0.8831581473350525
+          "confidence": 0.9423311352729797
         },
         {
           "text": "docker stats --no-stream",
+          "group": "template/763f32fecc509dbc9230",
+          "technology": "legacy",
           "gold": "docker",
+          "argmax": "docker",
           "predicted": "docker",
-          "confidence": 0.9983837604522705
+          "confidence": 0.9994499087333679
         },
         {
           "text": "kubectl get nodes",
+          "group": "template/350dc8290b5fe2b18a38",
+          "technology": "legacy",
           "gold": "kubernetes",
+          "argmax": "kubernetes",
           "predicted": "kubernetes",
-          "confidence": 0.9835900664329529
+          "confidence": 0.9935317635536194
         },
         {
           "text": "npm ci",
+          "group": "template/f09d546c6713d6eb7a42",
+          "technology": "legacy",
           "gold": "package",
+          "argmax": "unknown",
           "predicted": "unknown",
-          "confidence": 0.20049390196800232
+          "confidence": 0.23738105595111847
         },
         {
           "text": "ninja all",
+          "group": "template/e1b5f36f71d0252a0862",
+          "technology": "legacy",
           "gold": "build",
+          "argmax": "unknown",
           "predicted": "unknown",
-          "confidence": 0.2503523528575897
+          "confidence": 0.2533036470413208
         },
         {
           "text": "python3 -m unittest",
+          "group": "template/0d5a886bf7155ca7b556",
+          "technology": "legacy",
           "gold": "test",
+          "argmax": "unknown",
           "predicted": "unknown",
-          "confidence": 0.2503523528575897
+          "confidence": 0.22491320967674255
         },
         {
           "text": "nc -vz localhost 8080",
+          "group": "template/d1537a7bd6ea18f615f8",
+          "technology": "legacy",
           "gold": "network",
+          "argmax": "network",
           "predicted": "network",
-          "confidence": 0.581356406211853
+          "confidence": 0.6200799942016602
         },
         {
           "text": "stat file",
+          "group": "template/92dfcce368c0a5a557e4",
+          "technology": "legacy",
           "gold": "files",
+          "argmax": "unknown",
           "predicted": "unknown",
-          "confidence": 0.2503523528575897
+          "confidence": 0.32261961698532104
         },
         {
           "text": "redis-cli info",
+          "group": "template/7a041d64b6c34e5afd28",
+          "technology": "legacy",
           "gold": "database",
+          "argmax": "database",
           "predicted": "database",
-          "confidence": 0.6527119278907776
+          "confidence": 0.6698636412620544
         },
         {
           "text": "sysctl hw.memsize",
+          "group": "template/b09cd1476324ae231b94",
+          "technology": "legacy",
           "gold": "system",
+          "argmax": "unknown",
           "predicted": "unknown",
-          "confidence": 0.2503523528575897
+          "confidence": 0.32261961698532104
         },
         {
           "text": "blorp --help",
+          "group": "template/31c2f653abce63022fb6",
+          "technology": "legacy",
           "gold": "unknown",
+          "argmax": "unknown",
           "predicted": "unknown",
-          "confidence": 0.2503523528575897
+          "confidence": 0.32261961698532104
+        },
+        {
+          "text": "go mod verify",
+          "group": "template/31ac5cf9f7bf8b8b26d0",
+          "technology": "go",
+          "gold": "go",
+          "argmax": "go",
+          "predicted": "go",
+          "confidence": 0.6816046833992004
+        },
+        {
+          "text": "go version",
+          "group": "template/ede62076c4e04c82a66e",
+          "technology": "go",
+          "gold": "go",
+          "argmax": "go",
+          "predicted": "go",
+          "confidence": 0.9281236529350281
+        },
+        {
+          "text": "php -d display_errors=1 check.php",
+          "group": "template/5e366648103fe90e6967",
+          "technology": "php",
+          "gold": "php",
+          "argmax": "php",
+          "predicted": "php",
+          "confidence": 0.4181056320667267
+        },
+        {
+          "text": "php --ini",
+          "group": "template/6f4a9186e55574d00948",
+          "technology": "php",
+          "gold": "php",
+          "argmax": "php",
+          "predicted": "php",
+          "confidence": 0.9985345602035522
+        },
+        {
+          "text": "sqlite3 :memory:",
+          "group": "template/8e61079eb0cd98be7b20",
+          "technology": "sql",
+          "gold": "database",
+          "argmax": "database",
+          "predicted": "database",
+          "confidence": 0.5878011584281921
+        },
+        {
+          "text": "bash --noprofile run.sh",
+          "group": "template/2d4e556f58eb2e97c819",
+          "technology": "bash",
+          "gold": "shell",
+          "argmax": "shell",
+          "predicted": "shell",
+          "confidence": 0.9809793829917908
+        },
+        {
+          "text": "bash -o errexit verify.sh",
+          "group": "template/17b7ae03ad703190f5fe",
+          "technology": "bash",
+          "gold": "shell",
+          "argmax": "shell",
+          "predicted": "shell",
+          "confidence": 0.8753381371498108
+        },
+        {
+          "text": "sh -eu run.sh",
+          "group": "template/497e4bf0b425d40f78da",
+          "technology": "sh",
+          "gold": "shell",
+          "argmax": "shell",
+          "predicted": "shell",
+          "confidence": 0.7655848264694214
+        },
+        {
+          "text": "sh ./scripts/verify.sh",
+          "group": "template/c3bd791c0943a3188a0d",
+          "technology": "sh",
+          "gold": "shell",
+          "argmax": "shell",
+          "predicted": "shell",
+          "confidence": 0.6362771391868591
         }
       ]
     },
     "test": {
-      "count": 11,
-      "accuracy": 0.7272727272727273,
-      "coverage": 0.7272727272727273,
-      "acceptedAccuracy": 0.875,
+      "count": 21,
+      "accuracy": 0.8571428571428571,
+      "coverage": 0.8571428571428571,
+      "acceptedAccuracy": 0.9444444444444444,
+      "macroF1": 0.75,
+      "coarseAccuracy": 0.8571428571428571,
+      "unknownRejection": 1.0,
+      "perClass": {
+        "build": {
+          "support": 1,
+          "f1": 1.0
+        },
+        "database": {
+          "support": 3,
+          "f1": 1.0
+        },
+        "docker": {
+          "support": 1,
+          "f1": 1.0
+        },
+        "files": {
+          "support": 1,
+          "f1": 0.0
+        },
+        "git": {
+          "support": 1,
+          "f1": 1.0
+        },
+        "go": {
+          "support": 2,
+          "f1": 1.0
+        },
+        "kubernetes": {
+          "support": 1,
+          "f1": 1.0
+        },
+        "network": {
+          "support": 1,
+          "f1": 0.0
+        },
+        "package": {
+          "support": 1,
+          "f1": 1.0
+        },
+        "php": {
+          "support": 2,
+          "f1": 1.0
+        },
+        "shell": {
+          "support": 4,
+          "f1": 1.0
+        },
+        "system": {
+          "support": 1,
+          "f1": 0.0
+        },
+        "test": {
+          "support": 1,
+          "f1": 1.0
+        },
+        "unknown": {
+          "support": 1,
+          "f1": 0.5
+        }
+      },
+      "confusion": {
+        "network -> unknown": 1,
+        "files -> system": 1,
+        "system -> unknown": 1
+      },
+      "byTechnology": {
+        "bash": {
+          "count": 2,
+          "accuracy": 1.0,
+          "coverage": 1.0,
+          "acceptedAccuracy": 1.0,
+          "macroF1": 1.0,
+          "coarseAccuracy": 1.0,
+          "unknownRejection": null,
+          "perClass": {
+            "shell": {
+              "support": 2,
+              "f1": 1.0
+            }
+          },
+          "confusion": {}
+        },
+        "go": {
+          "count": 2,
+          "accuracy": 1.0,
+          "coverage": 1.0,
+          "acceptedAccuracy": 1.0,
+          "macroF1": 1.0,
+          "coarseAccuracy": 1.0,
+          "unknownRejection": null,
+          "perClass": {
+            "go": {
+              "support": 2,
+              "f1": 1.0
+            }
+          },
+          "confusion": {}
+        },
+        "legacy": {
+          "count": 11,
+          "accuracy": 0.7272727272727273,
+          "coverage": 0.7272727272727273,
+          "acceptedAccuracy": 0.875,
+          "macroF1": 0.6818181818181818,
+          "coarseAccuracy": 0.7272727272727273,
+          "unknownRejection": 1.0,
+          "perClass": {
+            "build": {
+              "support": 1,
+              "f1": 1.0
+            },
+            "database": {
+              "support": 1,
+              "f1": 1.0
+            },
+            "docker": {
+              "support": 1,
+              "f1": 1.0
+            },
+            "files": {
+              "support": 1,
+              "f1": 0.0
+            },
+            "git": {
+              "support": 1,
+              "f1": 1.0
+            },
+            "kubernetes": {
+              "support": 1,
+              "f1": 1.0
+            },
+            "network": {
+              "support": 1,
+              "f1": 0.0
+            },
+            "package": {
+              "support": 1,
+              "f1": 1.0
+            },
+            "system": {
+              "support": 1,
+              "f1": 0.0
+            },
+            "test": {
+              "support": 1,
+              "f1": 1.0
+            },
+            "unknown": {
+              "support": 1,
+              "f1": 0.5
+            }
+          },
+          "confusion": {
+            "network -> unknown": 1,
+            "files -> system": 1,
+            "system -> unknown": 1
+          }
+        },
+        "php": {
+          "count": 2,
+          "accuracy": 1.0,
+          "coverage": 1.0,
+          "acceptedAccuracy": 1.0,
+          "macroF1": 1.0,
+          "coarseAccuracy": 1.0,
+          "unknownRejection": null,
+          "perClass": {
+            "php": {
+              "support": 2,
+              "f1": 1.0
+            }
+          },
+          "confusion": {}
+        },
+        "sh": {
+          "count": 2,
+          "accuracy": 1.0,
+          "coverage": 1.0,
+          "acceptedAccuracy": 1.0,
+          "macroF1": 1.0,
+          "coarseAccuracy": 1.0,
+          "unknownRejection": null,
+          "perClass": {
+            "shell": {
+              "support": 2,
+              "f1": 1.0
+            }
+          },
+          "confusion": {}
+        },
+        "sql": {
+          "count": 2,
+          "accuracy": 1.0,
+          "coverage": 1.0,
+          "acceptedAccuracy": 1.0,
+          "macroF1": 1.0,
+          "coarseAccuracy": 1.0,
+          "unknownRejection": null,
+          "perClass": {
+            "database": {
+              "support": 2,
+              "f1": 1.0
+            }
+          },
+          "confusion": {}
+        }
+      },
       "predictions": [
         {
           "text": "git cherry-pick abc123",
+          "group": "template/c28e127a509544cc7582",
+          "technology": "legacy",
           "gold": "git",
+          "argmax": "git",
           "predicted": "git",
-          "confidence": 0.9962028861045837
+          "confidence": 0.998808741569519
         },
         {
           "text": "docker compose config",
+          "group": "template/03db7e9069f8ceef1eb2",
+          "technology": "legacy",
           "gold": "docker",
+          "argmax": "docker",
           "predicted": "docker",
-          "confidence": 0.8376539945602417
+          "confidence": 0.9122618436813354
         },
         {
           "text": "kubectl get namespaces",
+          "group": "template/940be3fb64f0e57afa8d",
+          "technology": "legacy",
           "gold": "kubernetes",
+          "argmax": "kubernetes",
           "predicted": "kubernetes",
-          "confidence": 0.9835900664329529
+          "confidence": 0.9935317635536194
         },
         {
           "text": "python3 -m pip install numpy",
+          "group": "template/9605cef22694f5f28a52",
+          "technology": "legacy",
           "gold": "package",
+          "argmax": "package",
           "predicted": "package",
-          "confidence": 0.8155298233032227
+          "confidence": 0.7592021226882935
         },
         {
           "text": "yarn build",
+          "group": "template/ae287edb5fb49b5d3cc0",
+          "technology": "legacy",
           "gold": "build",
+          "argmax": "build",
           "predicted": "build",
-          "confidence": 0.8014312386512756
+          "confidence": 0.7146209478378296
         },
         {
           "text": "make test",
+          "group": "template/03f7d1826fe299d4549d",
+          "technology": "legacy",
           "gold": "test",
+          "argmax": "test",
           "predicted": "test",
-          "confidence": 0.8433495163917542
+          "confidence": 0.832992672920227
         },
         {
           "text": "scutil --dns",
+          "group": "template/58982a165386c38cfd99",
+          "technology": "legacy",
           "gold": "network",
+          "argmax": "unknown",
           "predicted": "unknown",
-          "confidence": 0.2503523528575897
+          "confidence": 0.32261961698532104
         },
         {
           "text": "wc -l file",
+          "group": "template/ee4173f8fbb970638b7c",
+          "technology": "legacy",
           "gold": "files",
-          "predicted": "database",
-          "confidence": 0.4205326437950134
+          "argmax": "system",
+          "predicted": "system",
+          "confidence": 0.3192460238933563
         },
         {
           "text": "psql -d app",
+          "group": "template/95c5b8cec2a62efea1f5",
+          "technology": "legacy",
           "gold": "database",
+          "argmax": "database",
           "predicted": "database",
-          "confidence": 0.8628506064414978
+          "confidence": 0.9643383622169495
         },
         {
           "text": "launchctl list",
+          "group": "template/9d5b3876c013f813258f",
+          "technology": "legacy",
           "gold": "system",
+          "argmax": "kubernetes",
           "predicted": "unknown",
-          "confidence": 0.25340011715888977
+          "confidence": 0.24010808765888214
         },
         {
           "text": "randomword task",
+          "group": "template/9dae29c0fcc2eac57d4b",
+          "technology": "legacy",
           "gold": "unknown",
+          "argmax": "unknown",
           "predicted": "unknown",
-          "confidence": 0.2503523528575897
+          "confidence": 0.32261961698532104
+        },
+        {
+          "text": "go test -run TestInvoice ./billing",
+          "group": "template/f1de23c0198fbef9062c",
+          "technology": "go",
+          "gold": "go",
+          "argmax": "go",
+          "predicted": "go",
+          "confidence": 0.9523544907569885
+        },
+        {
+          "text": "go build -trimpath ./cmd/export",
+          "group": "template/0fec30fb58fe58a1202e",
+          "technology": "go",
+          "gold": "go",
+          "argmax": "go",
+          "predicted": "go",
+          "confidence": 0.9837243556976318
+        },
+        {
+          "text": "php -f scripts/report.php",
+          "group": "template/9bd7af1b50ba0fef0857",
+          "technology": "php",
+          "gold": "php",
+          "argmax": "php",
+          "predicted": "php",
+          "confidence": 0.5746952891349792
+        },
+        {
+          "text": "php bin/console cache:warmup",
+          "group": "template/f9850cb2fb9b2a0e245d",
+          "technology": "php",
+          "gold": "php",
+          "argmax": "php",
+          "predicted": "php",
+          "confidence": 0.9123998880386353
+        },
+        {
+          "text": "mysql --table inventory",
+          "group": "template/294cada97d4145ed67b4",
+          "technology": "sql",
+          "gold": "database",
+          "argmax": "database",
+          "predicted": "database",
+          "confidence": 0.5075673460960388
+        },
+        {
+          "text": "sqlite3 -readonly records.db",
+          "group": "template/581458da1ea28bedde27",
+          "technology": "sql",
+          "gold": "database",
+          "argmax": "database",
+          "predicted": "database",
+          "confidence": 0.9110245108604431
+        },
+        {
+          "text": "bash --norc scripts/health.sh",
+          "group": "template/3ccac885b8a81f49a3f0",
+          "technology": "bash",
+          "gold": "shell",
+          "argmax": "shell",
+          "predicted": "shell",
+          "confidence": 0.9463056921958923
+        },
+        {
+          "text": "bash -eu scripts/publish.sh",
+          "group": "template/e6c909745e6196a0c84e",
+          "technology": "bash",
+          "gold": "shell",
+          "argmax": "shell",
+          "predicted": "shell",
+          "confidence": 0.9977132081985474
+        },
+        {
+          "text": "sh -s -- report",
+          "group": "template/d5a107c28b082e4924b0",
+          "technology": "sh",
+          "gold": "shell",
+          "argmax": "shell",
+          "predicted": "shell",
+          "confidence": 0.6975663900375366
+        },
+        {
+          "text": "/bin/sh scripts/archive.sh",
+          "group": "template/79f4b0eb3dd0719e6bab",
+          "technology": "sh",
+          "gold": "shell",
+          "argmax": "shell",
+          "predicted": "shell",
+          "confidence": 0.37604519724845886
         }
       ]
-    },
-    "threshold": 0.35,
-    "trainingCount": 88
+    }
   },
   "error": {
+    "threshold": 0.25,
+    "trainingCount": 327,
     "validation": {
-      "count": 15,
-      "accuracy": 0.7333333333333333,
-      "coverage": 0.7333333333333333,
-      "acceptedAccuracy": 0.9090909090909091,
+      "count": 60,
+      "accuracy": 0.9333333333333333,
+      "coverage": 0.9,
+      "acceptedAccuracy": 0.9444444444444444,
+      "macroF1": 0.8681552365762891,
+      "coarseAccuracy": 0.9333333333333333,
+      "unknownRejection": 1.0,
+      "perClass": {
+        "authentication": {
+          "support": 3,
+          "f1": 1.0
+        },
+        "command-not-found": {
+          "support": 1,
+          "f1": 1.0
+        },
+        "compilation": {
+          "support": 1,
+          "f1": 0.0
+        },
+        "connection-refused": {
+          "support": 1,
+          "f1": 1.0
+        },
+        "constraint-violation": {
+          "support": 2,
+          "f1": 1.0
+        },
+        "data-race": {
+          "support": 2,
+          "f1": 1.0
+        },
+        "database": {
+          "support": 1,
+          "f1": 1.0
+        },
+        "dependency": {
+          "support": 5,
+          "f1": 0.8888888888888888
+        },
+        "environment": {
+          "support": 1,
+          "f1": 1.0
+        },
+        "file-not-found": {
+          "support": 1,
+          "f1": 0.6666666666666666
+        },
+        "git-conflict": {
+          "support": 1,
+          "f1": 0.0
+        },
+        "network-dns": {
+          "support": 1,
+          "f1": 0.6666666666666666
+        },
+        "out-of-memory": {
+          "support": 3,
+          "f1": 1.0
+        },
+        "permission": {
+          "support": 3,
+          "f1": 1.0
+        },
+        "port-in-use": {
+          "support": 1,
+          "f1": 1.0
+        },
+        "runtime-panic": {
+          "support": 2,
+          "f1": 1.0
+        },
+        "shell-portability": {
+          "support": 2,
+          "f1": 1.0
+        },
+        "syntax": {
+          "support": 10,
+          "f1": 0.9473684210526315
+        },
+        "test-failure": {
+          "support": 2,
+          "f1": 1.0
+        },
+        "transaction": {
+          "support": 2,
+          "f1": 1.0
+        },
+        "type-mismatch": {
+          "support": 6,
+          "f1": 1.0
+        },
+        "undefined-symbol": {
+          "support": 4,
+          "f1": 0.8888888888888888
+        },
+        "unknown": {
+          "support": 5,
+          "f1": 0.9090909090909091
+        }
+      },
+      "confusion": {
+        "dependency -> network-dns": 1,
+        "compilation -> file-not-found": 1,
+        "git-conflict -> unknown": 1,
+        "syntax -> undefined-symbol": 1
+      },
+      "byTechnology": {
+        "bash": {
+          "count": 4,
+          "accuracy": 1.0,
+          "coverage": 1.0,
+          "acceptedAccuracy": 1.0,
+          "macroF1": 1.0,
+          "coarseAccuracy": 1.0,
+          "unknownRejection": null,
+          "perClass": {
+            "shell-portability": {
+              "support": 2,
+              "f1": 1.0
+            },
+            "syntax": {
+              "support": 2,
+              "f1": 1.0
+            }
+          },
+          "confusion": {}
+        },
+        "go": {
+          "count": 12,
+          "accuracy": 1.0,
+          "coverage": 1.0,
+          "acceptedAccuracy": 1.0,
+          "macroF1": 1.0,
+          "coarseAccuracy": 1.0,
+          "unknownRejection": null,
+          "perClass": {
+            "data-race": {
+              "support": 2,
+              "f1": 1.0
+            },
+            "dependency": {
+              "support": 2,
+              "f1": 1.0
+            },
+            "runtime-panic": {
+              "support": 2,
+              "f1": 1.0
+            },
+            "syntax": {
+              "support": 2,
+              "f1": 1.0
+            },
+            "test-failure": {
+              "support": 2,
+              "f1": 1.0
+            },
+            "type-mismatch": {
+              "support": 2,
+              "f1": 1.0
+            }
+          },
+          "confusion": {}
+        },
+        "legacy": {
+          "count": 15,
+          "accuracy": 0.8,
+          "coverage": 0.8666666666666667,
+          "acceptedAccuracy": 0.8461538461538461,
+          "macroF1": 0.7333333333333333,
+          "coarseAccuracy": 0.8,
+          "unknownRejection": 1.0,
+          "perClass": {
+            "authentication": {
+              "support": 1,
+              "f1": 1.0
+            },
+            "command-not-found": {
+              "support": 1,
+              "f1": 1.0
+            },
+            "compilation": {
+              "support": 1,
+              "f1": 0.0
+            },
+            "connection-refused": {
+              "support": 1,
+              "f1": 1.0
+            },
+            "database": {
+              "support": 1,
+              "f1": 1.0
+            },
+            "dependency": {
+              "support": 1,
+              "f1": 0.0
+            },
+            "environment": {
+              "support": 1,
+              "f1": 1.0
+            },
+            "file-not-found": {
+              "support": 1,
+              "f1": 0.6666666666666666
+            },
+            "git-conflict": {
+              "support": 1,
+              "f1": 0.0
+            },
+            "network-dns": {
+              "support": 1,
+              "f1": 0.6666666666666666
+            },
+            "out-of-memory": {
+              "support": 1,
+              "f1": 1.0
+            },
+            "permission": {
+              "support": 1,
+              "f1": 1.0
+            },
+            "port-in-use": {
+              "support": 1,
+              "f1": 1.0
+            },
+            "syntax": {
+              "support": 1,
+              "f1": 1.0
+            },
+            "unknown": {
+              "support": 1,
+              "f1": 0.6666666666666666
+            }
+          },
+          "confusion": {
+            "dependency -> network-dns": 1,
+            "compilation -> file-not-found": 1,
+            "git-conflict -> unknown": 1
+          }
+        },
+        "negative": {
+          "count": 4,
+          "accuracy": 1.0,
+          "coverage": 0.0,
+          "acceptedAccuracy": null,
+          "macroF1": 1.0,
+          "coarseAccuracy": 1.0,
+          "unknownRejection": 1.0,
+          "perClass": {
+            "unknown": {
+              "support": 4,
+              "f1": 1.0
+            }
+          },
+          "confusion": {}
+        },
+        "php": {
+          "count": 10,
+          "accuracy": 0.9,
+          "coverage": 1.0,
+          "acceptedAccuracy": 0.9,
+          "macroF1": 0.8933333333333333,
+          "coarseAccuracy": 0.9,
+          "unknownRejection": null,
+          "perClass": {
+            "dependency": {
+              "support": 2,
+              "f1": 1.0
+            },
+            "out-of-memory": {
+              "support": 2,
+              "f1": 1.0
+            },
+            "syntax": {
+              "support": 2,
+              "f1": 0.6666666666666666
+            },
+            "type-mismatch": {
+              "support": 2,
+              "f1": 1.0
+            },
+            "undefined-symbol": {
+              "support": 2,
+              "f1": 0.8
+            }
+          },
+          "confusion": {
+            "syntax -> undefined-symbol": 1
+          }
+        },
+        "sh": {
+          "count": 2,
+          "accuracy": 1.0,
+          "coverage": 1.0,
+          "acceptedAccuracy": 1.0,
+          "macroF1": 1.0,
+          "coarseAccuracy": 1.0,
+          "unknownRejection": null,
+          "perClass": {
+            "syntax": {
+              "support": 2,
+              "f1": 1.0
+            }
+          },
+          "confusion": {}
+        },
+        "sql": {
+          "count": 13,
+          "accuracy": 1.0,
+          "coverage": 1.0,
+          "acceptedAccuracy": 1.0,
+          "macroF1": 1.0,
+          "coarseAccuracy": 1.0,
+          "unknownRejection": null,
+          "perClass": {
+            "authentication": {
+              "support": 2,
+              "f1": 1.0
+            },
+            "constraint-violation": {
+              "support": 2,
+              "f1": 1.0
+            },
+            "permission": {
+              "support": 2,
+              "f1": 1.0
+            },
+            "syntax": {
+              "support": 1,
+              "f1": 1.0
+            },
+            "transaction": {
+              "support": 2,
+              "f1": 1.0
+            },
+            "type-mismatch": {
+              "support": 2,
+              "f1": 1.0
+            },
+            "undefined-symbol": {
+              "support": 2,
+              "f1": 1.0
+            }
+          },
+          "confusion": {}
+        }
+      },
       "predictions": [
         {
           "text": "access denied to workspace",
+          "group": "template/7cb3c9bd851b542a4e26",
+          "technology": "legacy",
           "gold": "permission",
+          "argmax": "permission",
           "predicted": "permission",
-          "confidence": 0.7903018593788147
+          "confidence": 0.8910534381866455
         },
         {
           "text": "zsh: command not found: yarn",
+          "group": "template/b98b919143baf23dfe9a",
+          "technology": "legacy",
           "gold": "command-not-found",
+          "argmax": "command-not-found",
           "predicted": "command-not-found",
-          "confidence": 0.8780158162117004
+          "confidence": 0.9168236255645752
         },
         {
           "text": "unable to resolve dependency tree",
+          "group": "template/90b14c7b3ecd92ca25b8",
+          "technology": "legacy",
           "gold": "dependency",
-          "predicted": "unknown",
-          "confidence": 0.3154864013195038
+          "argmax": "network-dns",
+          "predicted": "network-dns",
+          "confidence": 0.2942008674144745
         },
         {
           "text": "error TS2307 cannot find module",
+          "group": "template/268727bc925a0dc41efe",
+          "technology": "legacy",
           "gold": "compilation",
+          "argmax": "file-not-found",
           "predicted": "file-not-found",
-          "confidence": 0.39825981855392456
+          "confidence": 0.46776658296585083
         },
         {
           "text": "SyntaxError unexpected end of input",
+          "group": "template/f405ade3edcbe3347b65",
+          "technology": "legacy",
           "gold": "syntax",
+          "argmax": "syntax",
           "predicted": "syntax",
-          "confidence": 0.6656196713447571
+          "confidence": 0.662846565246582
         },
         {
           "text": "dial tcp connection refused",
+          "group": "template/f261c0d6a60379a2b974",
+          "technology": "legacy",
           "gold": "connection-refused",
+          "argmax": "connection-refused",
           "predicted": "connection-refused",
-          "confidence": 0.7968652844429016
+          "confidence": 0.8411704897880554
         },
         {
           "text": "OSError Errno 48 Address already in use",
+          "group": "template/1f2e4789f74d28ceba12",
+          "technology": "legacy",
           "gold": "port-in-use",
+          "argmax": "port-in-use",
           "predicted": "port-in-use",
-          "confidence": 0.9334039688110352
+          "confidence": 0.954179584980011
         },
         {
           "text": "SSH authentication failed",
+          "group": "template/c0885a85cda97a4cb0c1",
+          "technology": "legacy",
           "gold": "authentication",
+          "argmax": "authentication",
           "predicted": "authentication",
-          "confidence": 0.6606284976005554
+          "confidence": 0.6896152496337891
         },
         {
           "text": "CONFLICT modify/delete in README.md",
+          "group": "template/4d812a594036ae966fb3",
+          "technology": "legacy",
           "gold": "git-conflict",
+          "argmax": "git-conflict",
           "predicted": "unknown",
-          "confidence": 0.2505543828010559
+          "confidence": 0.2137433886528015
         },
         {
           "text": "ENOMEM failed to allocate memory",
+          "group": "template/0d68c3a6962d029939a1",
+          "technology": "legacy",
           "gold": "out-of-memory",
+          "argmax": "out-of-memory",
           "predicted": "out-of-memory",
-          "confidence": 0.8684163689613342
+          "confidence": 0.915812611579895
         },
         {
           "text": "required environment variable is empty",
+          "group": "template/9ce5cb527233d96661b7",
+          "technology": "legacy",
           "gold": "environment",
+          "argmax": "environment",
           "predicted": "environment",
-          "confidence": 0.9867716431617737
+          "confidence": 0.9011192917823792
         },
         {
           "text": "database connection pool exhausted",
+          "group": "template/3a7cd2d2328e8e96fb58",
+          "technology": "legacy",
           "gold": "database",
+          "argmax": "database",
           "predicted": "database",
-          "confidence": 0.8500159978866577
+          "confidence": 0.8456997871398926
         },
         {
           "text": "FileNotFoundError missing configuration",
+          "group": "template/60ef5b5648dca22ab246",
+          "technology": "legacy",
           "gold": "file-not-found",
-          "predicted": "unknown",
-          "confidence": 0.3012501895427704
+          "argmax": "file-not-found",
+          "predicted": "file-not-found",
+          "confidence": 0.34707915782928467
         },
         {
           "text": "dial tcp lookup host no such host",
+          "group": "template/5c77b143361dbfd21f86",
+          "technology": "legacy",
           "gold": "network-dns",
+          "argmax": "network-dns",
           "predicted": "network-dns",
-          "confidence": 0.7120186686515808
+          "confidence": 0.7524198889732361
         },
         {
           "text": "unknown mystery problem",
+          "group": "template/1c27e46ab296ffd0c6be",
+          "technology": "legacy",
           "gold": "unknown",
+          "argmax": "undefined-symbol",
           "predicted": "unknown",
-          "confidence": 0.1675078570842743
+          "confidence": 0.11717580258846283
+        },
+        {
+          "text": "cannot use names (variable of type []string) as []int value in assignment",
+          "group": "template/c6ef4a7ed239918d42c7",
+          "technology": "go",
+          "gold": "type-mismatch",
+          "argmax": "type-mismatch",
+          "predicted": "type-mismatch",
+          "confidence": 0.985872209072113
+        },
+        {
+          "text": "cannot use ready (variable of type chan bool) as bool value in return statement",
+          "group": "template/b027fb239029a0a3148a",
+          "technology": "go",
+          "gold": "type-mismatch",
+          "argmax": "type-mismatch",
+          "predicted": "type-mismatch",
+          "confidence": 0.9452295899391174
+        },
+        {
+          "text": "syntax error: unexpected keyword else after top level declaration",
+          "group": "template/606ecbe2b9542a9e26d1",
+          "technology": "go",
+          "gold": "syntax",
+          "argmax": "syntax",
+          "predicted": "syntax",
+          "confidence": 0.8499726057052612
+        },
+        {
+          "text": "syntax error: unexpected comma, expected ]",
+          "group": "template/8c773399962986be2c85",
+          "technology": "go",
+          "gold": "syntax",
+          "argmax": "syntax",
+          "predicted": "syntax",
+          "confidence": 0.995429277420044
+        },
+        {
+          "text": "panic: close of closed channel",
+          "group": "template/2e38e0fa63bb6b010f99",
+          "technology": "go",
+          "gold": "runtime-panic",
+          "argmax": "runtime-panic",
+          "predicted": "runtime-panic",
+          "confidence": 0.7899829149246216
+        },
+        {
+          "text": "panic: runtime error: integer divide by zero",
+          "group": "template/8bf82c6b5ec95f1b3cfe",
+          "technology": "go",
+          "gold": "runtime-panic",
+          "argmax": "runtime-panic",
+          "predicted": "runtime-panic",
+          "confidence": 0.6610301733016968
+        },
+        {
+          "text": "WARNING: DATA RACE\nRead at address by goroutine 100: state.Snapshot\nWrite by goroutine 99: state.Commit",
+          "group": "template/9ca0bf42ed40acfaf7f3",
+          "technology": "go",
+          "gold": "data-race",
+          "argmax": "data-race",
+          "predicted": "data-race",
+          "confidence": 0.951725959777832
+        },
+        {
+          "text": "WARNING: DATA RACE\nConcurrent reads and writes detected by race detector\nFound 4 data race(s)",
+          "group": "template/db51f21039a00aecfd83",
+          "technology": "go",
+          "gold": "data-race",
+          "argmax": "data-race",
+          "predicted": "data-race",
+          "confidence": 0.6281337141990662
+        },
+        {
+          "text": "--- FAIL: TestRetry (0.01s)\nretry_test.go:21: attempts 2, expected 3",
+          "group": "template/4ca157f425fee03dddc3",
+          "technology": "go",
+          "gold": "test-failure",
+          "argmax": "test-failure",
+          "predicted": "test-failure",
+          "confidence": 0.9154632091522217
+        },
+        {
+          "text": "--- FAIL: TestBalance (0.00s)\nbalance_test.go:5: invalid total",
+          "group": "template/fd49cb82b0e1a4d9f197",
+          "technology": "go",
+          "gold": "test-failure",
+          "argmax": "test-failure",
+          "predicted": "test-failure",
+          "confidence": 0.9326320290565491
+        },
+        {
+          "text": "no required module provides package example.invalid/database/adapter",
+          "group": "template/48d21745eb07cc73befc",
+          "technology": "go",
+          "gold": "dependency",
+          "argmax": "dependency",
+          "predicted": "dependency",
+          "confidence": 0.6088322997093201
+        },
+        {
+          "text": "go: inconsistent vendoring in project: dependency explicitly required in go.mod is not marked explicit",
+          "group": "template/34bd41ed29727b37939c",
+          "technology": "go",
+          "gold": "dependency",
+          "argmax": "dependency",
+          "predicted": "dependency",
+          "confidence": 0.5119571685791016
+        },
+        {
+          "text": "PHP Fatal error: Uncaught TypeError: User::id(): Return value must be of type int, string returned",
+          "group": "template/3c0f7490acef5ee77296",
+          "technology": "php",
+          "gold": "type-mismatch",
+          "argmax": "type-mismatch",
+          "predicted": "type-mismatch",
+          "confidence": 0.9473814368247986
+        },
+        {
+          "text": "PHP Fatal error: Uncaught TypeError: Cannot assign null to property Config::$name of type string",
+          "group": "template/bf791f8ca98f7bfb2f3b",
+          "technology": "php",
+          "gold": "type-mismatch",
+          "argmax": "type-mismatch",
+          "predicted": "type-mismatch",
+          "confidence": 0.7665724158287048
+        },
+        {
+          "text": "PHP Warning: Undefined property: Invoice::$tax",
+          "group": "template/992a3c5430b2d8a4cc75",
+          "technology": "php",
+          "gold": "undefined-symbol",
+          "argmax": "undefined-symbol",
+          "predicted": "undefined-symbol",
+          "confidence": 0.7984775304794312
+        },
+        {
+          "text": "PHP Fatal error: Uncaught Error: Interface \"App\\Contracts\\Encoder\" not found",
+          "group": "template/3f9e0e6598aa573e5fe5",
+          "technology": "php",
+          "gold": "undefined-symbol",
+          "argmax": "undefined-symbol",
+          "predicted": "undefined-symbol",
+          "confidence": 0.5048004388809204
+        },
+        {
+          "text": "PHP Parse error: syntax error, unexpected token \"=>\"",
+          "group": "template/67f8ab8d0a3e9a81dfba",
+          "technology": "php",
+          "gold": "syntax",
+          "argmax": "syntax",
+          "predicted": "syntax",
+          "confidence": 0.9915605187416077
+        },
+        {
+          "text": "PHP Parse error: Unclosed \"(\" does not match \"]\"",
+          "group": "template/ab30aba222143cf2f9f1",
+          "technology": "php",
+          "gold": "syntax",
+          "argmax": "undefined-symbol",
+          "predicted": "undefined-symbol",
+          "confidence": 0.3776385486125946
+        },
+        {
+          "text": "PHP Startup: Unable to load dynamic library sodium: image not found",
+          "group": "template/21e718b8328540544d44",
+          "technology": "php",
+          "gold": "dependency",
+          "argmax": "dependency",
+          "predicted": "dependency",
+          "confidence": 0.4949466288089752
+        },
+        {
+          "text": "Composer: package requires ext-zip but it has the wrong version",
+          "group": "template/97dd1941ab869f68cc7d",
+          "technology": "php",
+          "gold": "dependency",
+          "argmax": "dependency",
+          "predicted": "dependency",
+          "confidence": 0.8384636044502258
+        },
+        {
+          "text": "PHP Fatal error: Allowed memory size of 536870912 bytes exhausted during export",
+          "group": "template/ed18c02ee1df573b1630",
+          "technology": "php",
+          "gold": "out-of-memory",
+          "argmax": "out-of-memory",
+          "predicted": "out-of-memory",
+          "confidence": 0.9816339612007141
+        },
+        {
+          "text": "PHP Fatal error: Out of memory (allocated 16777216 bytes) in serializer",
+          "group": "template/8d9b46265c4533eac3a8",
+          "technology": "php",
+          "gold": "out-of-memory",
+          "argmax": "out-of-memory",
+          "predicted": "out-of-memory",
+          "confidence": 0.927723228931427
+        },
+        {
+          "text": "Parse error: near \"JOIN\": syntax error",
+          "group": "template/38011425c248b29ddcbe",
+          "technology": "sql",
+          "gold": "syntax",
+          "argmax": "syntax",
+          "predicted": "syntax",
+          "confidence": 0.9902440905570984
+        },
+        {
+          "text": "ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails",
+          "group": "template/0f61c96e0ed236ce6bdc",
+          "technology": "sql",
+          "gold": "constraint-violation",
+          "argmax": "constraint-violation",
+          "predicted": "constraint-violation",
+          "confidence": 0.662625253200531
+        },
+        {
+          "text": "Runtime error: NOT NULL constraint failed: accounts.owner (19)",
+          "group": "template/582e0c540c0d0f2f9af9",
+          "technology": "sql",
+          "gold": "constraint-violation",
+          "argmax": "constraint-violation",
+          "predicted": "constraint-violation",
+          "confidence": 0.48632779717445374
+        },
+        {
+          "text": "ERROR: could not serialize access due to read/write dependencies among transactions",
+          "group": "template/7d1b17b7a6abae76eff1",
+          "technology": "sql",
+          "gold": "transaction",
+          "argmax": "transaction",
+          "predicted": "transaction",
+          "confidence": 0.4031205177307129
+        },
+        {
+          "text": "ERROR: canceling statement due to lock timeout",
+          "group": "template/3607eaf347c6028e5b63",
+          "technology": "sql",
+          "gold": "transaction",
+          "argmax": "transaction",
+          "predicted": "transaction",
+          "confidence": 0.5138393044471741
+        },
+        {
+          "text": "ERROR: function calculate_tax(integer) does not exist",
+          "group": "template/256d0e08d15f0367c083",
+          "technology": "sql",
+          "gold": "undefined-symbol",
+          "argmax": "undefined-symbol",
+          "predicted": "undefined-symbol",
+          "confidence": 0.3542996644973755
+        },
+        {
+          "text": "ERROR: schema \"reporting\" does not exist",
+          "group": "template/8d3cda259af8c81eb8e6",
+          "technology": "sql",
+          "gold": "undefined-symbol",
+          "argmax": "undefined-symbol",
+          "predicted": "undefined-symbol",
+          "confidence": 0.4614846706390381
+        },
+        {
+          "text": "FATAL: Peer authentication failed for user \"worker\"",
+          "group": "template/85c263037c3852f84438",
+          "technology": "sql",
+          "gold": "authentication",
+          "argmax": "authentication",
+          "predicted": "authentication",
+          "confidence": 0.9156561493873596
+        },
+        {
+          "text": "FATAL: certificate authentication failed for user \"reporter\"",
+          "group": "template/de0e63c54a2ffd488932",
+          "technology": "sql",
+          "gold": "authentication",
+          "argmax": "authentication",
+          "predicted": "authentication",
+          "confidence": 0.9828630089759827
+        },
+        {
+          "text": "ERROR: permission denied for database analytics",
+          "group": "template/ea15c88e198d4c5531eb",
+          "technology": "sql",
+          "gold": "permission",
+          "argmax": "permission",
+          "predicted": "permission",
+          "confidence": 0.7496456503868103
+        },
+        {
+          "text": "ERROR 1227 (42000): Access denied; you need the CREATE privilege for this operation",
+          "group": "template/b3fb99f3fa6807e4d462",
+          "technology": "sql",
+          "gold": "permission",
+          "argmax": "permission",
+          "predicted": "permission",
+          "confidence": 0.6652572154998779
+        },
+        {
+          "text": "ERROR: invalid input syntax for type boolean: \"maybe\"",
+          "group": "template/01ba79a40113435c58bf",
+          "technology": "sql",
+          "gold": "type-mismatch",
+          "argmax": "type-mismatch",
+          "predicted": "type-mismatch",
+          "confidence": 0.762000322341919
+        },
+        {
+          "text": "ERROR 1292 (22007): Incorrect datetime value for column created_at",
+          "group": "template/377d12abffb9517f5acf",
+          "technology": "sql",
+          "gold": "type-mismatch",
+          "argmax": "type-mismatch",
+          "predicted": "type-mismatch",
+          "confidence": 0.4478811025619507
+        },
+        {
+          "text": "sync.sh: line 15: syntax error near unexpected token `else'",
+          "group": "template/6ea9aafd9de6e4dc6f00",
+          "technology": "bash",
+          "gold": "syntax",
+          "argmax": "syntax",
+          "predicted": "syntax",
+          "confidence": 0.9717633128166199
+        },
+        {
+          "text": "batch.sh: line 6: unexpected EOF while looking for matching `)'",
+          "group": "template/745fe69d13102ffd98d7",
+          "technology": "bash",
+          "gold": "syntax",
+          "argmax": "syntax",
+          "predicted": "syntax",
+          "confidence": 0.7023283243179321
+        },
+        {
+          "text": "check.sh: line 9: conditional unary operator expected",
+          "group": "template/ec0ab9d243f06c710128",
+          "technology": "bash",
+          "gold": "shell-portability",
+          "argmax": "shell-portability",
+          "predicted": "shell-portability",
+          "confidence": 0.9137334823608398
+        },
+        {
+          "text": "report.sh: line 6: [: argument expected",
+          "group": "template/432d4cebdbdba6dfde18",
+          "technology": "bash",
+          "gold": "shell-portability",
+          "argmax": "shell-portability",
+          "predicted": "shell-portability",
+          "confidence": 0.29536429047584534
+        },
+        {
+          "text": "archive.sh: 10: Syntax error: \"else\" unexpected",
+          "group": "template/1f0efcf2486bbd013c9a",
+          "technology": "sh",
+          "gold": "syntax",
+          "argmax": "syntax",
+          "predicted": "syntax",
+          "confidence": 0.8180099129676819
+        },
+        {
+          "text": "queue.sh: 8: Syntax error: end of file unexpected (expecting \"done\")",
+          "group": "template/a02f6519080d5cdb4612",
+          "technology": "sh",
+          "gold": "syntax",
+          "argmax": "syntax",
+          "predicted": "syntax",
+          "confidence": 0.8322702050209045
+        },
+        {
+          "text": "php worker finished successfully",
+          "group": "template/420234f02076d239b28e",
+          "technology": "negative",
+          "gold": "unknown",
+          "argmax": "unknown",
+          "predicted": "unknown",
+          "confidence": 0.5867418050765991
+        },
+        {
+          "text": "psql command completed normally",
+          "group": "template/84abd0e122b8d51632f3",
+          "technology": "negative",
+          "gold": "unknown",
+          "argmax": "unknown",
+          "predicted": "unknown",
+          "confidence": 0.34267446398735046
+        },
+        {
+          "text": "go test returned ok app/service",
+          "group": "template/165f79ab0efee8103941",
+          "technology": "negative",
+          "gold": "unknown",
+          "argmax": "unknown",
+          "predicted": "unknown",
+          "confidence": 0.22572700679302216
+        },
+        {
+          "text": "sh finished all scheduled steps",
+          "group": "template/8e315215f63173eb7d38",
+          "technology": "negative",
+          "gold": "unknown",
+          "argmax": "unknown",
+          "predicted": "unknown",
+          "confidence": 0.22643829882144928
         }
       ]
     },
     "test": {
-      "count": 15,
-      "accuracy": 0.8666666666666667,
-      "coverage": 0.6666666666666666,
-      "acceptedAccuracy": 1.0,
+      "count": 60,
+      "accuracy": 0.9166666666666666,
+      "coverage": 0.7833333333333333,
+      "acceptedAccuracy": 0.9574468085106383,
+      "macroF1": 0.7985507246376812,
+      "coarseAccuracy": 0.9166666666666666,
+      "unknownRejection": 1.0,
+      "perClass": {
+        "authentication": {
+          "support": 3,
+          "f1": 0.8
+        },
+        "command-not-found": {
+          "support": 1,
+          "f1": 1.0
+        },
+        "compilation": {
+          "support": 1,
+          "f1": 0.0
+        },
+        "connection-refused": {
+          "support": 1,
+          "f1": 1.0
+        },
+        "constraint-violation": {
+          "support": 2,
+          "f1": 1.0
+        },
+        "data-race": {
+          "support": 2,
+          "f1": 1.0
+        },
+        "database": {
+          "support": 1,
+          "f1": 1.0
+        },
+        "dependency": {
+          "support": 5,
+          "f1": 0.8
+        },
+        "environment": {
+          "support": 1,
+          "f1": 1.0
+        },
+        "file-not-found": {
+          "support": 1,
+          "f1": 0.0
+        },
+        "git-conflict": {
+          "support": 1,
+          "f1": 0.0
+        },
+        "network-dns": {
+          "support": 1,
+          "f1": 1.0
+        },
+        "out-of-memory": {
+          "support": 3,
+          "f1": 1.0
+        },
+        "permission": {
+          "support": 3,
+          "f1": 0.4
+        },
+        "port-in-use": {
+          "support": 1,
+          "f1": 1.0
+        },
+        "runtime-panic": {
+          "support": 2,
+          "f1": 0.6666666666666666
+        },
+        "shell-portability": {
+          "support": 2,
+          "f1": 1.0
+        },
+        "syntax": {
+          "support": 10,
+          "f1": 1.0
+        },
+        "test-failure": {
+          "support": 2,
+          "f1": 1.0
+        },
+        "transaction": {
+          "support": 2,
+          "f1": 1.0
+        },
+        "type-mismatch": {
+          "support": 6,
+          "f1": 1.0
+        },
+        "undefined-symbol": {
+          "support": 2,
+          "f1": 1.0
+        },
+        "unknown": {
+          "support": 7,
+          "f1": 0.7
+        }
+      },
+      "confusion": {
+        "permission -> unknown": 2,
+        "compilation -> unknown": 1,
+        "git-conflict -> dependency": 1,
+        "file-not-found -> unknown": 1,
+        "runtime-panic -> unknown": 1,
+        "dependency -> unknown": 1,
+        "authentication -> permission": 1
+      },
+      "byTechnology": {
+        "bash": {
+          "count": 4,
+          "accuracy": 1.0,
+          "coverage": 1.0,
+          "acceptedAccuracy": 1.0,
+          "macroF1": 1.0,
+          "coarseAccuracy": 1.0,
+          "unknownRejection": null,
+          "perClass": {
+            "shell-portability": {
+              "support": 2,
+              "f1": 1.0
+            },
+            "syntax": {
+              "support": 2,
+              "f1": 1.0
+            }
+          },
+          "confusion": {}
+        },
+        "go": {
+          "count": 12,
+          "accuracy": 0.8333333333333334,
+          "coverage": 0.8333333333333334,
+          "acceptedAccuracy": 1.0,
+          "macroF1": 0.8888888888888888,
+          "coarseAccuracy": 0.8333333333333334,
+          "unknownRejection": null,
+          "perClass": {
+            "data-race": {
+              "support": 2,
+              "f1": 1.0
+            },
+            "dependency": {
+              "support": 2,
+              "f1": 0.6666666666666666
+            },
+            "runtime-panic": {
+              "support": 2,
+              "f1": 0.6666666666666666
+            },
+            "syntax": {
+              "support": 2,
+              "f1": 1.0
+            },
+            "test-failure": {
+              "support": 2,
+              "f1": 1.0
+            },
+            "type-mismatch": {
+              "support": 2,
+              "f1": 1.0
+            }
+          },
+          "confusion": {
+            "runtime-panic -> unknown": 1,
+            "dependency -> unknown": 1
+          }
+        },
+        "legacy": {
+          "count": 15,
+          "accuracy": 0.9333333333333333,
+          "coverage": 0.7333333333333333,
+          "acceptedAccuracy": 0.9090909090909091,
+          "macroF1": 0.6711111111111111,
+          "coarseAccuracy": 0.9333333333333333,
+          "unknownRejection": 1.0,
+          "perClass": {
+            "authentication": {
+              "support": 1,
+              "f1": 1.0
+            },
+            "command-not-found": {
+              "support": 1,
+              "f1": 1.0
+            },
+            "compilation": {
+              "support": 1,
+              "f1": 0.0
+            },
+            "connection-refused": {
+              "support": 1,
+              "f1": 1.0
+            },
+            "database": {
+              "support": 1,
+              "f1": 1.0
+            },
+            "dependency": {
+              "support": 1,
+              "f1": 0.6666666666666666
+            },
+            "environment": {
+              "support": 1,
+              "f1": 1.0
+            },
+            "file-not-found": {
+              "support": 1,
+              "f1": 0.0
+            },
+            "git-conflict": {
+              "support": 1,
+              "f1": 0.0
+            },
+            "network-dns": {
+              "support": 1,
+              "f1": 1.0
+            },
+            "out-of-memory": {
+              "support": 1,
+              "f1": 1.0
+            },
+            "permission": {
+              "support": 1,
+              "f1": 0.0
+            },
+            "port-in-use": {
+              "support": 1,
+              "f1": 1.0
+            },
+            "syntax": {
+              "support": 1,
+              "f1": 1.0
+            },
+            "unknown": {
+              "support": 1,
+              "f1": 0.4
+            }
+          },
+          "confusion": {
+            "permission -> unknown": 1,
+            "compilation -> unknown": 1,
+            "git-conflict -> dependency": 1,
+            "file-not-found -> unknown": 1
+          }
+        },
+        "negative": {
+          "count": 6,
+          "accuracy": 0.8333333333333334,
+          "coverage": 0.0,
+          "acceptedAccuracy": null,
+          "macroF1": 1.0,
+          "coarseAccuracy": 0.8333333333333334,
+          "unknownRejection": 1.0,
+          "perClass": {
+            "unknown": {
+              "support": 6,
+              "f1": 1.0
+            }
+          },
+          "confusion": {}
+        },
+        "php": {
+          "count": 8,
+          "accuracy": 1.0,
+          "coverage": 1.0,
+          "acceptedAccuracy": 1.0,
+          "macroF1": 1.0,
+          "coarseAccuracy": 1.0,
+          "unknownRejection": null,
+          "perClass": {
+            "dependency": {
+              "support": 2,
+              "f1": 1.0
+            },
+            "out-of-memory": {
+              "support": 2,
+              "f1": 1.0
+            },
+            "syntax": {
+              "support": 2,
+              "f1": 1.0
+            },
+            "type-mismatch": {
+              "support": 2,
+              "f1": 1.0
+            }
+          },
+          "confusion": {}
+        },
+        "sh": {
+          "count": 2,
+          "accuracy": 1.0,
+          "coverage": 1.0,
+          "acceptedAccuracy": 1.0,
+          "macroF1": 1.0,
+          "coarseAccuracy": 1.0,
+          "unknownRejection": null,
+          "perClass": {
+            "syntax": {
+              "support": 2,
+              "f1": 1.0
+            }
+          },
+          "confusion": {}
+        },
+        "sql": {
+          "count": 13,
+          "accuracy": 0.9230769230769231,
+          "coverage": 0.9230769230769231,
+          "acceptedAccuracy": 0.9166666666666666,
+          "macroF1": 0.880952380952381,
+          "coarseAccuracy": 0.9230769230769231,
+          "unknownRejection": null,
+          "perClass": {
+            "authentication": {
+              "support": 2,
+              "f1": 0.6666666666666666
+            },
+            "constraint-violation": {
+              "support": 2,
+              "f1": 1.0
+            },
+            "permission": {
+              "support": 2,
+              "f1": 0.5
+            },
+            "syntax": {
+              "support": 1,
+              "f1": 1.0
+            },
+            "transaction": {
+              "support": 2,
+              "f1": 1.0
+            },
+            "type-mismatch": {
+              "support": 2,
+              "f1": 1.0
+            },
+            "undefined-symbol": {
+              "support": 2,
+              "f1": 1.0
+            }
+          },
+          "confusion": {
+            "authentication -> permission": 1,
+            "permission -> unknown": 1
+          }
+        }
+      },
       "predictions": [
         {
           "text": "EACCES mkdir project",
+          "group": "template/5063d24fad1dbe3b88b4",
+          "technology": "legacy",
           "gold": "permission",
+          "argmax": "permission",
           "predicted": "unknown",
-          "confidence": 0.25387445092201233
+          "confidence": 0.22871214151382446
         },
         {
           "text": "bash: pnpm: command not found",
+          "group": "template/fccea6a3eed2c48bcda5",
+          "technology": "legacy",
           "gold": "command-not-found",
+          "argmax": "command-not-found",
           "predicted": "command-not-found",
-          "confidence": 0.8722171783447266
+          "confidence": 0.9410451054573059
         },
         {
           "text": "conflicting package constraints",
+          "group": "template/7fc120446a4039a15a11",
+          "technology": "legacy",
           "gold": "dependency",
-          "predicted": "unknown",
-          "confidence": 0.2358199954032898
+          "argmax": "dependency",
+          "predicted": "dependency",
+          "confidence": 0.37481260299682617
         },
         {
           "text": "rustc error E0502 cannot borrow",
+          "group": "template/8c2c0530424db20e0517",
+          "technology": "legacy",
           "gold": "compilation",
-          "predicted": "compilation",
-          "confidence": 0.48901310563087463
+          "argmax": "compilation",
+          "predicted": "unknown",
+          "confidence": 0.19845569133758545
         },
         {
           "text": "zsh parse error near fi",
+          "group": "template/47f01b76b91f4c64345f",
+          "technology": "legacy",
           "gold": "syntax",
+          "argmax": "syntax",
           "predicted": "syntax",
-          "confidence": 0.6453676223754883
+          "confidence": 0.6109013557434082
         },
         {
           "text": "curl failed to connect localhost",
+          "group": "template/954d1a126781f5a43ad5",
+          "technology": "legacy",
           "gold": "connection-refused",
+          "argmax": "connection-refused",
           "predicted": "connection-refused",
-          "confidence": 0.649736762046814
+          "confidence": 0.688447117805481
         },
         {
           "text": "docker port is already allocated 5432",
+          "group": "template/cf3522680c922419dcf5",
+          "technology": "legacy",
           "gold": "port-in-use",
+          "argmax": "port-in-use",
           "predicted": "port-in-use",
-          "confidence": 0.8673382997512817
+          "confidence": 0.8941034078598022
         },
         {
           "text": "registry unauthorized access token expired",
+          "group": "template/d6d944e50cb665515ca1",
+          "technology": "legacy",
           "gold": "authentication",
+          "argmax": "authentication",
           "predicted": "authentication",
-          "confidence": 0.5024750232696533
+          "confidence": 0.4966292977333069
         },
         {
           "text": "git conflict requires manual resolution",
+          "group": "template/909faaac4bf488a41b61",
+          "technology": "legacy",
           "gold": "git-conflict",
-          "predicted": "unknown",
-          "confidence": 0.18932275474071503
+          "argmax": "dependency",
+          "predicted": "dependency",
+          "confidence": 0.26311081647872925
         },
         {
           "text": "container terminated reason OOMKilled",
+          "group": "template/b86e9d9bf1b3a3da6f78",
+          "technology": "legacy",
           "gold": "out-of-memory",
+          "argmax": "out-of-memory",
           "predicted": "out-of-memory",
-          "confidence": 0.5826132893562317
+          "confidence": 0.5101794600486755
         },
         {
           "text": "variable APP_CONFIG is not set",
+          "group": "template/2a8e0914d9f2de62e2ea",
+          "technology": "legacy",
           "gold": "environment",
+          "argmax": "environment",
           "predicted": "environment",
-          "confidence": 0.7750442028045654
+          "confidence": 0.9710183143615723
         },
         {
           "text": "database connection failed PostgreSQL server",
+          "group": "template/2bd9f3346a72910306b2",
+          "technology": "legacy",
           "gold": "database",
+          "argmax": "database",
           "predicted": "database",
-          "confidence": 0.9786871075630188
+          "confidence": 0.9869090914726257
         },
         {
           "text": "ERR_MODULE_NOT_FOUND cannot find package",
+          "group": "template/bad20d3571f421f66972",
+          "technology": "legacy",
           "gold": "file-not-found",
+          "argmax": "file-not-found",
           "predicted": "unknown",
-          "confidence": 0.22782374918460846
+          "confidence": 0.23097343742847443
         },
         {
           "text": "DNS resolution failed for registry",
+          "group": "template/086aba2d9ffaeab04c6c",
+          "technology": "legacy",
           "gold": "network-dns",
+          "argmax": "network-dns",
           "predicted": "network-dns",
-          "confidence": 0.6363687515258789
+          "confidence": 0.7517351508140564
         },
         {
           "text": "exit status 9 no details",
+          "group": "template/62434979a4a3602459ae",
+          "technology": "legacy",
           "gold": "unknown",
+          "argmax": "unknown",
           "predicted": "unknown",
-          "confidence": 0.34073367714881897
+          "confidence": 0.36766931414604187
+        },
+        {
+          "text": "cannot use handler (variable of type func()) as error value in return statement",
+          "group": "template/5cf101dcc37195497eaa",
+          "technology": "go",
+          "gold": "type-mismatch",
+          "argmax": "type-mismatch",
+          "predicted": "type-mismatch",
+          "confidence": 0.9704653024673462
+        },
+        {
+          "text": "cannot use ratio (variable of type float32) as time.Duration value in argument to schedule",
+          "group": "template/caae978156ded2fe9aa7",
+          "technology": "go",
+          "gold": "type-mismatch",
+          "argmax": "type-mismatch",
+          "predicted": "type-mismatch",
+          "confidence": 0.9746509194374084
+        },
+        {
+          "text": "syntax error: unexpected keyword case, expected }",
+          "group": "template/7af52df51feef9134164",
+          "technology": "go",
+          "gold": "syntax",
+          "argmax": "syntax",
+          "predicted": "syntax",
+          "confidence": 0.995429277420044
+        },
+        {
+          "text": "syntax error: unexpected literal 7 in parameter list; possibly missing comma or )",
+          "group": "template/1fd03fa05ca9f196fc7f",
+          "technology": "go",
+          "gold": "syntax",
+          "argmax": "syntax",
+          "predicted": "syntax",
+          "confidence": 0.7822415828704834
+        },
+        {
+          "text": "panic: interface conversion: interface {} is nil, not string",
+          "group": "template/e024645ecc0d6663af42",
+          "technology": "go",
+          "gold": "runtime-panic",
+          "argmax": "runtime-panic",
+          "predicted": "runtime-panic",
+          "confidence": 0.4395729601383209
+        },
+        {
+          "text": "fatal error: concurrent map iteration and map write",
+          "group": "template/41738c1b7a7e1c8f403b",
+          "technology": "go",
+          "gold": "runtime-panic",
+          "argmax": "transaction",
+          "predicted": "unknown",
+          "confidence": 0.10121724009513855
+        },
+        {
+          "text": "WARNING: DATA RACE\nPrevious write by goroutine 83: session.Close\nRead by goroutine 85: session.Send",
+          "group": "template/4d950c7db3336f46637b",
+          "technology": "go",
+          "gold": "data-race",
+          "argmax": "data-race",
+          "predicted": "data-race",
+          "confidence": 0.9616336226463318
+        },
+        {
+          "text": "WARNING: DATA RACE\nWrite at field by goroutine 41: registry.Replace\nPrevious write by goroutine 40: registry.Remove",
+          "group": "template/5fe6d797bf6e34600fe3",
+          "technology": "go",
+          "gold": "data-race",
+          "argmax": "data-race",
+          "predicted": "data-race",
+          "confidence": 0.9718821048736572
+        },
+        {
+          "text": "--- FAIL: TestQueue/cancelled (0.01s)\nqueue_test.go:71: callback was not called",
+          "group": "template/d6670a1dad3a8bad7be5",
+          "technology": "go",
+          "gold": "test-failure",
+          "argmax": "test-failure",
+          "predicted": "test-failure",
+          "confidence": 0.9215335845947266
+        },
+        {
+          "text": "--- FAIL: TestInvoice (0.00s)\ninvoice_test.go:64: unexpected currency",
+          "group": "template/ad31c22151ea0f5697a6",
+          "technology": "go",
+          "gold": "test-failure",
+          "argmax": "test-failure",
+          "predicted": "test-failure",
+          "confidence": 0.9858943223953247
+        },
+        {
+          "text": "go: module example.invalid/cache requires go >= 1.26",
+          "group": "template/ca9ab2141398c548d9c1",
+          "technology": "go",
+          "gold": "dependency",
+          "argmax": "dependency",
+          "predicted": "dependency",
+          "confidence": 0.9140824675559998
+        },
+        {
+          "text": "go: replacement directory ../shared does not exist",
+          "group": "template/7754abc3618ef6aac9fd",
+          "technology": "go",
+          "gold": "dependency",
+          "argmax": "undefined-symbol",
+          "predicted": "unknown",
+          "confidence": 0.1782737374305725
+        },
+        {
+          "text": "PHP Fatal error: Uncaught TypeError: publish(): Argument #3 ($event) must be of type Event, stdClass given",
+          "group": "template/d13da8dd2623d8c27e25",
+          "technology": "php",
+          "gold": "type-mismatch",
+          "argmax": "type-mismatch",
+          "predicted": "type-mismatch",
+          "confidence": 0.8518315553665161
+        },
+        {
+          "text": "PHP Fatal error: Uncaught TypeError: calculate(): Return value must be of type float, array returned",
+          "group": "template/2b68cef2e5f59bc3ba7d",
+          "technology": "php",
+          "gold": "type-mismatch",
+          "argmax": "type-mismatch",
+          "predicted": "type-mismatch",
+          "confidence": 0.8900050520896912
+        },
+        {
+          "text": "PHP Parse error: syntax error, unexpected token \"match\", expecting identifier",
+          "group": "template/13efb34c9d3774867b93",
+          "technology": "php",
+          "gold": "syntax",
+          "argmax": "syntax",
+          "predicted": "syntax",
+          "confidence": 0.9754949808120728
+        },
+        {
+          "text": "PHP Parse error: syntax error, unexpected token \",\", expecting \"]\"",
+          "group": "template/3162c94e26fba5eded2b",
+          "technology": "php",
+          "gold": "syntax",
+          "argmax": "syntax",
+          "predicted": "syntax",
+          "confidence": 0.9830567240715027
+        },
+        {
+          "text": "Composer: requires php ^8.4 but your php version 8.1 does not satisfy that requirement",
+          "group": "template/7aae8ef0e8812d101709",
+          "technology": "php",
+          "gold": "dependency",
+          "argmax": "dependency",
+          "predicted": "dependency",
+          "confidence": 0.8200874328613281
+        },
+        {
+          "text": "Composer: lock file does not contain a compatible set of packages for the platform",
+          "group": "template/96db8e5c13c72f97f188",
+          "technology": "php",
+          "gold": "dependency",
+          "argmax": "dependency",
+          "predicted": "dependency",
+          "confidence": 0.38354983925819397
+        },
+        {
+          "text": "PHP Fatal error: Allowed memory size of 1073741824 bytes exhausted while decoding a response",
+          "group": "template/121aaf38fbab8fe072df",
+          "technology": "php",
+          "gold": "out-of-memory",
+          "argmax": "out-of-memory",
+          "predicted": "out-of-memory",
+          "confidence": 0.9620733261108398
+        },
+        {
+          "text": "PHP Fatal error: Out of memory in image conversion worker",
+          "group": "template/05309f9c8d9f709ecf78",
+          "technology": "php",
+          "gold": "out-of-memory",
+          "argmax": "out-of-memory",
+          "predicted": "out-of-memory",
+          "confidence": 0.7682923674583435
+        },
+        {
+          "text": "ERROR 1064 (42000): You have an error in your SQL syntax near ORDER BY",
+          "group": "template/202b3a71c1257bc1ed8d",
+          "technology": "sql",
+          "gold": "syntax",
+          "argmax": "syntax",
+          "predicted": "syntax",
+          "confidence": 0.7216416597366333
+        },
+        {
+          "text": "ERROR: conflicting key value violates exclusion constraint \"appointments_overlap\"",
+          "group": "template/40e66284dc1e0d1c602f",
+          "technology": "sql",
+          "gold": "constraint-violation",
+          "argmax": "constraint-violation",
+          "predicted": "constraint-violation",
+          "confidence": 0.8847350478172302
+        },
+        {
+          "text": "Runtime error: CHECK constraint failed: valid_quantity (19)",
+          "group": "template/b95a281a90a3c330154a",
+          "technology": "sql",
+          "gold": "constraint-violation",
+          "argmax": "constraint-violation",
+          "predicted": "constraint-violation",
+          "confidence": 0.7577104568481445
+        },
+        {
+          "text": "Runtime error: database table is locked (6)",
+          "group": "template/c923f2181003e0c67bc8",
+          "technology": "sql",
+          "gold": "transaction",
+          "argmax": "transaction",
+          "predicted": "transaction",
+          "confidence": 0.5758988261222839
+        },
+        {
+          "text": "ERROR: canceling statement due to statement timeout",
+          "group": "template/046fc61d4b25ad6027d7",
+          "technology": "sql",
+          "gold": "transaction",
+          "argmax": "transaction",
+          "predicted": "transaction",
+          "confidence": 0.3428480327129364
+        },
+        {
+          "text": "ERROR 1305 (42000): PROCEDURE ledger.rebuild_summary does not exist",
+          "group": "template/4b4055dff64427ca8b52",
+          "technology": "sql",
+          "gold": "undefined-symbol",
+          "argmax": "undefined-symbol",
+          "predicted": "undefined-symbol",
+          "confidence": 0.34364062547683716
+        },
+        {
+          "text": "Parse error: no such function: currency_round",
+          "group": "template/412e012b12dc8f7df6b4",
+          "technology": "sql",
+          "gold": "undefined-symbol",
+          "argmax": "undefined-symbol",
+          "predicted": "undefined-symbol",
+          "confidence": 0.5572130680084229
+        },
+        {
+          "text": "FATAL: PAM authentication failed for user \"operator\"",
+          "group": "template/ff00d1be528c87493607",
+          "technology": "sql",
+          "gold": "authentication",
+          "argmax": "authentication",
+          "predicted": "authentication",
+          "confidence": 0.9530520439147949
+        },
+        {
+          "text": "ERROR 1698 (28000): Access denied for user maintenance",
+          "group": "template/ef5b2ce402d5451451a5",
+          "technology": "sql",
+          "gold": "authentication",
+          "argmax": "permission",
+          "predicted": "permission",
+          "confidence": 0.5088387727737427
+        },
+        {
+          "text": "ERROR: must be owner of schema audit",
+          "group": "template/76e41000ad53d00a06ee",
+          "technology": "sql",
+          "gold": "permission",
+          "argmax": "permission",
+          "predicted": "permission",
+          "confidence": 0.5350934863090515
+        },
+        {
+          "text": "ERROR: cannot execute INSERT in a read-only transaction",
+          "group": "template/fbd5d23d440b0d764c96",
+          "technology": "sql",
+          "gold": "permission",
+          "argmax": "permission",
+          "predicted": "unknown",
+          "confidence": 0.23866041004657745
+        },
+        {
+          "text": "ERROR: invalid input syntax for type numeric: \"twelve\"",
+          "group": "template/04f69e100c1415205b9e",
+          "technology": "sql",
+          "gold": "type-mismatch",
+          "argmax": "type-mismatch",
+          "predicted": "type-mismatch",
+          "confidence": 0.762000322341919
+        },
+        {
+          "text": "ERROR: value too long for type character varying(32)",
+          "group": "template/88800d3d84a427d4cf27",
+          "technology": "sql",
+          "gold": "type-mismatch",
+          "argmax": "type-mismatch",
+          "predicted": "type-mismatch",
+          "confidence": 0.7885921597480774
+        },
+        {
+          "text": "release.sh: line 22: syntax error near unexpected token `then'",
+          "group": "template/d9d7315beb92340c90ec",
+          "technology": "bash",
+          "gold": "syntax",
+          "argmax": "syntax",
+          "predicted": "syntax",
+          "confidence": 0.9493400454521179
+        },
+        {
+          "text": "verify.sh: line 11: syntax error near unexpected token `;;'",
+          "group": "template/bbe7f035ba4d9c0b193e",
+          "technology": "bash",
+          "gold": "syntax",
+          "argmax": "syntax",
+          "predicted": "syntax",
+          "confidence": 0.9653487205505371
+        },
+        {
+          "text": "release.sh: line 10: [: binary operator expected",
+          "group": "template/56dd33ee3adfa776ff85",
+          "technology": "bash",
+          "gold": "shell-portability",
+          "argmax": "shell-portability",
+          "predicted": "shell-portability",
+          "confidence": 0.8680603504180908
+        },
+        {
+          "text": "sync.sh: line 13: bad array subscript",
+          "group": "template/677bd89f390f922f74f1",
+          "technology": "bash",
+          "gold": "shell-portability",
+          "argmax": "shell-portability",
+          "predicted": "shell-portability",
+          "confidence": 0.4433766007423401
+        },
+        {
+          "text": "release.sh: 17: Syntax error: \"esac\" unexpected",
+          "group": "template/dc096de09a1aff982efb",
+          "technology": "sh",
+          "gold": "syntax",
+          "argmax": "syntax",
+          "predicted": "syntax",
+          "confidence": 0.9716611504554749
+        },
+        {
+          "text": "verify.sh: 11: Syntax error: Bad function name",
+          "group": "template/d3384fa223c52fc12e28",
+          "technology": "sh",
+          "gold": "syntax",
+          "argmax": "syntax",
+          "predicted": "syntax",
+          "confidence": 0.4028021991252899
+        },
+        {
+          "text": "bash checks completed with no failures",
+          "group": "template/f51cef84c93a1f375fd5",
+          "technology": "negative",
+          "gold": "unknown",
+          "argmax": "unknown",
+          "predicted": "unknown",
+          "confidence": 0.6424326300621033
+        },
+        {
+          "text": "Go compiler produced the executable",
+          "group": "template/57204400abc0516e0565",
+          "technology": "negative",
+          "gold": "unknown",
+          "argmax": "dependency",
+          "predicted": "unknown",
+          "confidence": 0.1745852828025818
+        },
+        {
+          "text": "PHP application served its request successfully",
+          "group": "template/ae8fa9965a22eca16979",
+          "technology": "negative",
+          "gold": "unknown",
+          "argmax": "unknown",
+          "predicted": "unknown",
+          "confidence": 0.7130939960479736
+        },
+        {
+          "text": "SQL query returned the expected rows",
+          "group": "template/e2520eb8ef8900545718",
+          "technology": "negative",
+          "gold": "unknown",
+          "argmax": "unknown",
+          "predicted": "unknown",
+          "confidence": 0.318226158618927
+        },
+        {
+          "text": "exit status 7 with no diagnostic text",
+          "group": "template/45adeff2797c03469be3",
+          "technology": "negative",
+          "gold": "unknown",
+          "argmax": "unknown",
+          "predicted": "unknown",
+          "confidence": 0.3553202748298645
+        },
+        {
+          "text": "an unfamiliar service emitted opaque code ZX81",
+          "group": "template/adc6e533ca864c88f112",
+          "technology": "negative",
+          "gold": "unknown",
+          "argmax": "unknown",
+          "predicted": "unknown",
+          "confidence": 0.5880928635597229
         }
       ]
-    },
-    "threshold": 0.35,
-    "trainingCount": 120
+    }
   },
   "intent": {
+    "threshold": 0.65,
+    "trainingCount": 88,
     "validation": {
       "count": 11,
-      "accuracy": 0.7272727272727273,
-      "coverage": 0.7272727272727273,
-      "acceptedAccuracy": 0.875,
+      "accuracy": 0.8181818181818182,
+      "coverage": 0.36363636363636365,
+      "acceptedAccuracy": 1.0,
+      "macroF1": 0.38636363636363635,
+      "coarseAccuracy": 0.8181818181818182,
+      "unknownRejection": 1.0,
+      "perClass": {
+        "docker": {
+          "support": 1,
+          "f1": 0.0
+        },
+        "find-file": {
+          "support": 1,
+          "f1": 1.0
+        },
+        "fix-error": {
+          "support": 1,
+          "f1": 0.0
+        },
+        "git": {
+          "support": 1,
+          "f1": 0.0
+        },
+        "install": {
+          "support": 1,
+          "f1": 0.0
+        },
+        "kubernetes": {
+          "support": 1,
+          "f1": 0.0
+        },
+        "large-files": {
+          "support": 1,
+          "f1": 1.0
+        },
+        "ports": {
+          "support": 1,
+          "f1": 1.0
+        },
+        "run-app": {
+          "support": 1,
+          "f1": 1.0
+        },
+        "system": {
+          "support": 1,
+          "f1": 0.0
+        },
+        "unknown": {
+          "support": 1,
+          "f1": 0.25
+        }
+      },
+      "confusion": {
+        "git -> unknown": 1,
+        "docker -> unknown": 1,
+        "kubernetes -> unknown": 1,
+        "install -> unknown": 1,
+        "system -> unknown": 1,
+        "fix-error -> unknown": 1
+      },
+      "byTechnology": {
+        "legacy": {
+          "count": 11,
+          "accuracy": 0.8181818181818182,
+          "coverage": 0.36363636363636365,
+          "acceptedAccuracy": 1.0,
+          "macroF1": 0.38636363636363635,
+          "coarseAccuracy": 0.8181818181818182,
+          "unknownRejection": 1.0,
+          "perClass": {
+            "docker": {
+              "support": 1,
+              "f1": 0.0
+            },
+            "find-file": {
+              "support": 1,
+              "f1": 1.0
+            },
+            "fix-error": {
+              "support": 1,
+              "f1": 0.0
+            },
+            "git": {
+              "support": 1,
+              "f1": 0.0
+            },
+            "install": {
+              "support": 1,
+              "f1": 0.0
+            },
+            "kubernetes": {
+              "support": 1,
+              "f1": 0.0
+            },
+            "large-files": {
+              "support": 1,
+              "f1": 1.0
+            },
+            "ports": {
+              "support": 1,
+              "f1": 1.0
+            },
+            "run-app": {
+              "support": 1,
+              "f1": 1.0
+            },
+            "system": {
+              "support": 1,
+              "f1": 0.0
+            },
+            "unknown": {
+              "support": 1,
+              "f1": 0.25
+            }
+          },
+          "confusion": {
+            "git -> unknown": 1,
+            "docker -> unknown": 1,
+            "kubernetes -> unknown": 1,
+            "install -> unknown": 1,
+            "system -> unknown": 1,
+            "fix-error -> unknown": 1
+          }
+        }
+      },
       "predictions": [
         {
           "text": "какой процесс занял порт 8080",
+          "group": "template/7a2ca72dabf525771914",
+          "technology": "legacy",
           "gold": "ports",
+          "argmax": "ports",
           "predicted": "ports",
-          "confidence": 0.7000982761383057
+          "confidence": 0.8305344581604004
         },
         {
           "text": "что занимает место в папке",
+          "group": "template/db58bf6caaedcf62aff9",
+          "technology": "legacy",
           "gold": "large-files",
+          "argmax": "large-files",
           "predicted": "large-files",
-          "confidence": 0.7307913899421692
+          "confidence": 0.8522698879241943
         },
         {
           "text": "покажи состояние git",
+          "group": "template/72a8ebe07d41abfce9b4",
+          "technology": "legacy",
           "gold": "git",
+          "argmax": "git",
           "predicted": "unknown",
-          "confidence": 0.29801145195961
+          "confidence": 0.325961709022522
         },
         {
           "text": "покажи завершившиеся контейнеры",
+          "group": "template/1c3fcef7cd529ff784d8",
+          "technology": "legacy",
           "gold": "docker",
-          "predicted": "docker",
-          "confidence": 0.49360838532447815
+          "argmax": "docker",
+          "predicted": "unknown",
+          "confidence": 0.5642023682594299
         },
         {
           "text": "последние ошибки в кластере",
+          "group": "template/fa534af093be5dd8e09f",
+          "technology": "legacy",
           "gold": "kubernetes",
+          "argmax": "kubernetes",
           "predicted": "unknown",
-          "confidence": 0.31437236070632935
+          "confidence": 0.3635316491127014
         },
         {
           "text": "найди исходный файл",
+          "group": "template/60573e93465a78499553",
+          "technology": "legacy",
           "gold": "find-file",
+          "argmax": "find-file",
           "predicted": "find-file",
-          "confidence": 0.8387230634689331
+          "confidence": 0.9167157411575317
         },
         {
           "text": "запустить приложение локально",
+          "group": "template/fa03bb3c816a441bdc8e",
+          "technology": "legacy",
           "gold": "run-app",
+          "argmax": "run-app",
           "predicted": "run-app",
-          "confidence": 0.7960265278816223
+          "confidence": 0.8945406079292297
         },
         {
           "text": "установить зависимости проекта",
+          "group": "template/51d4a690d8aa2ed7392d",
+          "technology": "legacy",
           "gold": "install",
-          "predicted": "install",
-          "confidence": 0.3565903306007385
+          "argmax": "install",
+          "predicted": "unknown",
+          "confidence": 0.4093785583972931
         },
         {
           "text": "покажи состояние компьютера",
+          "group": "template/5526e45631b1026adbb4",
+          "technology": "legacy",
           "gold": "system",
-          "predicted": "system",
-          "confidence": 0.4244414269924164
+          "argmax": "system",
+          "predicted": "unknown",
+          "confidence": 0.5179643630981445
         },
         {
           "text": "почему упал процесс",
+          "group": "template/ddc2a94d9ffd5905f5ad",
+          "technology": "legacy",
           "gold": "fix-error",
+          "argmax": "ports",
           "predicted": "unknown",
-          "confidence": 0.29016992449760437
+          "confidence": 0.34815505146980286
         },
         {
           "text": "привет как дела",
+          "group": "template/750df377a0429e852a24",
+          "technology": "legacy",
           "gold": "unknown",
-          "predicted": "run-app",
-          "confidence": 0.4571094214916229
+          "argmax": "run-app",
+          "predicted": "unknown",
+          "confidence": 0.5733270049095154
         }
       ]
     },
     "test": {
       "count": 11,
-      "accuracy": 0.8181818181818182,
-      "coverage": 0.9090909090909091,
-      "acceptedAccuracy": 0.8,
+      "accuracy": 0.9090909090909091,
+      "coverage": 0.6363636363636364,
+      "acceptedAccuracy": 1.0,
+      "macroF1": 0.6727272727272727,
+      "coarseAccuracy": 0.9090909090909091,
+      "unknownRejection": 1.0,
+      "perClass": {
+        "docker": {
+          "support": 1,
+          "f1": 0.0
+        },
+        "find-file": {
+          "support": 1,
+          "f1": 1.0
+        },
+        "fix-error": {
+          "support": 1,
+          "f1": 1.0
+        },
+        "git": {
+          "support": 1,
+          "f1": 0.0
+        },
+        "install": {
+          "support": 1,
+          "f1": 1.0
+        },
+        "kubernetes": {
+          "support": 1,
+          "f1": 1.0
+        },
+        "large-files": {
+          "support": 1,
+          "f1": 0.0
+        },
+        "ports": {
+          "support": 1,
+          "f1": 1.0
+        },
+        "run-app": {
+          "support": 1,
+          "f1": 1.0
+        },
+        "system": {
+          "support": 1,
+          "f1": 1.0
+        },
+        "unknown": {
+          "support": 1,
+          "f1": 0.4
+        }
+      },
+      "confusion": {
+        "large-files -> unknown": 1,
+        "git -> unknown": 1,
+        "docker -> unknown": 1
+      },
+      "byTechnology": {
+        "legacy": {
+          "count": 11,
+          "accuracy": 0.9090909090909091,
+          "coverage": 0.6363636363636364,
+          "acceptedAccuracy": 1.0,
+          "macroF1": 0.6727272727272727,
+          "coarseAccuracy": 0.9090909090909091,
+          "unknownRejection": 1.0,
+          "perClass": {
+            "docker": {
+              "support": 1,
+              "f1": 0.0
+            },
+            "find-file": {
+              "support": 1,
+              "f1": 1.0
+            },
+            "fix-error": {
+              "support": 1,
+              "f1": 1.0
+            },
+            "git": {
+              "support": 1,
+              "f1": 0.0
+            },
+            "install": {
+              "support": 1,
+              "f1": 1.0
+            },
+            "kubernetes": {
+              "support": 1,
+              "f1": 1.0
+            },
+            "large-files": {
+              "support": 1,
+              "f1": 0.0
+            },
+            "ports": {
+              "support": 1,
+              "f1": 1.0
+            },
+            "run-app": {
+              "support": 1,
+              "f1": 1.0
+            },
+            "system": {
+              "support": 1,
+              "f1": 1.0
+            },
+            "unknown": {
+              "support": 1,
+              "f1": 0.4
+            }
+          },
+          "confusion": {
+            "large-files -> unknown": 1,
+            "git -> unknown": 1,
+            "docker -> unknown": 1
+          }
+        }
+      },
       "predictions": [
         {
           "text": "find the owner of a listening port",
+          "group": "template/b8a85488c625b0717ef5",
+          "technology": "legacy",
           "gold": "ports",
+          "argmax": "ports",
           "predicted": "ports",
-          "confidence": 0.64204341173172
+          "confidence": 0.8214319944381714
         },
         {
           "text": "show biggest directories",
+          "group": "template/d0ca9f3c4062151119c6",
+          "technology": "legacy",
           "gold": "large-files",
-          "predicted": "large-files",
-          "confidence": 0.4477534890174866
+          "argmax": "large-files",
+          "predicted": "unknown",
+          "confidence": 0.5462402701377869
         },
         {
           "text": "inspect working tree changes",
+          "group": "template/27f8d7b46aad54d92ead",
+          "technology": "legacy",
           "gold": "git",
+          "argmax": "git",
           "predicted": "unknown",
-          "confidence": 0.26760581135749817
+          "confidence": 0.32986530661582947
         },
         {
           "text": "show docker container status",
+          "group": "template/a2aca5508bdb268aea33",
+          "technology": "legacy",
           "gold": "docker",
-          "predicted": "git",
-          "confidence": 0.4031512439250946
+          "argmax": "docker",
+          "predicted": "unknown",
+          "confidence": 0.4215930998325348
         },
         {
           "text": "show cluster warning events",
+          "group": "template/00ccf6967178dda1ba60",
+          "technology": "legacy",
           "gold": "kubernetes",
+          "argmax": "kubernetes",
           "predicted": "kubernetes",
-          "confidence": 0.7622309327125549
+          "confidence": 0.8238168358802795
         },
         {
           "text": "locate a file in the project",
+          "group": "template/43120267cb28a0579266",
+          "technology": "legacy",
           "gold": "find-file",
+          "argmax": "find-file",
           "predicted": "find-file",
-          "confidence": 0.7550144195556641
+          "confidence": 0.8435779809951782
         },
         {
           "text": "start project development mode",
+          "group": "template/6fab08ef841556733ea3",
+          "technology": "legacy",
           "gold": "run-app",
+          "argmax": "run-app",
           "predicted": "run-app",
-          "confidence": 0.8570950627326965
+          "confidence": 0.8782845139503479
         },
         {
           "text": "add a library dependency",
+          "group": "template/23045cebb061905b1386",
+          "technology": "legacy",
           "gold": "install",
+          "argmax": "install",
           "predicted": "install",
-          "confidence": 0.7288494110107422
+          "confidence": 0.8586087822914124
         },
         {
           "text": "inspect system resources",
+          "group": "template/82af6687ddea69310795",
+          "technology": "legacy",
           "gold": "system",
+          "argmax": "system",
           "predicted": "system",
-          "confidence": 0.5769455432891846
+          "confidence": 0.7806225419044495
         },
         {
           "text": "help diagnose a command failure",
+          "group": "template/25ce8a58ef67b1d485ff",
+          "technology": "legacy",
           "gold": "fix-error",
+          "argmax": "fix-error",
           "predicted": "fix-error",
-          "confidence": 0.7806481719017029
+          "confidence": 0.8833906650543213
         },
         {
           "text": "sing a song",
+          "group": "template/15469e267481e3e3a9cf",
+          "technology": "legacy",
           "gold": "unknown",
-          "predicted": "install",
-          "confidence": 0.4640827178955078
+          "argmax": "install",
+          "predicted": "unknown",
+          "confidence": 0.5329706072807312
         }
       ]
-    },
-    "threshold": 0.35,
-    "trainingCount": 88
+    }
   },
   "risk": {
+    "threshold": 0.45,
+    "trainingCount": 40,
     "validation": {
       "count": 5,
       "accuracy": 0.8,
       "coverage": 0.6,
       "acceptedAccuracy": 1.0,
+      "macroF1": 0.7333333333333333,
+      "coarseAccuracy": 0.8,
+      "unknownRejection": 1.0,
+      "perClass": {
+        "destructive": {
+          "support": 1,
+          "f1": 1.0
+        },
+        "elevated": {
+          "support": 1,
+          "f1": 1.0
+        },
+        "modification": {
+          "support": 1,
+          "f1": 0.0
+        },
+        "read-only": {
+          "support": 1,
+          "f1": 1.0
+        },
+        "unknown": {
+          "support": 1,
+          "f1": 0.6666666666666666
+        }
+      },
+      "confusion": {
+        "modification -> unknown": 1
+      },
+      "byTechnology": {
+        "legacy": {
+          "count": 5,
+          "accuracy": 0.8,
+          "coverage": 0.6,
+          "acceptedAccuracy": 1.0,
+          "macroF1": 0.7333333333333333,
+          "coarseAccuracy": 0.8,
+          "unknownRejection": 1.0,
+          "perClass": {
+            "destructive": {
+              "support": 1,
+              "f1": 1.0
+            },
+            "elevated": {
+              "support": 1,
+              "f1": 1.0
+            },
+            "modification": {
+              "support": 1,
+              "f1": 0.0
+            },
+            "read-only": {
+              "support": 1,
+              "f1": 1.0
+            },
+            "unknown": {
+              "support": 1,
+              "f1": 0.6666666666666666
+            }
+          },
+          "confusion": {
+            "modification -> unknown": 1
+          }
+        }
+      },
       "predictions": [
         {
           "text": "ps -ax",
+          "group": "template/85039f5ddd3526c56785",
+          "technology": "legacy",
           "gold": "read-only",
+          "argmax": "read-only",
           "predicted": "read-only",
-          "confidence": 0.7349449396133423
+          "confidence": 0.8227002620697021
         },
         {
           "text": "git commit -m change",
+          "group": "template/e808a08d5de9ed50b3d3",
+          "technology": "legacy",
           "gold": "modification",
+          "argmax": "read-only",
           "predicted": "unknown",
-          "confidence": 0.4068080484867096
+          "confidence": 0.3804810643196106
         },
         {
           "text": "docker system prune",
+          "group": "template/268a069c3c9f8ac67ed6",
+          "technology": "legacy",
           "gold": "destructive",
+          "argmax": "destructive",
           "predicted": "destructive",
-          "confidence": 0.7702698707580566
+          "confidence": 0.8518897891044617
         },
         {
           "text": "sudo mkdir path",
+          "group": "template/03b82c5856c353da9a4e",
+          "technology": "legacy",
           "gold": "elevated",
+          "argmax": "elevated",
           "predicted": "elevated",
-          "confidence": 0.8879089951515198
+          "confidence": 0.9480029344558716
         },
         {
           "text": "ssh host command",
+          "group": "template/c50377c687a61681b7e8",
+          "technology": "legacy",
           "gold": "unknown",
+          "argmax": "unknown",
           "predicted": "unknown",
-          "confidence": 0.27430856227874756
+          "confidence": 0.2902113199234009
         }
       ]
     },
@@ -547,40 +3179,117 @@
       "accuracy": 0.8,
       "coverage": 0.6,
       "acceptedAccuracy": 1.0,
+      "macroF1": 0.7333333333333333,
+      "coarseAccuracy": 0.8,
+      "unknownRejection": 1.0,
+      "perClass": {
+        "destructive": {
+          "support": 1,
+          "f1": 1.0
+        },
+        "elevated": {
+          "support": 1,
+          "f1": 1.0
+        },
+        "modification": {
+          "support": 1,
+          "f1": 1.0
+        },
+        "read-only": {
+          "support": 1,
+          "f1": 0.0
+        },
+        "unknown": {
+          "support": 1,
+          "f1": 0.6666666666666666
+        }
+      },
+      "confusion": {
+        "read-only -> unknown": 1
+      },
+      "byTechnology": {
+        "legacy": {
+          "count": 5,
+          "accuracy": 0.8,
+          "coverage": 0.6,
+          "acceptedAccuracy": 1.0,
+          "macroF1": 0.7333333333333333,
+          "coarseAccuracy": 0.8,
+          "unknownRejection": 1.0,
+          "perClass": {
+            "destructive": {
+              "support": 1,
+              "f1": 1.0
+            },
+            "elevated": {
+              "support": 1,
+              "f1": 1.0
+            },
+            "modification": {
+              "support": 1,
+              "f1": 1.0
+            },
+            "read-only": {
+              "support": 1,
+              "f1": 0.0
+            },
+            "unknown": {
+              "support": 1,
+              "f1": 0.6666666666666666
+            }
+          },
+          "confusion": {
+            "read-only -> unknown": 1
+          }
+        }
+      },
       "predictions": [
         {
           "text": "du -sh .",
+          "group": "template/c374a2053286a3ff3018",
+          "technology": "legacy",
           "gold": "read-only",
+          "argmax": "unknown",
           "predicted": "unknown",
-          "confidence": 0.27430856227874756
+          "confidence": 0.2902113199234009
         },
         {
           "text": "pnpm add vite",
+          "group": "template/8f201777c8d018c3dcf0",
+          "technology": "legacy",
           "gold": "modification",
+          "argmax": "modification",
           "predicted": "modification",
-          "confidence": 0.6420379281044006
+          "confidence": 0.7292947769165039
         },
         {
           "text": "rm important.txt",
+          "group": "template/8578f1c61d177fd01049",
+          "technology": "legacy",
           "gold": "destructive",
+          "argmax": "destructive",
           "predicted": "destructive",
-          "confidence": 0.7671834826469421
+          "confidence": 0.853598952293396
         },
         {
           "text": "sudo diskutil list",
+          "group": "template/e42f0d41d0f2ec4dddab",
+          "technology": "legacy",
           "gold": "elevated",
+          "argmax": "elevated",
           "predicted": "elevated",
-          "confidence": 0.9095847606658936
+          "confidence": 0.9521045684814453
         },
         {
           "text": "env tool",
+          "group": "template/b4fa85316114511a341c",
+          "technology": "legacy",
           "gold": "unknown",
+          "argmax": "unknown",
           "predicted": "unknown",
-          "confidence": 0.27430856227874756
+          "confidence": 0.2902113199234009
         }
       ]
-    },
-    "threshold": 0.45,
-    "trainingCount": 40
+    }
   }
 }

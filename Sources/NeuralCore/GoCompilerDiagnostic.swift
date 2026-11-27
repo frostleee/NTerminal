@@ -33,15 +33,15 @@ enum GoCompilerDiagnostic {
                 explanation = "The name `\(undefined[0])` is not defined in this scope."
                 fix = "Check the spelling and scope of `\(undefined[0])`; declare it or use the correct existing name. If it is a package member, check the import and exported name."
             } else if let unused = captures(#"^declared and not used: (.+)$"#, message) {
-                id = "go-003"
+                id = entries.first(where: { $0.technology == "go" && $0.category == "unused-code" })?.id ?? "go-003"
                 explanation = "Variable `\(unused[0])` is declared but never used."
                 fix = "Use `\(unused[0])`, or remove its declaration if it is unnecessary."
             } else if let unused = captures(#"^(.+) declared and not used$"#, message) {
-                id = "go-003"
+                id = entries.first(where: { $0.technology == "go" && $0.category == "unused-code" })?.id ?? "go-003"
                 explanation = "Variable `\(unused[0])` is declared but never used."
                 fix = "Use `\(unused[0])`, or remove its declaration if it is unnecessary."
             } else if let unused = captures(#"^(.+) imported and not used$"#, message) {
-                id = "go-003"
+                id = entries.first(where: { $0.technology == "go" && $0.category == "unused-code" })?.id ?? "go-003"
                 explanation = "The import \(unused[0]) is not used in this file."
                 fix = "Use the imported package, or remove this import if it is unnecessary."
             } else if message.hasPrefix("syntax error:") {

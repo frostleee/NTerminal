@@ -4,6 +4,8 @@ Core ML configurations `.cpuOnly`, `.cpuAndGPU`, `.cpuAndNeuralEngine` and `.all
 
 The CLI monitor queries the public `MLComputePlan.load(contentsOf:configuration:)` API for loaded models. For each neural-network layer `neural monitor` displays supported devices and the preferred device. Missing/failed plans explicitly display Unavailable. This is planning information, not a trace of every executed operation or a utilization measurement.
 
+The benchmark JSON below predates the Go/PHP/SQL/Bash/SH retraining and describes the previous model weights. New-model quality is recorded separately in [ML_MODELS.md](ML_MODELS.md); no new hardware timing or utilization claim is made.
+
 On the tested M1 Pro, the plan reported CPU/GPU/ANE support for the compact network layers. The classifiers preferred CPU in all four tested configurations. The embedding projection preferred ANE in `.cpuAndNeuralEngine` and `.all`, and CPU in CPU-only/CPU+GPU configurations. See raw [benchmark results](Tools/benchmark-results.json).
 
 **ANE utilization is Unavailable.** No percentage, throughput attribution or claim of complete ANE execution is made. No private APIs, root access or power-counter tools are used. MLX is not used and would not itself provide direct ANE execution.

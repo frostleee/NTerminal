@@ -2,56 +2,56 @@
   {
     "text": "какой процесс занял порт 8080",
     "label": "ports",
-    "group": "intent/ports/8"
+    "group": "template/7a2ca72dabf525771914"
   },
   {
     "text": "что занимает место в папке",
     "label": "large-files",
-    "group": "intent/large-files/8"
+    "group": "template/db58bf6caaedcf62aff9"
   },
   {
     "text": "покажи состояние git",
     "label": "git",
-    "group": "intent/git/8"
+    "group": "template/72a8ebe07d41abfce9b4"
   },
   {
     "text": "покажи завершившиеся контейнеры",
     "label": "docker",
-    "group": "intent/docker/8"
+    "group": "template/1c3fcef7cd529ff784d8"
   },
   {
     "text": "последние ошибки в кластере",
     "label": "kubernetes",
-    "group": "intent/kubernetes/8"
+    "group": "template/fa534af093be5dd8e09f"
   },
   {
     "text": "найди исходный файл",
     "label": "find-file",
-    "group": "intent/find-file/8"
+    "group": "template/60573e93465a78499553"
   },
   {
     "text": "запустить приложение локально",
     "label": "run-app",
-    "group": "intent/run-app/8"
+    "group": "template/fa03bb3c816a441bdc8e"
   },
   {
     "text": "установить зависимости проекта",
     "label": "install",
-    "group": "intent/install/8"
+    "group": "template/51d4a690d8aa2ed7392d"
   },
   {
     "text": "покажи состояние компьютера",
     "label": "system",
-    "group": "intent/system/8"
+    "group": "template/5526e45631b1026adbb4"
   },
   {
     "text": "почему упал процесс",
     "label": "fix-error",
-    "group": "intent/fix-error/8"
+    "group": "template/ddc2a94d9ffd5905f5ad"
   },
   {
     "text": "привет как дела",
     "label": "unknown",
-    "group": "intent/unknown/8"
+    "group": "template/750df377a0429e852a24"
   }
 ]

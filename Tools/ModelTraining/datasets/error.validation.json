@@ -2,76 +2,406 @@
   {
     "text": "access denied to workspace",
     "label": "permission",
-    "group": "error/permission/8"
+    "group": "template/7cb3c9bd851b542a4e26",
+    "technology": "legacy"
   },
   {
     "text": "zsh: command not found: yarn",
     "label": "command-not-found",
-    "group": "error/command-not-found/8"
+    "group": "template/b98b919143baf23dfe9a",
+    "technology": "legacy"
   },
   {
     "text": "unable to resolve dependency tree",
     "label": "dependency",
-    "group": "error/dependency/8"
+    "group": "template/90b14c7b3ecd92ca25b8",
+    "technology": "legacy"
   },
   {
     "text": "error TS2307 cannot find module",
     "label": "compilation",
-    "group": "error/compilation/8"
+    "group": "template/268727bc925a0dc41efe",
+    "technology": "legacy"
   },
   {
     "text": "SyntaxError unexpected end of input",
     "label": "syntax",
-    "group": "error/syntax/8"
+    "group": "template/f405ade3edcbe3347b65",
+    "technology": "legacy"
   },
   {
     "text": "dial tcp connection refused",
     "label": "connection-refused",
-    "group": "error/connection-refused/8"
+    "group": "template/f261c0d6a60379a2b974",
+    "technology": "legacy"
   },
   {
     "text": "OSError Errno 48 Address already in use",
     "label": "port-in-use",
-    "group": "error/port-in-use/8"
+    "group": "template/1f2e4789f74d28ceba12",
+    "technology": "legacy"
   },
   {
     "text": "SSH authentication failed",
     "label": "authentication",
-    "group": "error/authentication/8"
+    "group": "template/c0885a85cda97a4cb0c1",
+    "technology": "legacy"
   },
   {
     "text": "CONFLICT modify/delete in README.md",
     "label": "git-conflict",
-    "group": "error/git-conflict/8"
+    "group": "template/4d812a594036ae966fb3",
+    "technology": "legacy"
   },
   {
     "text": "ENOMEM failed to allocate memory",
     "label": "out-of-memory",
-    "group": "error/out-of-memory/8"
+    "group": "template/0d68c3a6962d029939a1",
+    "technology": "legacy"
   },
   {
     "text": "required environment variable is empty",
     "label": "environment",
-    "group": "error/environment/8"
+    "group": "template/9ce5cb527233d96661b7",
+    "technology": "legacy"
   },
   {
     "text": "database connection pool exhausted",
     "label": "database",
-    "group": "error/database/8"
+    "group": "template/3a7cd2d2328e8e96fb58",
+    "technology": "legacy"
   },
   {
     "text": "FileNotFoundError missing configuration",
     "label": "file-not-found",
-    "group": "error/file-not-found/8"
+    "group": "template/60ef5b5648dca22ab246",
+    "technology": "legacy"
   },
   {
     "text": "dial tcp lookup host no such host",
     "label": "network-dns",
-    "group": "error/network-dns/8"
+    "group": "template/5c77b143361dbfd21f86",
+    "technology": "legacy"
   },
   {
     "text": "unknown mystery problem",
     "label": "unknown",
-    "group": "error/unknown/8"
+    "group": "template/1c27e46ab296ffd0c6be",
+    "technology": "legacy"
+  },
+  {
+    "text": "cannot use names (variable of type []string) as []int value in assignment",
+    "label": "type-mismatch",
+    "group": "template/c6ef4a7ed239918d42c7",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "cannot use ready (variable of type chan bool) as bool value in return statement",
+    "label": "type-mismatch",
+    "group": "template/b027fb239029a0a3148a",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "syntax error: unexpected keyword else after top level declaration",
+    "label": "syntax",
+    "group": "template/606ecbe2b9542a9e26d1",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "syntax error: unexpected comma, expected ]",
+    "label": "syntax",
+    "group": "template/8c773399962986be2c85",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "panic: close of closed channel",
+    "label": "runtime-panic",
+    "group": "template/2e38e0fa63bb6b010f99",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "panic: runtime error: integer divide by zero",
+    "label": "runtime-panic",
+    "group": "template/8bf82c6b5ec95f1b3cfe",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "WARNING: DATA RACE\nRead at address by goroutine 100: state.Snapshot\nWrite by goroutine 99: state.Commit",
+    "label": "data-race",
+    "group": "template/9ca0bf42ed40acfaf7f3",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "WARNING: DATA RACE\nConcurrent reads and writes detected by race detector\nFound 4 data race(s)",
+    "label": "data-race",
+    "group": "template/db51f21039a00aecfd83",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "--- FAIL: TestRetry (0.01s)\nretry_test.go:21: attempts 2, expected 3",
+    "label": "test-failure",
+    "group": "template/4ca157f425fee03dddc3",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "--- FAIL: TestBalance (0.00s)\nbalance_test.go:5: invalid total",
+    "label": "test-failure",
+    "group": "template/fd49cb82b0e1a4d9f197",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "no required module provides package example.invalid/database/adapter",
+    "label": "dependency",
+    "group": "template/48d21745eb07cc73befc",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "go: inconsistent vendoring in project: dependency explicitly required in go.mod is not marked explicit",
+    "label": "dependency",
+    "group": "template/34bd41ed29727b37939c",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "PHP Fatal error: Uncaught TypeError: User::id(): Return value must be of type int, string returned",
+    "label": "type-mismatch",
+    "group": "template/3c0f7490acef5ee77296",
+    "technology": "php",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "PHP Fatal error: Uncaught TypeError: Cannot assign null to property Config::$name of type string",
+    "label": "type-mismatch",
+    "group": "template/bf791f8ca98f7bfb2f3b",
+    "technology": "php",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "PHP Warning: Undefined property: Invoice::$tax",
+    "label": "undefined-symbol",
+    "group": "template/992a3c5430b2d8a4cc75",
+    "technology": "php",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "PHP Fatal error: Uncaught Error: Interface \"App\\Contracts\\Encoder\" not found",
+    "label": "undefined-symbol",
+    "group": "template/3f9e0e6598aa573e5fe5",
+    "technology": "php",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "PHP Parse error: syntax error, unexpected token \"=>\"",
+    "label": "syntax",
+    "group": "template/67f8ab8d0a3e9a81dfba",
+    "technology": "php",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "PHP Parse error: Unclosed \"(\" does not match \"]\"",
+    "label": "syntax",
+    "group": "template/ab30aba222143cf2f9f1",
+    "technology": "php",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "PHP Startup: Unable to load dynamic library sodium: image not found",
+    "label": "dependency",
+    "group": "template/21e718b8328540544d44",
+    "technology": "php",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "Composer: package requires ext-zip but it has the wrong version",
+    "label": "dependency",
+    "group": "template/97dd1941ab869f68cc7d",
+    "technology": "php",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "PHP Fatal error: Allowed memory size of 536870912 bytes exhausted during export",
+    "label": "out-of-memory",
+    "group": "template/ed18c02ee1df573b1630",
+    "technology": "php",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "PHP Fatal error: Out of memory (allocated 16777216 bytes) in serializer",
+    "label": "out-of-memory",
+    "group": "template/8d9b46265c4533eac3a8",
+    "technology": "php",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "Parse error: near \"JOIN\": syntax error",
+    "label": "syntax",
+    "group": "template/38011425c248b29ddcbe",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails",
+    "label": "constraint-violation",
+    "group": "template/0f61c96e0ed236ce6bdc",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "Runtime error: NOT NULL constraint failed: accounts.owner (19)",
+    "label": "constraint-violation",
+    "group": "template/582e0c540c0d0f2f9af9",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "ERROR: could not serialize access due to read/write dependencies among transactions",
+    "label": "transaction",
+    "group": "template/7d1b17b7a6abae76eff1",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "ERROR: canceling statement due to lock timeout",
+    "label": "transaction",
+    "group": "template/3607eaf347c6028e5b63",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "ERROR: function calculate_tax(integer) does not exist",
+    "label": "undefined-symbol",
+    "group": "template/256d0e08d15f0367c083",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "ERROR: schema \"reporting\" does not exist",
+    "label": "undefined-symbol",
+    "group": "template/8d3cda259af8c81eb8e6",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "FATAL: Peer authentication failed for user \"worker\"",
+    "label": "authentication",
+    "group": "template/85c263037c3852f84438",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "FATAL: certificate authentication failed for user \"reporter\"",
+    "label": "authentication",
+    "group": "template/de0e63c54a2ffd488932",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "ERROR: permission denied for database analytics",
+    "label": "permission",
+    "group": "template/ea15c88e198d4c5531eb",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "ERROR 1227 (42000): Access denied; you need the CREATE privilege for this operation",
+    "label": "permission",
+    "group": "template/b3fb99f3fa6807e4d462",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "ERROR: invalid input syntax for type boolean: \"maybe\"",
+    "label": "type-mismatch",
+    "group": "template/01ba79a40113435c58bf",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "ERROR 1292 (22007): Incorrect datetime value for column created_at",
+    "label": "type-mismatch",
+    "group": "template/377d12abffb9517f5acf",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "sync.sh: line 15: syntax error near unexpected token `else'",
+    "label": "syntax",
+    "group": "template/6ea9aafd9de6e4dc6f00",
+    "technology": "bash",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "batch.sh: line 6: unexpected EOF while looking for matching `)'",
+    "label": "syntax",
+    "group": "template/745fe69d13102ffd98d7",
+    "technology": "bash",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "check.sh: line 9: conditional unary operator expected",
+    "label": "shell-portability",
+    "group": "template/ec0ab9d243f06c710128",
+    "technology": "bash",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "report.sh: line 6: [: argument expected",
+    "label": "shell-portability",
+    "group": "template/432d4cebdbdba6dfde18",
+    "technology": "bash",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "archive.sh: 10: Syntax error: \"else\" unexpected",
+    "label": "syntax",
+    "group": "template/1f0efcf2486bbd013c9a",
+    "technology": "sh",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "queue.sh: 8: Syntax error: end of file unexpected (expecting \"done\")",
+    "label": "syntax",
+    "group": "template/a02f6519080d5cdb4612",
+    "technology": "sh",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "php worker finished successfully",
+    "label": "unknown",
+    "group": "template/420234f02076d239b28e",
+    "technology": "negative",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "psql command completed normally",
+    "label": "unknown",
+    "group": "template/84abd0e122b8d51632f3",
+    "technology": "negative",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "go test returned ok app/service",
+    "label": "unknown",
+    "group": "template/165f79ab0efee8103941",
+    "technology": "negative",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "sh finished all scheduled steps",
+    "label": "unknown",
+    "group": "template/8e315215f63173eb7d38",
+    "technology": "negative",
+    "provenance": "authored-synthetic-cc0"
   }
 ]

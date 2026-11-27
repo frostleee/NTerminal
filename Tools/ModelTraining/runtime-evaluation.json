@@ -1,0 +1,97 @@
+{
+  "description": "Known authored integration fixtures executed with real tools; not unseen model-accuracy evidence.",
+  "modelVersion": "0a591b5313fcddb3",
+  "fixtures": [
+    {
+      "name": "Go type mismatch",
+      "command": "go run main.go",
+      "title": "Go type error",
+      "passed": true,
+      "output": "# command-line-arguments\n<fixture>/main.go:2:31: cannot use \"hello\" (untyped string constant) as int value in variable declaration\n"
+    },
+    {
+      "name": "Go unknown name",
+      "command": "go run main.go",
+      "title": "Go type error",
+      "passed": true,
+      "output": "# command-line-arguments\n<fixture>/main.go:2:23: undefined: missingInvoice\n"
+    },
+    {
+      "name": "Go unused variable",
+      "command": "go run main.go",
+      "title": "Go unused declaration",
+      "passed": true,
+      "output": "# command-line-arguments\n<fixture>/main.go:2:19: count declared and not used\n"
+    },
+    {
+      "name": "bash required variable",
+      "command": "bash run.sh",
+      "title": "Bash required variable unset",
+      "passed": true,
+      "output": "<fixture>/run.sh: line 2: NEURAL_SMOKE_MISSING: unbound variable\n"
+    },
+    {
+      "name": "bash syntax",
+      "command": "bash -n run.sh",
+      "title": "Bash syntax error",
+      "passed": true,
+      "output": "<fixture>/run.sh: line 3: syntax error: unexpected end of file\n"
+    },
+    {
+      "name": "sh required variable",
+      "command": "sh run.sh",
+      "title": "POSIX sh required variable unset",
+      "passed": true,
+      "output": "<fixture>/run.sh: line 2: NEURAL_SMOKE_MISSING: unbound variable\n"
+    },
+    {
+      "name": "sh syntax",
+      "command": "sh -n run.sh",
+      "title": "POSIX sh syntax error",
+      "passed": true,
+      "output": "<fixture>/run.sh: line 3: syntax error: unexpected end of file\n"
+    },
+    {
+      "name": "SQLite missing table",
+      "command": "sqlite3 :memory:",
+      "title": "SQL table or relation missing",
+      "passed": true,
+      "output": "Error: in prepare, no such table: absent_table\n"
+    },
+    {
+      "name": "SQLite unique constraint",
+      "command": "sqlite3 :memory:",
+      "title": "SQL unique constraint violation",
+      "passed": true,
+      "output": "Error: stepping, UNIQUE constraint failed: sample.code (19)\n"
+    },
+    {
+      "name": "SQLite syntax",
+      "command": "sqlite3 :memory:",
+      "title": "SQL syntax error",
+      "passed": true,
+      "output": "Error: in prepare, near \"SELEC\": syntax error\n  SELEC 1;\n  ^--- error here\n"
+    },
+    {
+      "name": "PHP argument type",
+      "command": "php worker.php",
+      "title": "PHP type mismatch",
+      "passed": true,
+      "output": "\nFatal error: Uncaught TypeError: save(): Argument #1 ($count) must be of type int, string given, called in Command line code on line 1 and defined in Command line code:1\nStack trace:\n#0 Command line code(1): save('hello')\n#1 {main}\n  thrown in Command line code on line 1\n"
+    },
+    {
+      "name": "PHP undefined function",
+      "command": "php worker.php",
+      "title": "PHP undefined function",
+      "passed": true,
+      "output": "\nFatal error: Uncaught Error: Call to undefined function missing_invoice_formatter() in Command line code:1\nStack trace:\n#0 {main}\n  thrown in Command line code on line 1\n"
+    },
+    {
+      "name": "PHP syntax",
+      "command": "php -l worker.php",
+      "title": "PHP syntax failure",
+      "passed": true,
+      "output": "\nParse error: Unclosed '{' in Command line code on line 1\n"
+    }
+  ]
+}

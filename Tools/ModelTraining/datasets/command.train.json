@@ -2,441 +2,644 @@
   {
     "text": "git status",
     "label": "git",
-    "group": "command/git/0"
+    "group": "template/f0c4e231c993c415e782"
   },
   {
     "text": "git diff --stat",
     "label": "git",
-    "group": "command/git/1"
+    "group": "template/a3b4b56036f20137bdfe"
   },
   {
     "text": "git log --oneline",
     "label": "git",
-    "group": "command/git/2"
+    "group": "template/968145a8c9b5bcb3233b"
   },
   {
     "text": "git branch -vv",
     "label": "git",
-    "group": "command/git/3"
+    "group": "template/d512d9b6afabe697fa65"
   },
   {
     "text": "git merge feature",
     "label": "git",
-    "group": "command/git/4"
+    "group": "template/b7d403c741e7e61b438c"
   },
   {
     "text": "git rebase main",
     "label": "git",
-    "group": "command/git/5"
+    "group": "template/c701fae3793fd6deab9e"
   },
   {
     "text": "git show HEAD",
     "label": "git",
-    "group": "command/git/6"
+    "group": "template/16da652877fdf4afb976"
   },
   {
     "text": "git fetch origin",
     "label": "git",
-    "group": "command/git/7"
+    "group": "template/08b722b491c551ac0b41"
   },
   {
     "text": "docker compose up",
     "label": "docker",
-    "group": "command/docker/0"
+    "group": "template/bd9480abf26535bf861b"
   },
   {
     "text": "docker ps -a",
     "label": "docker",
-    "group": "command/docker/1"
+    "group": "template/78f9380307f0730d480d"
   },
   {
     "text": "docker build .",
     "label": "docker",
-    "group": "command/docker/2"
+    "group": "template/d44876b1d00cc2298aeb"
   },
   {
     "text": "docker images",
     "label": "docker",
-    "group": "command/docker/3"
+    "group": "template/0ad12e6d0e79239a8610"
   },
   {
     "text": "docker logs app",
     "label": "docker",
-    "group": "command/docker/4"
+    "group": "template/5276bd22493563adb30c"
   },
   {
     "text": "docker inspect service",
     "label": "docker",
-    "group": "command/docker/5"
+    "group": "template/59f5458fdfe9059a30b4"
   },
   {
     "text": "docker run alpine",
     "label": "docker",
-    "group": "command/docker/6"
+    "group": "template/a5d8c216f25dd4e55c29"
   },
   {
     "text": "docker context ls",
     "label": "docker",
-    "group": "command/docker/7"
+    "group": "template/b447cd133b0f7492175f"
   },
   {
     "text": "kubectl get pods",
     "label": "kubernetes",
-    "group": "command/kubernetes/0"
+    "group": "template/e2d08005a2ca978848e6"
   },
   {
     "text": "kubectl describe deployment app",
     "label": "kubernetes",
-    "group": "command/kubernetes/1"
+    "group": "template/45c8dfb1a34c727de4c6"
   },
   {
     "text": "kubectl logs pod",
     "label": "kubernetes",
-    "group": "command/kubernetes/2"
+    "group": "template/f3be6ad14ff288185311"
   },
   {
     "text": "kubectl config current-context",
     "label": "kubernetes",
-    "group": "command/kubernetes/3"
+    "group": "template/af6e1743dc6fddbba16e"
   },
   {
     "text": "kubectl get services",
     "label": "kubernetes",
-    "group": "command/kubernetes/4"
+    "group": "template/55a5409c9c65282e417a"
   },
   {
     "text": "kubectl rollout status deployment/app",
     "label": "kubernetes",
-    "group": "command/kubernetes/5"
+    "group": "template/1f8d5eb001e0bc8d4d05"
   },
   {
     "text": "helm list",
     "label": "kubernetes",
-    "group": "command/kubernetes/6"
+    "group": "template/84aea0f0ebc61dfe3153"
   },
   {
     "text": "kubectl get events",
     "label": "kubernetes",
-    "group": "command/kubernetes/7"
+    "group": "template/5e4189a626dead119352"
   },
   {
     "text": "npm install",
     "label": "package",
-    "group": "command/package/0"
+    "group": "template/3a83d67953a5b0585920"
   },
   {
     "text": "pnpm add react",
     "label": "package",
-    "group": "command/package/1"
+    "group": "template/73dd6e8258ba048aa33f"
   },
   {
     "text": "yarn install",
     "label": "package",
-    "group": "command/package/2"
+    "group": "template/e6d45bc98e01b443185c"
   },
   {
     "text": "bun add vite",
     "label": "package",
-    "group": "command/package/3"
+    "group": "template/c4f96db5eb5475c05ef0"
   },
   {
     "text": "pip install requests",
     "label": "package",
-    "group": "command/package/4"
+    "group": "template/0de34fbd1f4afe450ac6"
   },
   {
     "text": "composer install",
     "label": "package",
-    "group": "command/package/5"
+    "group": "template/5badeed539a30b54d386"
   },
   {
     "text": "brew install jq",
     "label": "package",
-    "group": "command/package/6"
+    "group": "template/c2437fd987c32620f22f"
   },
   {
     "text": "cargo add serde",
     "label": "package",
-    "group": "command/package/7"
+    "group": "template/c748f1016f92bfd620c9"
   },
   {
     "text": "make build",
     "label": "build",
-    "group": "command/build/0"
+    "group": "template/4bdc29d3f2eeffdc8c8d"
   },
   {
     "text": "cargo build",
     "label": "build",
-    "group": "command/build/1"
+    "group": "template/a8c17f46d00e34baab0d"
   },
   {
     "text": "go build ./...",
-    "label": "build",
-    "group": "command/build/2"
+    "label": "go",
+    "group": "template/f097ab831a27b4cc7f4e"
   },
   {
     "text": "swift build",
     "label": "build",
-    "group": "command/build/3"
+    "group": "template/842a51456b4b1b5fde6a"
   },
   {
     "text": "npm run build",
     "label": "build",
-    "group": "command/build/4"
+    "group": "template/ff7665b0afd70cdbf75e"
   },
   {
     "text": "pnpm build",
     "label": "build",
-    "group": "command/build/5"
+    "group": "template/79eb158c1014b6774b44"
   },
   {
     "text": "xcodebuild",
     "label": "build",
-    "group": "command/build/6"
+    "group": "template/d92799e095d90fe62efc"
   },
   {
     "text": "cmake --build build",
     "label": "build",
-    "group": "command/build/7"
+    "group": "template/4d8ca6c11deb691884c8"
   },
   {
     "text": "go test ./...",
-    "label": "test",
-    "group": "command/test/0"
+    "label": "go",
+    "group": "template/4771aee149f25842741b"
   },
   {
     "text": "cargo test",
     "label": "test",
-    "group": "command/test/1"
+    "group": "template/bbedc8c556f8826375a5"
   },
   {
     "text": "swift test",
     "label": "test",
-    "group": "command/test/2"
+    "group": "template/fb9d3261d4a9a34a94d0"
   },
   {
     "text": "pytest",
     "label": "test",
-    "group": "command/test/3"
+    "group": "template/444619ec77f37ed1ab73"
   },
   {
     "text": "npm test",
     "label": "test",
-    "group": "command/test/4"
+    "group": "template/410e36d950320fccd811"
   },
   {
     "text": "pnpm test",
     "label": "test",
-    "group": "command/test/5"
+    "group": "template/5669e99936878178b980"
   },
   {
     "text": "yarn test",
     "label": "test",
-    "group": "command/test/6"
+    "group": "template/109c4c3fcc282f2db03d"
   },
   {
     "text": "bun test",
     "label": "test",
-    "group": "command/test/7"
+    "group": "template/dc433be4af97905d510e"
   },
   {
     "text": "curl https://example.com",
     "label": "network",
-    "group": "command/network/0"
+    "group": "template/8f286f493b421d8b2329"
   },
   {
     "text": "ping localhost",
     "label": "network",
-    "group": "command/network/1"
+    "group": "template/629f547b7d844ae613cf"
   },
   {
     "text": "dig example.org",
     "label": "network",
-    "group": "command/network/2"
+    "group": "template/2359ea9c662d045ae6c1"
   },
   {
     "text": "nslookup host",
     "label": "network",
-    "group": "command/network/3"
+    "group": "template/abfcb4bd38d1118fc146"
   },
   {
     "text": "ssh user@server",
     "label": "network",
-    "group": "command/network/4"
+    "group": "template/b042118c947a4861c2a9"
   },
   {
     "text": "lsof -iTCP",
     "label": "network",
-    "group": "command/network/5"
+    "group": "template/843a1ce9eba2a70d143e"
   },
   {
     "text": "wget https://example.org",
     "label": "network",
-    "group": "command/network/6"
+    "group": "template/7c2d7de843ef63be1368"
   },
   {
     "text": "traceroute host",
     "label": "network",
-    "group": "command/network/7"
+    "group": "template/0dca219d28f8969bf490"
   },
   {
     "text": "ls -la",
     "label": "files",
-    "group": "command/files/0"
+    "group": "template/d647a481f82a8450ab52"
   },
   {
     "text": "find . -name main.go",
     "label": "files",
-    "group": "command/files/1"
+    "group": "template/dd487d65e88a7db9a482"
   },
   {
     "text": "du -sh .",
     "label": "files",
-    "group": "command/files/2"
+    "group": "template/a5f5f8e311fd4f0a8b88"
   },
   {
     "text": "pwd",
     "label": "files",
-    "group": "command/files/3"
+    "group": "template/17e798889a0f60fb95af"
   },
   {
     "text": "cp source target",
     "label": "files",
-    "group": "command/files/4"
+    "group": "template/50e551e3425669702d5c"
   },
   {
     "text": "mv old new",
     "label": "files",
-    "group": "command/files/5"
+    "group": "template/23b32c66093fe647296e"
   },
   {
     "text": "mkdir project",
     "label": "files",
-    "group": "command/files/6"
+    "group": "template/8163e6cfca5d708e66e6"
   },
   {
     "text": "cat README.md",
     "label": "files",
-    "group": "command/files/7"
+    "group": "template/0df81b61b6bf5a3a36ab"
   },
   {
     "text": "psql -l",
     "label": "database",
-    "group": "command/database/0"
+    "group": "template/d078ecd2260b6da0fe1c"
   },
   {
     "text": "mysql --version",
     "label": "database",
-    "group": "command/database/1"
+    "group": "template/fa6a5fd2c2987a82bb6e"
   },
   {
     "text": "redis-cli ping",
     "label": "database",
-    "group": "command/database/2"
+    "group": "template/0b2ee069878037b2fb82"
   },
   {
     "text": "sqlite3 data.db",
     "label": "database",
-    "group": "command/database/3"
+    "group": "template/8b6db22b9d5a83bf8b1a"
   },
   {
     "text": "mongosh --version",
     "label": "database",
-    "group": "command/database/4"
+    "group": "template/75718392cf7ad2cd5e80"
   },
   {
     "text": "pg_isready",
     "label": "database",
-    "group": "command/database/5"
+    "group": "template/c1c9e8dcce39ff05fa97"
   },
   {
     "text": "mysqladmin ping",
     "label": "database",
-    "group": "command/database/6"
+    "group": "template/95a9094a423b10123dea"
   },
   {
     "text": "createdb app",
     "label": "database",
-    "group": "command/database/7"
+    "group": "template/e35a1bef79ed85e414ca"
   },
   {
     "text": "ps -ax",
     "label": "system",
-    "group": "command/system/0"
+    "group": "template/c695d0f73fefc6522712"
   },
   {
     "text": "top -l 1",
     "label": "system",
-    "group": "command/system/1"
+    "group": "template/a6000b55c421e6f41af3"
   },
   {
     "text": "vm_stat",
     "label": "system",
-    "group": "command/system/2"
+    "group": "template/86a17fe74d4621b8eb98"
   },
   {
     "text": "df -h",
     "label": "system",
-    "group": "command/system/3"
+    "group": "template/4d3298d36f68bd028c5c"
   },
   {
     "text": "uname -a",
     "label": "system",
-    "group": "command/system/4"
+    "group": "template/07e343e0f3d1a8a4ecc6"
   },
   {
     "text": "sw_vers",
     "label": "system",
-    "group": "command/system/5"
+    "group": "template/eb6b353f5bf441164682"
   },
   {
     "text": "uptime",
     "label": "system",
-    "group": "command/system/6"
+    "group": "template/0c4c9486747304c2f844"
   },
   {
     "text": "id",
     "label": "system",
-    "group": "command/system/7"
+    "group": "template/1d58604ac3bda4483770"
   },
   {
     "text": "hello there",
     "label": "unknown",
-    "group": "command/unknown/0"
+    "group": "template/ccb4084b21980d668875"
   },
   {
     "text": "frobnicate widget",
     "label": "unknown",
-    "group": "command/unknown/1"
+    "group": "template/7f0d79c8e25e9213881f"
   },
   {
     "text": "some unrecognized input",
     "label": "unknown",
-    "group": "command/unknown/2"
+    "group": "template/5798f6281ee29a7ee89f"
   },
   {
     "text": "?",
     "label": "unknown",
-    "group": "command/unknown/3"
+    "group": "template/4dbebcdb0212af796ae2"
   },
   {
     "text": "echo a greeting",
     "label": "unknown",
-    "group": "command/unknown/4"
+    "group": "template/20ac9bb49a1795467e75"
   },
   {
     "text": "printf hello",
     "label": "unknown",
-    "group": "command/unknown/5"
+    "group": "template/6e8566beefe9e531b739"
   },
   {
     "text": "true",
     "label": "unknown",
-    "group": "command/unknown/6"
+    "group": "template/96579a52abba765c656a"
   },
   {
     "text": "false",
     "label": "unknown",
-    "group": "command/unknown/7"
+    "group": "template/777f5d12aeb90b9ad4fc"
+  },
+  {
+    "text": "go build ./cmd/service",
+    "label": "go",
+    "technology": "go",
+    "group": "template/e92ad2041073bd05381d",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "go test -race ./internal/...",
+    "label": "go",
+    "technology": "go",
+    "group": "template/c8441dd7a163d4f71a8a",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "go run ./cmd/worker",
+    "label": "go",
+    "technology": "go",
+    "group": "template/5061b4540492ef68b501",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "go vet ./...",
+    "label": "go",
+    "technology": "go",
+    "group": "template/3773cf94790590cc2191",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "go env GOMOD",
+    "label": "go",
+    "technology": "go",
+    "group": "template/42df585f807033f95dd6",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "go list -m all",
+    "label": "go",
+    "technology": "go",
+    "group": "template/9fd78f54aab0d0f7a61b",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "php -l app.php",
+    "label": "php",
+    "technology": "php",
+    "group": "template/53ce9192ecccd1a9f161",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "php artisan queue:work",
+    "label": "php",
+    "technology": "php",
+    "group": "template/9affac63f6a4cefbb4a8",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "php bin/console about",
+    "label": "php",
+    "technology": "php",
+    "group": "template/ba7eca7872ebc16bb903",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "php -m",
+    "label": "php",
+    "technology": "php",
+    "group": "template/56eb896d5ddb5ebb6a8f",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "php --version",
+    "label": "php",
+    "technology": "php",
+    "group": "template/4bde223dec91585ef0b4",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "php worker.php",
+    "label": "php",
+    "technology": "php",
+    "group": "template/d728fac9db1ae5a438aa",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "psql -d app -f query.sql",
+    "label": "database",
+    "technology": "sql",
+    "group": "template/ec7fc854697b8cf3f459",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "mysql --database=app",
+    "label": "database",
+    "technology": "sql",
+    "group": "template/faf9106121cab32a9454",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "sqlite3 app.db",
+    "label": "database",
+    "technology": "sql",
+    "group": "template/e0ca36d0443ab23623c2",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "mariadb --version",
+    "label": "database",
+    "technology": "sql",
+    "group": "template/a020723fa407d851efa2",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "psql --version",
+    "label": "database",
+    "technology": "sql",
+    "group": "template/a6fe12f3aa4e6bea270f",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "bash deploy.sh",
+    "label": "shell",
+    "technology": "bash",
+    "group": "template/a75398245ab00ab247ef",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "bash -n worker.sh",
+    "label": "shell",
+    "technology": "bash",
+    "group": "template/8830f6a35b3ca5417794",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "bash --version",
+    "label": "shell",
+    "technology": "bash",
+    "group": "template/f6faa10e4d4f0de18180",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "bash -u job.sh",
+    "label": "shell",
+    "technology": "bash",
+    "group": "template/69350f21c8f9906870fe",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "bash -e check.sh",
+    "label": "shell",
+    "technology": "bash",
+    "group": "template/73972b659ff3008e70bb",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "bash -x build.sh",
+    "label": "shell",
+    "technology": "bash",
+    "group": "template/34351ad251036b6a9266",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "sh deploy.sh",
+    "label": "shell",
+    "technology": "sh",
+    "group": "template/fbedfe97ae56f35822c6",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "sh -n worker.sh",
+    "label": "shell",
+    "technology": "sh",
+    "group": "template/274399c5a79e714f9e7d",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "sh -u job.sh",
+    "label": "shell",
+    "technology": "sh",
+    "group": "template/29194bd7f26bb5bd4d1a",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "sh -e check.sh",
+    "label": "shell",
+    "technology": "sh",
+    "group": "template/65e29de630214fed2482",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "sh -x build.sh",
+    "label": "shell",
+    "technology": "sh",
+    "group": "template/85266eb3b120813c32a1",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "sh -f batch.sh",
+    "label": "shell",
+    "technology": "sh",
+    "group": "template/66d9ec86e6c0278263ac",
+    "provenance": "authored-synthetic-cc0"
   }
 ]

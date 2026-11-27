@@ -6,7 +6,7 @@ The primary product is the `neural` command-line executable. Terminal.app owns i
 
 - **NeuralCLI**: argument parsing, manual `inspect`, session attachment, explicit copy/explain/ask/history/monitor commands and portable packaging.
 - **NeuralShell**: byte-transparent PTY relay, local bounded RPC, inline-card rendering and a session-scoped assistant actor.
-- **NeuralCore**: existing Core ML provider, analysis/retrieval/security/redaction/context and SQLite modules.
+- **NeuralCore**: Core ML classifiers/embeddings, literal-evidence retrieval, deterministic Go/PHP/SQL/Bash/SH diagnostic enrichment, security/redaction/context and SQLite. History embedding versions prevent reuse of vectors from older weights.
 - **SwiftTerm**: the unmodified upstream MIT package at `a480ce66166c9d23798580c1d4d845434b97d24a`, fetched by SwiftPM. Neural uses its LocalProcess/PTY transport. The upstream library also compiles emulator and macOS view support and runs its build-info plugin; Neural does not create those views or a separate terminal window. `Package.resolved` pins transitive dependencies. Runtime needs no dependency download.
 
 ```mermaid

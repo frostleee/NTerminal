@@ -2,601 +2,2170 @@
   {
     "text": "permission denied opening file",
     "label": "permission",
-    "group": "error/permission/0"
+    "group": "template/84814a9d7b7b8a041b8b",
+    "technology": "legacy"
   },
   {
     "text": "EACCES writing package cache",
     "label": "permission",
-    "group": "error/permission/1"
+    "group": "template/560eec363fb0a49ed79d",
+    "technology": "legacy"
   },
   {
     "text": "Operation not permitted by macOS",
     "label": "permission",
-    "group": "error/permission/2"
+    "group": "template/dcc0e8acb718210399ec",
+    "technology": "legacy"
   },
   {
     "text": "PermissionError access to directory",
     "label": "permission",
-    "group": "error/permission/3"
+    "group": "template/96411d5f492c6995a417",
+    "technology": "legacy"
   },
   {
     "text": "cannot create file access denied",
     "label": "permission",
-    "group": "error/permission/4"
+    "group": "template/ace73e6c08f7636492ef",
+    "technology": "legacy"
   },
   {
     "text": "Forbidden cannot list resource",
     "label": "permission",
-    "group": "error/permission/5"
+    "group": "template/c33c85f04e1212a4c522",
+    "technology": "legacy"
   },
   {
     "text": "read-only file system",
     "label": "permission",
-    "group": "error/permission/6"
+    "group": "template/b301d9849a303d690781",
+    "technology": "legacy"
   },
   {
     "text": "insufficient permissions to open repository",
     "label": "permission",
-    "group": "error/permission/7"
+    "group": "template/70af4a66e4656f94056e",
+    "technology": "legacy"
   },
   {
     "text": "zsh: command not found: widget",
     "label": "command-not-found",
-    "group": "error/command-not-found/0"
+    "group": "template/dc293643ea69b4fe126e",
+    "technology": "legacy"
   },
   {
     "text": "bash: tool: command not found",
     "label": "command-not-found",
-    "group": "error/command-not-found/1"
+    "group": "template/5677afce5a73d6c838b9",
+    "technology": "legacy"
   },
   {
     "text": "fish: Unknown command: runner",
     "label": "command-not-found",
-    "group": "error/command-not-found/2"
+    "group": "template/77a3506e767656b9ab3c",
+    "technology": "legacy"
   },
   {
     "text": "executable file not found in PATH",
     "label": "command-not-found",
-    "group": "error/command-not-found/3"
+    "group": "template/4b40b46856d541d7737b",
+    "technology": "legacy"
   },
   {
     "text": "No command named deploy",
     "label": "command-not-found",
-    "group": "error/command-not-found/4"
+    "group": "template/d78bfc24e4ae9ff82701",
+    "technology": "legacy"
   },
   {
     "text": "tool is not recognized as a command",
     "label": "command-not-found",
-    "group": "error/command-not-found/5"
+    "group": "template/cd578bdbd4f469ca48b4",
+    "technology": "legacy"
   },
   {
     "text": "command not found package manager",
     "label": "command-not-found",
-    "group": "error/command-not-found/6"
+    "group": "template/e3c0a525cd08636d7845",
+    "technology": "legacy"
   },
   {
     "text": "cannot locate executable",
     "label": "command-not-found",
-    "group": "error/command-not-found/7"
+    "group": "template/27b9c28b8e8e661f34a0",
+    "technology": "legacy"
   },
   {
     "text": "npm ERR ERESOLVE dependency conflict",
     "label": "dependency",
-    "group": "error/dependency/0"
+    "group": "template/2a6eab7564da363d0151",
+    "technology": "legacy"
   },
   {
     "text": "pip ResolutionImpossible conflicting dependencies",
     "label": "dependency",
-    "group": "error/dependency/1"
+    "group": "template/845394aed1d38b7294ce",
+    "technology": "legacy"
   },
   {
     "text": "failed to select a version for crate",
     "label": "dependency",
-    "group": "error/dependency/2"
+    "group": "template/a3c22b03a84ff6d93cb9",
+    "technology": "legacy"
   },
   {
     "text": "Your requirements could not be resolved",
     "label": "dependency",
-    "group": "error/dependency/3"
+    "group": "template/d9ec766c18e4702d4ece",
+    "technology": "legacy"
   },
   {
     "text": "peer dependency mismatch react",
     "label": "dependency",
-    "group": "error/dependency/4"
+    "group": "template/09c06396e8eaeabc083e",
+    "technology": "legacy"
   },
   {
     "text": "requires a different Python version",
     "label": "dependency",
-    "group": "error/dependency/5"
+    "group": "template/824880d5d83a2ac46b84",
+    "technology": "legacy"
   },
   {
     "text": "unsupported engine EBADENGINE",
     "label": "dependency",
-    "group": "error/dependency/6"
+    "group": "template/097f82f45d9563d8c43b",
+    "technology": "legacy"
   },
   {
     "text": "missing go.sum entry for module",
     "label": "dependency",
-    "group": "error/dependency/7"
+    "group": "template/b5ac42c05a630b5dd266",
+    "technology": "legacy"
   },
   {
     "text": "error TS2322 Type string is not assignable",
-    "label": "compilation",
-    "group": "error/compilation/0"
+    "label": "type-mismatch",
+    "group": "template/ebd3bf74a061a5648854",
+    "technology": "legacy"
   },
   {
     "text": "cannot use value as int in argument",
-    "label": "compilation",
-    "group": "error/compilation/1"
+    "label": "type-mismatch",
+    "group": "template/835ce9302d7d45032c27",
+    "technology": "legacy"
   },
   {
     "text": "error E0308 mismatched types",
-    "label": "compilation",
-    "group": "error/compilation/2"
+    "label": "type-mismatch",
+    "group": "template/c6ec8c25eb92080d6bd5",
+    "technology": "legacy"
   },
   {
     "text": "error cannot borrow mutable reference",
     "label": "compilation",
-    "group": "error/compilation/3"
+    "group": "template/5e2f7e1357be86335852",
+    "technology": "legacy"
   },
   {
     "text": "undefined: NewServer",
-    "label": "compilation",
-    "group": "error/compilation/4"
+    "label": "undefined-symbol",
+    "group": "template/7f1183a52bd8eccc3550",
+    "technology": "legacy"
   },
   {
     "text": "PHP Fatal error undefined function",
-    "label": "compilation",
-    "group": "error/compilation/5"
+    "label": "undefined-symbol",
+    "group": "template/c266fe84cc2dec3c0ca1",
+    "technology": "legacy"
   },
   {
     "text": "failed to compile source file",
     "label": "compilation",
-    "group": "error/compilation/6"
+    "group": "template/fd10432c655fcecf9f36",
+    "technology": "legacy"
   },
   {
     "text": "linking with cc failed",
     "label": "compilation",
-    "group": "error/compilation/7"
+    "group": "template/8c7e6d58d7b97befe792",
+    "technology": "legacy"
   },
   {
     "text": "SyntaxError unexpected token",
     "label": "syntax",
-    "group": "error/syntax/0"
+    "group": "template/74592483411e933ff9eb",
+    "technology": "legacy"
   },
   {
     "text": "syntax error near unexpected token",
     "label": "syntax",
-    "group": "error/syntax/1"
+    "group": "template/90a89c8bea0de657d47d",
+    "technology": "legacy"
   },
   {
     "text": "IndentationError unexpected indent",
     "label": "syntax",
-    "group": "error/syntax/2"
+    "group": "template/7c8bb58302b78304fb5d",
+    "technology": "legacy"
   },
   {
     "text": "parse error near newline",
     "label": "syntax",
-    "group": "error/syntax/3"
+    "group": "template/c70f131519f6e2226f60",
+    "technology": "legacy"
   },
   {
     "text": "SyntaxError invalid syntax",
     "label": "syntax",
-    "group": "error/syntax/4"
+    "group": "template/3a6980b275864300aa63",
+    "technology": "legacy"
   },
   {
     "text": "expected declaration found identifier",
     "label": "syntax",
-    "group": "error/syntax/5"
+    "group": "template/c24e2097ab2cb7235659",
+    "technology": "legacy"
   },
   {
     "text": "PHP Parse error unexpected identifier",
     "label": "syntax",
-    "group": "error/syntax/6"
+    "group": "template/4e4a140387ea129a1fc0",
+    "technology": "legacy"
   },
   {
     "text": "syntax error missing closing brace",
     "label": "syntax",
-    "group": "error/syntax/7"
+    "group": "template/d3c0d403964e2b203b6c",
+    "technology": "legacy"
   },
   {
     "text": "connect ECONNREFUSED 127.0.0.1",
     "label": "connection-refused",
-    "group": "error/connection-refused/0"
+    "group": "template/31c0ecb598b842fed49f",
+    "technology": "legacy"
   },
   {
     "text": "Connection refused connecting service",
     "label": "connection-refused",
-    "group": "error/connection-refused/1"
+    "group": "template/23463a273f8adf7c6a09",
+    "technology": "legacy"
   },
   {
     "text": "Cannot connect to the Docker daemon",
     "label": "connection-refused",
-    "group": "error/connection-refused/2"
+    "group": "template/12e8353d32819ab5d4e9",
+    "technology": "legacy"
   },
   {
     "text": "connection to the server localhost was refused",
     "label": "connection-refused",
-    "group": "error/connection-refused/3"
+    "group": "template/c3fc3c3f4550a3b45f38",
+    "technology": "legacy"
   },
   {
     "text": "Max retries exceeded with url",
     "label": "connection-refused",
-    "group": "error/connection-refused/4"
+    "group": "template/157763bab6030c4d8248",
+    "technology": "legacy"
   },
   {
     "text": "service unavailable connection refused",
     "label": "connection-refused",
-    "group": "error/connection-refused/5"
+    "group": "template/aba04d8689b5b41ffe8e",
+    "technology": "legacy"
   },
   {
     "text": "Failed to connect to host port",
     "label": "connection-refused",
-    "group": "error/connection-refused/6"
+    "group": "template/b807852769a391ef53c2",
+    "technology": "legacy"
   },
   {
     "text": "No connection could be made",
     "label": "connection-refused",
-    "group": "error/connection-refused/7"
+    "group": "template/ddfd3aaf90f841389ff3",
+    "technology": "legacy"
   },
   {
     "text": "Error EADDRINUSE address already in use",
     "label": "port-in-use",
-    "group": "error/port-in-use/0"
+    "group": "template/e6c4a84d02c0659fdbd2",
+    "technology": "legacy"
   },
   {
     "text": "Bind for 0.0.0.0:5432 failed port is already allocated",
     "label": "port-in-use",
-    "group": "error/port-in-use/1"
+    "group": "template/89c4baa5ee52c898e48d",
+    "technology": "legacy"
   },
   {
     "text": "listen tcp :8080 bind address already in use",
     "label": "port-in-use",
-    "group": "error/port-in-use/2"
+    "group": "template/7d1555d8899ca913df3d",
+    "technology": "legacy"
   },
   {
     "text": "port 3000 is already in use",
     "label": "port-in-use",
-    "group": "error/port-in-use/3"
+    "group": "template/c44556c461f7f1103879",
+    "technology": "legacy"
   },
   {
     "text": "unable to listen on any of the requested ports",
     "label": "port-in-use",
-    "group": "error/port-in-use/4"
+    "group": "template/7f08fb3c6184cd7fb7d5",
+    "technology": "legacy"
   },
   {
     "text": "Address already in use bind socket",
     "label": "port-in-use",
-    "group": "error/port-in-use/5"
+    "group": "template/9bac01b6ab89b5b07bbd",
+    "technology": "legacy"
   },
   {
     "text": "port is already allocated by container",
     "label": "port-in-use",
-    "group": "error/port-in-use/6"
+    "group": "template/8f657981611a8abecdfc",
+    "technology": "legacy"
   },
   {
     "text": "failed to bind port 9000 occupied",
     "label": "port-in-use",
-    "group": "error/port-in-use/7"
+    "group": "template/c0ef08f7a9ea9f3b5304",
+    "technology": "legacy"
   },
   {
     "text": "Authentication failed for remote",
     "label": "authentication",
-    "group": "error/authentication/0"
+    "group": "template/ef80904602ba1f63476a",
+    "technology": "legacy"
   },
   {
     "text": "Permission denied (publickey)",
     "label": "authentication",
-    "group": "error/authentication/1"
+    "group": "template/a5df0792a55d15ae3288",
+    "technology": "legacy"
   },
   {
     "text": "unauthorized authentication required",
     "label": "authentication",
-    "group": "error/authentication/2"
+    "group": "template/caf429f652e99795f494",
+    "technology": "legacy"
   },
   {
     "text": "You must be logged in to the server",
     "label": "authentication",
-    "group": "error/authentication/3"
+    "group": "template/e62158e0b5d74f426484",
+    "technology": "legacy"
   },
   {
     "text": "npm E401 invalid authentication token",
     "label": "authentication",
-    "group": "error/authentication/4"
+    "group": "template/6c2cbad92d6f00c2cdc8",
+    "technology": "legacy"
   },
   {
     "text": "password authentication failed for user",
     "label": "authentication",
-    "group": "error/authentication/5"
+    "group": "template/dfa3439b9545abe40df2",
+    "technology": "legacy"
   },
   {
     "text": "fatal could not read Username",
     "label": "authentication",
-    "group": "error/authentication/6"
+    "group": "template/3680cc26140dc9aae96d",
+    "technology": "legacy"
   },
   {
     "text": "invalid credentials expired token",
     "label": "authentication",
-    "group": "error/authentication/7"
+    "group": "template/8ab584f9f9666ed1e42a",
+    "technology": "legacy"
   },
   {
     "text": "CONFLICT content Merge conflict in main.go",
     "label": "git-conflict",
-    "group": "error/git-conflict/0"
+    "group": "template/e29332d0c11c2dca062c",
+    "technology": "legacy"
   },
   {
     "text": "Automatic merge failed fix conflicts",
     "label": "git-conflict",
-    "group": "error/git-conflict/1"
+    "group": "template/2248024b035cd41cea09",
+    "technology": "legacy"
   },
   {
     "text": "you need to resolve your current index first",
     "label": "git-conflict",
-    "group": "error/git-conflict/2"
+    "group": "template/6190a44449a7d8fe280e",
+    "technology": "legacy"
   },
   {
     "text": "local changes would be overwritten by merge",
     "label": "git-conflict",
-    "group": "error/git-conflict/3"
+    "group": "template/d28c806989cfa139a467",
+    "technology": "legacy"
   },
   {
     "text": "cannot pull because you have unmerged files",
     "label": "git-conflict",
-    "group": "error/git-conflict/4"
+    "group": "template/887346a55cca93527d17",
+    "technology": "legacy"
   },
   {
     "text": "rebase failed resolve merge conflict",
     "label": "git-conflict",
-    "group": "error/git-conflict/5"
+    "group": "template/eb11753583b901c7d938",
+    "technology": "legacy"
   },
   {
     "text": "CONFLICT add/add in package.json",
     "label": "git-conflict",
-    "group": "error/git-conflict/6"
+    "group": "template/0090b2c21728edb5d701",
+    "technology": "legacy"
   },
   {
     "text": "unmerged paths both modified",
     "label": "git-conflict",
-    "group": "error/git-conflict/7"
+    "group": "template/bb2f5e6e187759e6f82f",
+    "technology": "legacy"
   },
   {
     "text": "JavaScript heap out of memory",
     "label": "out-of-memory",
-    "group": "error/out-of-memory/0"
+    "group": "template/a38548961d2b20a85b02",
+    "technology": "legacy"
   },
   {
     "text": "MemoryError cannot allocate memory",
     "label": "out-of-memory",
-    "group": "error/out-of-memory/1"
+    "group": "template/ac1b8402003d8c81c70e",
+    "technology": "legacy"
   },
   {
     "text": "OOMKilled container exited 137",
     "label": "out-of-memory",
-    "group": "error/out-of-memory/2"
+    "group": "template/d6de44fa8f13949db0b0",
+    "technology": "legacy"
   },
   {
     "text": "Allowed memory size exhausted PHP",
     "label": "out-of-memory",
-    "group": "error/out-of-memory/3"
+    "group": "template/6c509ed76134242a1524",
+    "technology": "legacy"
   },
   {
     "text": "fatal runtime out of memory",
     "label": "out-of-memory",
-    "group": "error/out-of-memory/4"
+    "group": "template/1282e3ad5f083fd8689d",
+    "technology": "legacy"
   },
   {
     "text": "Reached heap limit Allocation failed",
     "label": "out-of-memory",
-    "group": "error/out-of-memory/5"
+    "group": "template/d9e92c3be8eae964319c",
+    "technology": "legacy"
   },
   {
     "text": "Cannot allocate memory fork",
     "label": "out-of-memory",
-    "group": "error/out-of-memory/6"
+    "group": "template/aaa500f1ded97181c6ca",
+    "technology": "legacy"
   },
   {
     "text": "killed process due to memory pressure",
     "label": "out-of-memory",
-    "group": "error/out-of-memory/7"
+    "group": "template/8f76b1289dc96ab63afc",
+    "technology": "legacy"
   },
   {
     "text": "Missing environment variable DATABASE_URL",
     "label": "environment",
-    "group": "error/environment/0"
+    "group": "template/c231ce947e05a0c21f14",
+    "technology": "legacy"
   },
   {
     "text": "required variable is not set",
     "label": "environment",
-    "group": "error/environment/1"
+    "group": "template/0fc9f76a8062a814d292",
+    "technology": "legacy"
   },
   {
     "text": "KeyError API_ENDPOINT environment",
     "label": "environment",
-    "group": "error/environment/2"
+    "group": "template/28247973a38f98095f62",
+    "technology": "legacy"
   },
   {
     "text": "environment variable PORT is undefined",
     "label": "environment",
-    "group": "error/environment/3"
+    "group": "template/63d82539e310b506ecae",
+    "technology": "legacy"
   },
   {
     "text": "configuration missing required env setting",
     "label": "environment",
-    "group": "error/environment/4"
+    "group": "template/4fbd6ad1a7b6b2808cd8",
+    "technology": "legacy"
   },
   {
     "text": "set the required environment variable",
     "label": "environment",
-    "group": "error/environment/5"
+    "group": "template/5650f7fe150c7c769084",
+    "technology": "legacy"
   },
   {
     "text": "undefined environment variable APP_MODE",
     "label": "environment",
-    "group": "error/environment/6"
+    "group": "template/1d5da6d10b6c502337d8",
+    "technology": "legacy"
   },
   {
     "text": "Missing environment variable SERVICE_URL",
     "label": "environment",
-    "group": "error/environment/7"
+    "group": "template/87636c4af920a125f7cc",
+    "technology": "legacy"
   },
   {
     "text": "database connection error timeout",
     "label": "database",
-    "group": "error/database/0"
+    "group": "template/be8518cbe5f96be76fcc",
+    "technology": "legacy"
   },
   {
     "text": "could not connect to server PostgreSQL",
     "label": "database",
-    "group": "error/database/1"
+    "group": "template/7ef0c36779a67d10ae73",
+    "technology": "legacy"
   },
   {
     "text": "database system is starting up",
     "label": "database",
-    "group": "error/database/2"
+    "group": "template/f684c95b332c123a0b90",
+    "technology": "legacy"
   },
   {
     "text": "database does not exist PostgreSQL",
     "label": "database",
-    "group": "error/database/3"
+    "group": "template/d969254f02436364f94d",
+    "technology": "legacy"
   },
   {
     "text": "SQLSTATE connection exception",
     "label": "database",
-    "group": "error/database/4"
+    "group": "template/44717291dedff864ee72",
+    "technology": "legacy"
   },
   {
     "text": "MongoServerSelectionError database unavailable",
     "label": "database",
-    "group": "error/database/5"
+    "group": "template/0ff5ffd70df3112e220c",
+    "technology": "legacy"
   },
   {
     "text": "MySQL server has gone away",
     "label": "database",
-    "group": "error/database/6"
+    "group": "template/a3bb0b1f179e5aee2137",
+    "technology": "legacy"
   },
   {
     "text": "unable to open database file",
     "label": "database",
-    "group": "error/database/7"
+    "group": "template/54903293c07acb1abcf0",
+    "technology": "legacy"
   },
   {
     "text": "No such file or directory",
     "label": "file-not-found",
-    "group": "error/file-not-found/0"
+    "group": "template/ba7c1fba9e99091e3bfc",
+    "technology": "legacy"
   },
   {
     "text": "ModuleNotFoundError No module named requests",
     "label": "file-not-found",
-    "group": "error/file-not-found/1"
+    "group": "template/b49143f862174c23248c",
+    "technology": "legacy"
   },
   {
     "text": "Cannot find module express",
     "label": "file-not-found",
-    "group": "error/file-not-found/2"
+    "group": "template/c6e39909ebc031f76ada",
+    "technology": "legacy"
   },
   {
     "text": "could not find Cargo.toml",
     "label": "file-not-found",
-    "group": "error/file-not-found/3"
+    "group": "template/b8fcd52fdde1fcbb9c26",
+    "technology": "legacy"
   },
   {
     "text": "go.mod file not found",
     "label": "file-not-found",
-    "group": "error/file-not-found/4"
+    "group": "template/4df84bc53ec2f83598f9",
+    "technology": "legacy"
   },
   {
     "text": "not a git repository",
     "label": "file-not-found",
-    "group": "error/file-not-found/5"
+    "group": "template/0caed11fc46dba489712",
+    "technology": "legacy"
   },
   {
     "text": "Missing script start",
     "label": "file-not-found",
-    "group": "error/file-not-found/6"
+    "group": "template/9a1db66e09d581133a60",
+    "technology": "legacy"
   },
   {
     "text": "no configuration file provided",
     "label": "file-not-found",
-    "group": "error/file-not-found/7"
+    "group": "template/041b4a5284e3f5f81875",
+    "technology": "legacy"
   },
   {
     "text": "Could not resolve host registry",
     "label": "network-dns",
-    "group": "error/network-dns/0"
+    "group": "template/2cd808f15693d90628e8",
+    "technology": "legacy"
   },
   {
     "text": "lookup proxy no such host",
     "label": "network-dns",
-    "group": "error/network-dns/1"
+    "group": "template/65cc6444b71a50b116cb",
+    "technology": "legacy"
   },
   {
     "text": "getaddrinfo ENOTFOUND registry.npmjs.org",
     "label": "network-dns",
-    "group": "error/network-dns/2"
+    "group": "template/2ca46a377b26d6fa285a",
+    "technology": "legacy"
   },
   {
     "text": "Temporary failure in name resolution",
     "label": "network-dns",
-    "group": "error/network-dns/3"
+    "group": "template/5004ed6fb060f44ec454",
+    "technology": "legacy"
   },
   {
     "text": "Name or service not known",
     "label": "network-dns",
-    "group": "error/network-dns/4"
+    "group": "template/54f366e00658990779b4",
+    "technology": "legacy"
   },
   {
     "text": "nodename nor servname provided",
     "label": "network-dns",
-    "group": "error/network-dns/5"
+    "group": "template/f87f137c51e0cebc4bbb",
+    "technology": "legacy"
   },
   {
     "text": "EAI_AGAIN DNS lookup failed",
     "label": "network-dns",
-    "group": "error/network-dns/6"
+    "group": "template/c97fa09ad89509cf284c",
+    "technology": "legacy"
   },
   {
     "text": "NXDOMAIN unable to resolve domain",
     "label": "network-dns",
-    "group": "error/network-dns/7"
+    "group": "template/3cf44a7e093fda28c300",
+    "technology": "legacy"
   },
   {
     "text": "something went wrong",
     "label": "unknown",
-    "group": "error/unknown/0"
+    "group": "template/4290fb214b676597d6d1",
+    "technology": "legacy"
   },
   {
     "text": "task failed without diagnostics",
     "label": "unknown",
-    "group": "error/unknown/1"
+    "group": "template/f9e97cd3a2523df4a7ae",
+    "technology": "legacy"
   },
   {
     "text": "unexpected event code xyz",
     "label": "unknown",
-    "group": "error/unknown/2"
+    "group": "template/5b805563821090aac053",
+    "technology": "legacy"
   },
   {
     "text": "unrecognized output here",
     "label": "unknown",
-    "group": "error/unknown/3"
+    "group": "template/8c5069c93f99eac94825",
+    "technology": "legacy"
   },
   {
     "text": "application exited unsuccessfully",
     "label": "unknown",
-    "group": "error/unknown/4"
+    "group": "template/9f9c8b6f6afe32e2272b",
+    "technology": "legacy"
   },
   {
     "text": "nothing useful was printed",
     "label": "unknown",
-    "group": "error/unknown/5"
+    "group": "template/94c6147e4bbfaa03f854",
+    "technology": "legacy"
   },
   {
     "text": "generic failure opaque data",
     "label": "unknown",
-    "group": "error/unknown/6"
+    "group": "template/abdb222733bd6e08fb04",
+    "technology": "legacy"
   },
   {
     "text": "the operation did not succeed",
     "label": "unknown",
-    "group": "error/unknown/7"
+    "group": "template/320d909fa0e3f2458b4d",
+    "technology": "legacy"
+  },
+  {
+    "text": "cannot use \"hello\" (untyped string constant) as int value in variable declaration",
+    "label": "type-mismatch",
+    "group": "template/b28590a9c03447bb3cbb",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "cannot use count (variable of type int) as string value in argument to render",
+    "label": "type-mismatch",
+    "group": "template/02fd6b1d03d83523617a",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "cannot use enabled (variable of type bool) as int value in assignment",
+    "label": "type-mismatch",
+    "group": "template/55c920cb06c80c6d36cf",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "cannot use payload (variable of type []byte) as string value in return statement",
+    "label": "type-mismatch",
+    "group": "template/e0c2eceac7935dff21bb",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "cannot use pointer (variable of type *User) as User value in struct literal",
+    "label": "type-mismatch",
+    "group": "template/8f96a11bee4dd6457b80",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "cannot use total (variable of type float64) as int64 value in argument to save",
+    "label": "type-mismatch",
+    "group": "template/3de682731a0a97def7c0",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "undefined: accountID",
+    "label": "undefined-symbol",
+    "group": "template/7f1183a52bd8eccc3550",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "undefined: http.MissingHandler",
+    "label": "undefined-symbol",
+    "group": "template/7f1183a52bd8eccc3550",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "undefined: result",
+    "label": "undefined-symbol",
+    "group": "template/7f1183a52bd8eccc3550",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "undefined: database.OpenPool",
+    "label": "undefined-symbol",
+    "group": "template/7f1183a52bd8eccc3550",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "undefined: ctx",
+    "label": "undefined-symbol",
+    "group": "template/7f1183a52bd8eccc3550",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "declared and not used: count",
+    "label": "unused-code",
+    "group": "template/04b8b1eef7d0881a1970",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "\"fmt\" imported and not used",
+    "label": "unused-code",
+    "group": "template/9c646a3af7a6e2ca1607",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "declared and not used: response",
+    "label": "unused-code",
+    "group": "template/04b8b1eef7d0881a1970",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "\"net/http\" imported and not used",
+    "label": "unused-code",
+    "group": "template/9c646a3af7a6e2ca1607",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "cache declared and not used",
+    "label": "unused-code",
+    "group": "template/aa8eb936256e99048761",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "\"encoding/json\" imported and not used",
+    "label": "unused-code",
+    "group": "template/9c646a3af7a6e2ca1607",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "syntax error: unexpected }, expected expression",
+    "label": "syntax",
+    "group": "template/7e4191e02e40bc49602b",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "syntax error: unexpected newline, expected {",
+    "label": "syntax",
+    "group": "template/65666db3c23edcfa8919",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "syntax error: unexpected name package, expected semicolon or newline",
+    "label": "syntax",
+    "group": "template/1c4ffc252cd5b7587d6d",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "syntax error: non-declaration statement outside function body",
+    "label": "syntax",
+    "group": "template/32e11c6b180d49b9cd47",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "syntax error: missing parameter name",
+    "label": "syntax",
+    "group": "template/55eb32edcd5936d48615",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "syntax error: unexpected EOF, expected }",
+    "label": "syntax",
+    "group": "template/dc74b3b823e4a1001115",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "panic: runtime error: invalid memory address or nil pointer dereference",
+    "label": "runtime-panic",
+    "group": "template/3a680f31e79503d8aaf6",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "panic: runtime error: index out of range [4] with length 2",
+    "label": "runtime-panic",
+    "group": "template/b580a015c91d97d016fd",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "panic: runtime error: slice bounds out of range [:9] with capacity 3",
+    "label": "runtime-panic",
+    "group": "template/231f51ebfe937931f5fb",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "panic: assignment to entry in nil map",
+    "label": "runtime-panic",
+    "group": "template/19f6b1b9e603a975e034",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "panic: send on closed channel",
+    "label": "runtime-panic",
+    "group": "template/48bbfab8aa70a3472e7b",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "fatal error: all goroutines are asleep - deadlock!",
+    "label": "runtime-panic",
+    "group": "template/000661098b4ae053c241",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "WARNING: DATA RACE\nRead at 0x00 by goroutine 8: main.update\nPrevious write by goroutine 7: main.run",
+    "label": "data-race",
+    "group": "template/c52ab271d82170bccfe6",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "WARNING: DATA RACE\nWrite at 0x01 by goroutine 11: cache.Set\nPrevious read by goroutine 12: cache.Get",
+    "label": "data-race",
+    "group": "template/bf50d5a657a6531b9c3f",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "WARNING: DATA RACE\nFound 1 data race(s)\nexit status 66",
+    "label": "data-race",
+    "group": "template/f3c33d7d0d75fd739586",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "WARNING: DATA RACE\nRead by goroutine 21: worker.Next\nPrevious write by goroutine 20: worker.Reset",
+    "label": "data-race",
+    "group": "template/ca39b71660e74ee9ca21",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "WARNING: DATA RACE\nWrite by goroutine 3: main.counter\nGoroutine 3 created at main.start",
+    "label": "data-race",
+    "group": "template/14a19104137e93978ef4",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "WARNING: DATA RACE\nPrevious write at address by goroutine 14\nFound 2 data race(s)",
+    "label": "data-race",
+    "group": "template/ced50f18148d26fb28dc",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "--- FAIL: TestSum (0.00s)\nmath_test.go:12: got 8, want 9\nFAIL",
+    "label": "test-failure",
+    "group": "template/03a6d4d71743dd3e04d9",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "--- FAIL: TestHandler (0.01s)\nserver_test.go:22: expected status 200, got 500",
+    "label": "test-failure",
+    "group": "template/00bdd3dc43ce253ddb85",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "--- FAIL: TestDecode (0.00s)\ndecode_test.go:7: unexpected EOF\nFAIL",
+    "label": "test-failure",
+    "group": "template/bafceae31e83e74fe471",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "--- FAIL: TestStore/empty (0.00s)\nstore_test.go:19: expected nil, got error",
+    "label": "test-failure",
+    "group": "template/a4108b121e04493fc109",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "--- FAIL: TestCache (0.01s)\ncache_test.go:44: value mismatch\nFAIL app/cache",
+    "label": "test-failure",
+    "group": "template/11cbc6590a25bbbd2488",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "--- FAIL: TestLogin (0.02s)\nauth_test.go:10: assertion failed",
+    "label": "test-failure",
+    "group": "template/93ea08c6b6f1a40a81d4",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "no required module provides package example.invalid/codec; to add it: go get example.invalid/codec",
+    "label": "dependency",
+    "group": "template/c840edbc97f037fde82f",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "missing go.sum entry for module providing package example.invalid/router",
+    "label": "dependency",
+    "group": "template/23a1dfff77558d149a0c",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "go.mod requires go >= 1.24; running go 1.21",
+    "label": "dependency",
+    "group": "template/8afe582937b0335898e2",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "go: example.invalid/tool: checksum mismatch",
+    "label": "dependency",
+    "group": "template/ba2021ac4a04f4d6ae03",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "go: updates to go.mod needed; to update it: go mod tidy",
+    "label": "dependency",
+    "group": "template/9dea4721218a3765716c",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "go: module example.invalid/api found but does not contain package example.invalid/api/old",
+    "label": "dependency",
+    "group": "template/89b39a2419523911b0e6",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "PHP Fatal error: Uncaught TypeError: save(): Argument #1 ($count) must be of type int, string given",
+    "label": "type-mismatch",
+    "group": "template/d924f456733e23bde4c0",
+    "technology": "php",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "PHP Fatal error: Uncaught TypeError: render(): Return value must be of type string, null returned",
+    "label": "type-mismatch",
+    "group": "template/12f0b3ac9ea40cd0a48c",
+    "technology": "php",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "PHP Fatal error: Uncaught TypeError: Cannot assign string to property Invoice::$total of type int",
+    "label": "type-mismatch",
+    "group": "template/4cbc0418e78d4f56abdf",
+    "technology": "php",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "PHP Fatal error: Uncaught TypeError: count(): Argument #1 ($value) must be of type Countable|array, bool given",
+    "label": "type-mismatch",
+    "group": "template/23bf098bb7a001712c5a",
+    "technology": "php",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "PHP Fatal error: Uncaught TypeError: fetch(): Argument #2 ($options) must be of type array, int given",
+    "label": "type-mismatch",
+    "group": "template/f4197431c8825b975699",
+    "technology": "php",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "PHP Fatal error: Uncaught TypeError: strlen(): Argument #1 ($string) must be of type string, array given",
+    "label": "type-mismatch",
+    "group": "template/b112b56fa5aa155cff9d",
+    "technology": "php",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "PHP Fatal error: Uncaught Error: Call to undefined function format_invoice()",
+    "label": "undefined-symbol",
+    "group": "template/c0a64602049575ca32c9",
+    "technology": "php",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "PHP Warning: Undefined variable $account",
+    "label": "undefined-symbol",
+    "group": "template/a025387005a2d3813163",
+    "technology": "php",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "PHP Fatal error: Uncaught Error: Class \"App\\Services\\Mailer\" not found",
+    "label": "undefined-symbol",
+    "group": "template/918f959232b936a967e2",
+    "technology": "php",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "PHP Fatal error: Uncaught Error: Call to undefined method User::saveProfile()",
+    "label": "undefined-symbol",
+    "group": "template/0e1e265ad11b43415c74",
+    "technology": "php",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "PHP Fatal error: Uncaught Error: Undefined constant \"APP_MODE\"",
+    "label": "undefined-symbol",
+    "group": "template/6947f3c438eb46ec8dea",
+    "technology": "php",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "PHP Warning: Undefined array key \"email\"",
+    "label": "undefined-symbol",
+    "group": "template/5bdd01cdb1c17a7d47a0",
+    "technology": "php",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "PHP Parse error: syntax error, unexpected token \"}\"",
+    "label": "syntax",
+    "group": "template/60a9ea82fd0013688ad9",
+    "technology": "php",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "PHP Parse error: syntax error, unexpected variable \"$name\", expecting \";\"",
+    "label": "syntax",
+    "group": "template/2cf0d8987632f8dad7cd",
+    "technology": "php",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "PHP Parse error: Unclosed \"{\" on line 5",
+    "label": "syntax",
+    "group": "template/fa8d19b5f049cd9edc34",
+    "technology": "php",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "PHP Parse error: syntax error, unexpected token \"else\"",
+    "label": "syntax",
+    "group": "template/d687556056d06fa916e5",
+    "technology": "php",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "PHP Parse error: syntax error, unexpected end of file",
+    "label": "syntax",
+    "group": "template/3869a358de29073bf1b0",
+    "technology": "php",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "PHP Parse error: syntax error, unexpected token \")\", expecting variable",
+    "label": "syntax",
+    "group": "template/0ec3bdc169832912da45",
+    "technology": "php",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "PHP Warning: PHP Startup: Unable to load dynamic library pdo_pgsql",
+    "label": "dependency",
+    "group": "template/f27471e702d02dc22052",
+    "technology": "php",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "Composer: package requires ext-intl * -> it is missing from your system",
+    "label": "dependency",
+    "group": "template/8c424c879e4f31da637b",
+    "technology": "php",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "Composer: Your requirements could not be resolved to an installable set of packages",
+    "label": "dependency",
+    "group": "template/8fd567f5eeeb498d7691",
+    "technology": "php",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "Composer detected issues in your platform: dependencies require PHP >= 8.2",
+    "label": "dependency",
+    "group": "template/88d22a5f6fd2a53c6ac2",
+    "technology": "php",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "PHP Warning: Module \"redis\" is already loaded",
+    "label": "dependency",
+    "group": "template/d45b9caac0416807e3d5",
+    "technology": "php",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "Composer: package requires ext-mbstring which is missing from your system",
+    "label": "dependency",
+    "group": "template/73caf43007f01ca0970a",
+    "technology": "php",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "PHP Fatal error: Allowed memory size of 134217728 bytes exhausted (tried to allocate 4096 bytes)",
+    "label": "out-of-memory",
+    "group": "template/25de9ae155a98bdce7ee",
+    "technology": "php",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "PHP Fatal error: Allowed memory size of 67108864 bytes exhausted in worker.php",
+    "label": "out-of-memory",
+    "group": "template/125413aa7f7a3672ff79",
+    "technology": "php",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "PHP Fatal error: Out of memory (allocated 8388608 bytes) (tried to allocate 65536 bytes)",
+    "label": "out-of-memory",
+    "group": "template/975ff4c71521d9da2f9e",
+    "technology": "php",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "PHP Fatal error: Allowed memory size of 268435456 bytes exhausted while processing queue",
+    "label": "out-of-memory",
+    "group": "template/e400ad231f84bae3e0a4",
+    "technology": "php",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "PHP Fatal error: Allowed memory size of 33554432 bytes exhausted in report generator",
+    "label": "out-of-memory",
+    "group": "template/4d66a371e89943f11b6e",
+    "technology": "php",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "PHP Fatal error: Out of memory while allocating a string buffer",
+    "label": "out-of-memory",
+    "group": "template/0f736d4ec309fc087fd0",
+    "technology": "php",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "ERROR: syntax error at or near \"SELEC\"",
+    "label": "syntax",
+    "group": "template/7f3641f10f6c7fdad857",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "ERROR 1064 (42000): You have an error in your SQL syntax near FROM",
+    "label": "syntax",
+    "group": "template/0299c78569f1f4607a42",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "Parse error near line 1: near \"FORM\": syntax error",
+    "label": "syntax",
+    "group": "template/a0f108f9872e214a31a1",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "ERROR: unterminated quoted string at or near \"name\"",
+    "label": "syntax",
+    "group": "template/eacea7f4aa9ca9263747",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "ERROR: syntax error at end of input",
+    "label": "syntax",
+    "group": "template/b7e523953cee4a9ea337",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "ERROR 1064 (42000): syntax error near VALUES in statement",
+    "label": "syntax",
+    "group": "template/142c83a5c07421f5cc6f",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "ERROR: duplicate key value violates unique constraint \"users_email_key\"",
+    "label": "constraint-violation",
+    "group": "template/e6f691bb880e82616e1d",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "ERROR: insert or update on table \"orders\" violates foreign key constraint \"orders_user_fkey\"",
+    "label": "constraint-violation",
+    "group": "template/2e357d4a822a3ef1f881",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "ERROR: null value in column \"name\" violates not-null constraint",
+    "label": "constraint-violation",
+    "group": "template/02814dbab8b9e63d9058",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "ERROR: new row for relation \"items\" violates check constraint \"positive_price\"",
+    "label": "constraint-violation",
+    "group": "template/5aa539f9d6c2113cf4b3",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "Runtime error: UNIQUE constraint failed: users.email (19)",
+    "label": "constraint-violation",
+    "group": "template/406e7a2c4b2bb5181dd5",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "ERROR 1062 (23000): Duplicate entry for key users.PRIMARY",
+    "label": "constraint-violation",
+    "group": "template/de5ee0d661398c2257f1",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "ERROR: deadlock detected",
+    "label": "transaction",
+    "group": "template/47551227f58ab8c849f2",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "ERROR: could not serialize access due to concurrent update",
+    "label": "transaction",
+    "group": "template/4a991bbdd4bbfe73177a",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "ERROR: current transaction is aborted, commands ignored until end of transaction block",
+    "label": "transaction",
+    "group": "template/d785fcfa7f73c605af56",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "ERROR 1213 (40001): Deadlock found when trying to get lock; try restarting transaction",
+    "label": "transaction",
+    "group": "template/da1a9185b9ed4a026e06",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "ERROR 1205 (HY000): Lock wait timeout exceeded; try restarting transaction",
+    "label": "transaction",
+    "group": "template/7b5d4f230a1668fc7285",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "Runtime error: database is locked (5)",
+    "label": "transaction",
+    "group": "template/3866040221afc7e4a603",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "ERROR: relation \"customers\" does not exist",
+    "label": "undefined-symbol",
+    "group": "template/85f342ef313fad3a4832",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "ERROR: column \"display_name\" does not exist",
+    "label": "undefined-symbol",
+    "group": "template/fc8a89831489919cf31e",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "ERROR 1146 (42S02): Table accounts.invoices does not exist",
+    "label": "undefined-symbol",
+    "group": "template/88dcfc7a5998d68d0155",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "ERROR 1054 (42S22): Unknown column customer_name in field list",
+    "label": "undefined-symbol",
+    "group": "template/3136ec64739f41efd263",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "Parse error: no such table: inventory",
+    "label": "undefined-symbol",
+    "group": "template/d205e9e2239640adb5c3",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "Parse error: no such column: invoice_total",
+    "label": "undefined-symbol",
+    "group": "template/7248f16097031610b3fc",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "FATAL: password authentication failed for user \"app\"",
+    "label": "authentication",
+    "group": "template/5b554db6caeb743418e8",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "ERROR 1045 (28000): Access denied for user app (using password: YES)",
+    "label": "authentication",
+    "group": "template/eb4f6a723e6655c7c036",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "FATAL: role \"service\" does not exist",
+    "label": "authentication",
+    "group": "template/5db68a6907c09b834c96",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "FATAL: no pg_hba.conf entry for host \"localhost\", user \"reader\", database \"app\"",
+    "label": "authentication",
+    "group": "template/c2c1260cdc24c097824b",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "psql: error: connection to server failed: fe_sendauth: no password supplied",
+    "label": "authentication",
+    "group": "template/e7c96597b962f168a1d6",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "ERROR: authentication failed: invalid credentials for database login",
+    "label": "authentication",
+    "group": "template/d5ebd2de6a9a2609dd08",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "ERROR: permission denied for table users",
+    "label": "permission",
+    "group": "template/4880e0eda661bf828b38",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "ERROR: permission denied for schema private",
+    "label": "permission",
+    "group": "template/9c2beb862fe40f93adba",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "ERROR 1142 (42000): SELECT command denied to user for table invoices",
+    "label": "permission",
+    "group": "template/9856513fdc1e760a78dd",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "ERROR: must be owner of table orders",
+    "label": "permission",
+    "group": "template/1338a919377e0c83a6cb",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "Runtime error: attempt to write a readonly database (8)",
+    "label": "permission",
+    "group": "template/53d5254e73906a4288f2",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "ERROR: permission denied for sequence orders_id_seq",
+    "label": "permission",
+    "group": "template/428f1d8ff1dfc9875de2",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "ERROR: invalid input syntax for type integer: \"abc\"",
+    "label": "type-mismatch",
+    "group": "template/21a33706db66397ef34c",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "ERROR: column \"count\" is of type integer but expression is of type text",
+    "label": "type-mismatch",
+    "group": "template/9561792a3a2b43b7b9b8",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "ERROR: operator does not exist: integer = text",
+    "label": "type-mismatch",
+    "group": "template/d30cce99bb3d011977b3",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "ERROR 1366 (HY000): Incorrect integer value: hello for column quantity",
+    "label": "type-mismatch",
+    "group": "template/1b7f8a2380b3d2021782",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "ERROR: invalid input syntax for type uuid: \"unknown\"",
+    "label": "type-mismatch",
+    "group": "template/48638dc780eb7bb1f61f",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "ERROR: date/time field value out of range: \"2025-99-01\"",
+    "label": "type-mismatch",
+    "group": "template/c9e4cc1a3289e9654625",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "deploy.sh: line 4: syntax error near unexpected token `fi'",
+    "label": "syntax",
+    "group": "template/43ee552aaee3f599a6d4",
+    "technology": "bash",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "deploy.sh: line 9: syntax error: unexpected end of file",
+    "label": "syntax",
+    "group": "template/4508743b682aae9bd3e9",
+    "technology": "bash",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "run.sh: line 2: unexpected EOF while looking for matching `\"'",
+    "label": "syntax",
+    "group": "template/dd83a46f0a97300f2e60",
+    "technology": "bash",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "worker.sh: line 7: syntax error near unexpected token `done'",
+    "label": "syntax",
+    "group": "template/bc5ea865d2923bbf85cc",
+    "technology": "bash",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "build.sh: line 3: syntax error near unexpected token `)'",
+    "label": "syntax",
+    "group": "template/eb6cb1ea28a24e306d02",
+    "technology": "bash",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "check.sh: line 5: unexpected EOF while looking for matching `}'",
+    "label": "syntax",
+    "group": "template/f2b964ab15f28bb18d77",
+    "technology": "bash",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "run.sh: line 2: API_URL: unbound variable",
+    "label": "environment",
+    "group": "template/3eda00b38bef5f5f0408",
+    "technology": "bash",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "deploy.sh: line 5: REGION: parameter null or not set",
+    "label": "environment",
+    "group": "template/9cfc3808159469376bea",
+    "technology": "bash",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "worker.sh: line 3: JOB_ID: parameter not set",
+    "label": "environment",
+    "group": "template/c428fe1a7b37ba2d2788",
+    "technology": "bash",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "build.sh: line 7: RELEASE: unbound variable",
+    "label": "environment",
+    "group": "template/3eda00b38bef5f5f0408",
+    "technology": "bash",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "queue.sh: line 4: QUEUE_NAME: parameter null or not set",
+    "label": "environment",
+    "group": "template/9cfc3808159469376bea",
+    "technology": "bash",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "report.sh: line 8: OUTPUT_DIR: unbound variable",
+    "label": "environment",
+    "group": "template/3eda00b38bef5f5f0408",
+    "technology": "bash",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "run.sh: line 2: deploy_widget: command not found",
+    "label": "command-not-found",
+    "group": "template/30b791a055651848718b",
+    "technology": "bash",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "build.sh: line 4: compile_assets: command not found",
+    "label": "command-not-found",
+    "group": "template/30b791a055651848718b",
+    "technology": "bash",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "worker.sh: line 7: jq: command not found",
+    "label": "command-not-found",
+    "group": "template/30b791a055651848718b",
+    "technology": "bash",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "check.sh: line 2: shellcheck: command not found",
+    "label": "command-not-found",
+    "group": "template/30b791a055651848718b",
+    "technology": "bash",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "archive.sh: line 6: compress_payload: command not found",
+    "label": "command-not-found",
+    "group": "template/30b791a055651848718b",
+    "technology": "bash",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "sync.sh: line 3: rsync_helper: command not found",
+    "label": "command-not-found",
+    "group": "template/30b791a055651848718b",
+    "technology": "bash",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "run.sh: line 3: conditional binary operator expected",
+    "label": "shell-portability",
+    "group": "template/53ddebfc4901fd28e3b4",
+    "technology": "bash",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "check.sh: line 5: [: missing `]`",
+    "label": "shell-portability",
+    "group": "template/4088db7c9ac7667c181a",
+    "technology": "bash",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "build.sh: line 8: [: too many arguments",
+    "label": "shell-portability",
+    "group": "template/958c249c1b82f6fc33a4",
+    "technology": "bash",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "worker.sh: line 2: [: unary operator expected",
+    "label": "shell-portability",
+    "group": "template/8136acb16a3a459f5453",
+    "technology": "bash",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "queue.sh: line 4: [: integer expression expected",
+    "label": "shell-portability",
+    "group": "template/124aff93ebc4bf549e33",
+    "technology": "bash",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "run.sh: line 7: bad substitution",
+    "label": "shell-portability",
+    "group": "template/5e9d4eff11c05c9a455b",
+    "technology": "bash",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "deploy.sh: 3: Syntax error: \"then\" unexpected",
+    "label": "syntax",
+    "group": "template/1359a89c09d1cadcf38d",
+    "technology": "sh",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "run.sh: 9: Syntax error: end of file unexpected (expecting \"fi\")",
+    "label": "syntax",
+    "group": "template/0b2e9b2a71cc40d72f38",
+    "technology": "sh",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "build.sh: 4: Syntax error: \"(\" unexpected",
+    "label": "syntax",
+    "group": "template/87050159bc2d833eac03",
+    "technology": "sh",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "check.sh: 6: Syntax error: Unterminated quoted string",
+    "label": "syntax",
+    "group": "template/de158156c321ac9b592d",
+    "technology": "sh",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "worker.sh: 5: Syntax error: \"done\" unexpected",
+    "label": "syntax",
+    "group": "template/6069b902c0a741081a48",
+    "technology": "sh",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "run.sh: 2: Syntax error: \")\" unexpected",
+    "label": "syntax",
+    "group": "template/5053795b3f1b70fc34b7",
+    "technology": "sh",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "run.sh: 2: API_URL: parameter not set",
+    "label": "environment",
+    "group": "template/c428fe1a7b37ba2d2788",
+    "technology": "sh",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "deploy.sh: 5: REGION: parameter null or not set",
+    "label": "environment",
+    "group": "template/9cfc3808159469376bea",
+    "technology": "sh",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "worker.sh: 3: JOB_ID: unbound variable",
+    "label": "environment",
+    "group": "template/3eda00b38bef5f5f0408",
+    "technology": "sh",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "build.sh: 7: RELEASE: parameter not set",
+    "label": "environment",
+    "group": "template/c428fe1a7b37ba2d2788",
+    "technology": "sh",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "queue.sh: 4: QUEUE_NAME: parameter null or not set",
+    "label": "environment",
+    "group": "template/9cfc3808159469376bea",
+    "technology": "sh",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "report.sh: 8: OUTPUT_DIR: parameter not set",
+    "label": "environment",
+    "group": "template/c428fe1a7b37ba2d2788",
+    "technology": "sh",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "run.sh: 2: deploy_widget: not found",
+    "label": "command-not-found",
+    "group": "template/d828355dbcb040d60d7a",
+    "technology": "sh",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "build.sh: 4: compile_assets: not found",
+    "label": "command-not-found",
+    "group": "template/d828355dbcb040d60d7a",
+    "technology": "sh",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "worker.sh: 7: jq: not found",
+    "label": "command-not-found",
+    "group": "template/d828355dbcb040d60d7a",
+    "technology": "sh",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "check.sh: 2: shellcheck: not found",
+    "label": "command-not-found",
+    "group": "template/d828355dbcb040d60d7a",
+    "technology": "sh",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "archive.sh: 6: compress_payload: not found",
+    "label": "command-not-found",
+    "group": "template/d828355dbcb040d60d7a",
+    "technology": "sh",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "sync.sh: 3: rsync_helper: not found",
+    "label": "command-not-found",
+    "group": "template/d828355dbcb040d60d7a",
+    "technology": "sh",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "run.sh: 2: Bad substitution",
+    "label": "shell-portability",
+    "group": "template/5e9d4eff11c05c9a455b",
+    "technology": "sh",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "check.sh: 4: [[: not found",
+    "label": "shell-portability",
+    "group": "template/887484fe800ca4721cdd",
+    "technology": "sh",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "worker.sh: 3: source: not found",
+    "label": "shell-portability",
+    "group": "template/f9d9af18c5f6ed08155c",
+    "technology": "sh",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "build.sh: 7: set: Illegal option -o pipefail",
+    "label": "shell-portability",
+    "group": "template/d0f66e05f3784d2dacb6",
+    "technology": "sh",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "run.sh: 5: declare: not found",
+    "label": "shell-portability",
+    "group": "template/f9d9af18c5f6ed08155c",
+    "technology": "sh",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "check.sh: 8: local: not in a function",
+    "label": "shell-portability",
+    "group": "template/922f16a73c96fcfd0ea9",
+    "technology": "sh",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "go build completed successfully",
+    "label": "unknown",
+    "group": "template/3c32c02a26c22e9b2196",
+    "technology": "negative",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "PHP syntax check passed; no syntax errors detected",
+    "label": "unknown",
+    "group": "template/34939f361dd6e57469c8",
+    "technology": "negative",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "SELECT 1 returned one row",
+    "label": "unknown",
+    "group": "template/c1b1491656391ef85ed1",
+    "technology": "negative",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "bash script finished with exit status 0",
+    "label": "unknown",
+    "group": "template/6a157b21c41f787df7a0",
+    "technology": "negative",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "sh job completed without errors",
+    "label": "unknown",
+    "group": "template/fb65e004be51d2cb6c52",
+    "technology": "negative",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "opaque application failure 9821",
+    "label": "unknown",
+    "group": "template/e1256420436077fea833",
+    "technology": "negative",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "the word panic appears in a documentation heading",
+    "label": "unknown",
+    "group": "template/44318e7d59eec60a74f8",
+    "technology": "negative",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "database migration succeeded",
+    "label": "unknown",
+    "group": "template/079f5c9af66535952b45",
+    "technology": "negative",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "undefined: config.LoadProfile",
+    "label": "undefined-symbol",
+    "group": "template/7f1183a52bd8eccc3550",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "undefined: encoder",
+    "label": "undefined-symbol",
+    "group": "template/7f1183a52bd8eccc3550",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "\"strings\" imported and not used",
+    "label": "unused-code",
+    "group": "template/9c646a3af7a6e2ca1607",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "declared and not used: temporary",
+    "label": "unused-code",
+    "group": "template/04b8b1eef7d0881a1970",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "ERROR: syntax error at or near \"GROUP\"",
+    "label": "syntax",
+    "group": "template/7f3641f10f6c7fdad857",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "check.sh: line 9: MODE: parameter not set",
+    "label": "environment",
+    "group": "template/c428fe1a7b37ba2d2788",
+    "technology": "bash",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "sync.sh: line 14: SOURCE_DIR: unbound variable",
+    "label": "environment",
+    "group": "template/3eda00b38bef5f5f0408",
+    "technology": "bash",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "report.sh: line 5: render_table: command not found",
+    "label": "command-not-found",
+    "group": "template/30b791a055651848718b",
+    "technology": "bash",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "pack.sh: line 11: package_runner: command not found",
+    "label": "command-not-found",
+    "group": "template/30b791a055651848718b",
+    "technology": "bash",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "check.sh: 9: MODE: unbound variable",
+    "label": "environment",
+    "group": "template/3eda00b38bef5f5f0408",
+    "technology": "sh",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "sync.sh: 14: SOURCE_DIR: parameter not set",
+    "label": "environment",
+    "group": "template/c428fe1a7b37ba2d2788",
+    "technology": "sh",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "report.sh: 5: render_table: not found",
+    "label": "command-not-found",
+    "group": "template/d828355dbcb040d60d7a",
+    "technology": "sh",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "pack.sh: 11: package_runner: not found",
+    "label": "command-not-found",
+    "group": "template/d828355dbcb040d60d7a",
+    "technology": "sh",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "queue.sh: 9: typeset: not found",
+    "label": "shell-portability",
+    "group": "template/f9d9af18c5f6ed08155c",
+    "technology": "sh",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "archive.sh: 10: [[: not found",
+    "label": "shell-portability",
+    "group": "template/887484fe800ca4721cdd",
+    "technology": "sh",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "undefined: io.CopyStream",
+    "label": "undefined-symbol",
+    "group": "template/7f1183a52bd8eccc3550",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "undefined: CalculateInvoice",
+    "label": "undefined-symbol",
+    "group": "template/7f1183a52bd8eccc3550",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "\"crypto/sha256\" imported and not used",
+    "label": "unused-code",
+    "group": "template/9c646a3af7a6e2ca1607",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "report declared and not used",
+    "label": "unused-code",
+    "group": "template/aa8eb936256e99048761",
+    "technology": "go",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "PHP Fatal error: Uncaught Error: Call to undefined function normalize_currency()",
+    "label": "undefined-symbol",
+    "group": "template/c0a64602049575ca32c9",
+    "technology": "php",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "PHP Warning: Undefined array key \"country_code\"",
+    "label": "undefined-symbol",
+    "group": "template/5bdd01cdb1c17a7d47a0",
+    "technology": "php",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "ERROR: syntax error at or near \"RETURNING\"",
+    "label": "syntax",
+    "group": "template/7f3641f10f6c7fdad857",
+    "technology": "sql",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "notify.sh: line 6: RECIPIENT: parameter null or not set",
+    "label": "environment",
+    "group": "template/9cfc3808159469376bea",
+    "technology": "bash",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "archive.sh: line 10: BACKUP_ROOT: unbound variable",
+    "label": "environment",
+    "group": "template/3eda00b38bef5f5f0408",
+    "technology": "bash",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "release.sh: line 8: sign_bundle: command not found",
+    "label": "command-not-found",
+    "group": "template/30b791a055651848718b",
+    "technology": "bash",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "verify.sh: line 12: yaml_validator: command not found",
+    "label": "command-not-found",
+    "group": "template/30b791a055651848718b",
+    "technology": "bash",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "notify.sh: 6: RECIPIENT: parameter null or not set",
+    "label": "environment",
+    "group": "template/9cfc3808159469376bea",
+    "technology": "sh",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "archive.sh: 10: BACKUP_ROOT: parameter not set",
+    "label": "environment",
+    "group": "template/c428fe1a7b37ba2d2788",
+    "technology": "sh",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "release.sh: 8: sign_bundle: not found",
+    "label": "command-not-found",
+    "group": "template/d828355dbcb040d60d7a",
+    "technology": "sh",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "verify.sh: 12: yaml_validator: not found",
+    "label": "command-not-found",
+    "group": "template/d828355dbcb040d60d7a",
+    "technology": "sh",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "release.sh: 4: shopt: not found",
+    "label": "shell-portability",
+    "group": "template/f9d9af18c5f6ed08155c",
+    "technology": "sh",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "verify.sh: 11: Bad substitution",
+    "label": "shell-portability",
+    "group": "template/5e9d4eff11c05c9a455b",
+    "technology": "sh",
+    "provenance": "authored-synthetic-cc0"
   }
 ]

@@ -1,5 +1,8 @@
 """Authored synthetic fixtures, CC0-1.0. No collected terminal/user data."""
 import json
+from language_corpus import language_rows, command_rows
+from dataset_audit import group_splits
+from language_knowledge import extend_knowledge
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 # Rows are individually specified failure modes, not permutations of a template.
@@ -127,7 +130,7 @@ def knowledge():
             rows.append(dict(id=f'{tech}-{i+1:03}', category=cat, technology=tech, patterns=pattern.split('|'), title=title,
                 explanation=explanation, causes=[explanation], diagnostics=[diag], fixes=[fix], risk='read-only',
                 applicability=f'Use only for {tech} failures matching the diagnostic. Verify the active environment; commands may expose metadata.', source=source, version=1))
-    return rows
+    return extend_knowledge(rows)
 
 # Each row is a distinct authored sentence. Last two are held out, never used for training.
 COMMANDS={
@@ -181,13 +184,37 @@ def write():
     kb=knowledge()
     out=ROOT/'Sources/NeuralCore/Resources/knowledge.json'; out.write_text(json.dumps(kb,indent=2))
     datasets=Path(__file__).parent/'datasets'; datasets.mkdir(exist_ok=True)
+    language = language_rows()
+    commands = command_rows()
     for name,groups in [('command',COMMANDS),('error',ERRORS),('intent',INTENTS),('risk',RISKS)]:
         splits={'train':[], 'validation':[], 'test':[]}
         for label,texts in groups.items():
             for i,text in enumerate(texts):
                 split='train' if i<len(texts)-2 else 'validation' if i==len(texts)-2 else 'test'
                 splits[split].append(dict(text=text,label=label,group=f'{name}/{label}/{i}'))
+        if name == 'command':
+            for rows in splits.values():
+                for row in rows:
+                    if row['text'].startswith('go '): row['label'] = 'go'
+            for split in splits:
+                splits[split].extend(commands[split])
+        if name == 'error':
+            # Retain old examples, but avoid contradictory labels for newly distinguished cases.
+            for rows in splits.values():
+                for row in rows:
+                    row['technology'] = 'legacy'
+                    text = row['text'].lower()
+                    if 'cannot use' in text or 'mismatched types' in text or 'ts2322' in text:
+                        row['label'] = 'type-mismatch'
+                    elif 'undefined:' in text or 'undefined function' in text:
+                        row['label'] = 'undefined-symbol'
+            for split in splits:
+                splits[split].extend(language[split])
+        splits = group_splits(splits)
+        # Remove duplicate texts within a split, never count repeats as independent samples.
         for split,rows in splits.items():
+            seen=set()
+            rows=[r for r in rows if not (r['text'] in seen or seen.add(r['text']))]
             (datasets/f'{name}.{split}.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2))
     print(f'{len(kb)} knowledge entries; authored synthetic train/validation/test splits')
 if __name__=='__main__': write()

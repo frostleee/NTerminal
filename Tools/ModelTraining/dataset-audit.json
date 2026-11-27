@@ -1,0 +1,130 @@
+{
+  "description": "Authored synthetic fixtures; disjoint exact texts, groups and bounded canonical templates. Not proof of independent real-world generalization.",
+  "splits": {
+    "command": {
+      "train": {
+        "rows": 117,
+        "groups": 117,
+        "technologies": {
+          "bash": 6,
+          "go": 6,
+          "legacy": 88,
+          "php": 6,
+          "sh": 6,
+          "sql": 5
+        }
+      },
+      "validation": {
+        "rows": 20,
+        "groups": 20,
+        "technologies": {
+          "bash": 2,
+          "go": 2,
+          "legacy": 11,
+          "php": 2,
+          "sh": 2,
+          "sql": 1
+        }
+      },
+      "test": {
+        "rows": 21,
+        "groups": 21,
+        "technologies": {
+          "bash": 2,
+          "go": 2,
+          "legacy": 11,
+          "php": 2,
+          "sh": 2,
+          "sql": 2
+        }
+      }
+    },
+    "error": {
+      "train": {
+        "rows": 327,
+        "groups": 266,
+        "technologies": {
+          "bash": 32,
+          "go": 55,
+          "legacy": 120,
+          "negative": 8,
+          "php": 32,
+          "sh": 36,
+          "sql": 44
+        }
+      },
+      "validation": {
+        "rows": 60,
+        "groups": 60,
+        "technologies": {
+          "bash": 4,
+          "go": 12,
+          "legacy": 15,
+          "negative": 4,
+          "php": 10,
+          "sh": 2,
+          "sql": 13
+        }
+      },
+      "test": {
+        "rows": 60,
+        "groups": 60,
+        "technologies": {
+          "bash": 4,
+          "go": 12,
+          "legacy": 15,
+          "negative": 6,
+          "php": 8,
+          "sh": 2,
+          "sql": 13
+        }
+      }
+    },
+    "intent": {
+      "train": {
+        "rows": 88,
+        "groups": 88,
+        "technologies": {
+          "legacy": 88
+        }
+      },
+      "validation": {
+        "rows": 11,
+        "groups": 11,
+        "technologies": {
+          "legacy": 11
+        }
+      },
+      "test": {
+        "rows": 11,
+        "groups": 11,
+        "technologies": {
+          "legacy": 11
+        }
+      }
+    },
+    "risk": {
+      "train": {
+        "rows": 40,
+        "groups": 40,
+        "technologies": {
+          "legacy": 40
+        }
+      },
+      "validation": {
+        "rows": 5,
+        "groups": 5,
+        "technologies": {
+          "legacy": 5
+        }
+      },
+      "test": {
+        "rows": 5,
+        "groups": 5,
+        "technologies": {
+          "legacy": 5
+        }
+      }
+    }
+  }
+}

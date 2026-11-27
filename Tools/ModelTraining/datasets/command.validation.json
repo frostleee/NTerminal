@@ -2,56 +2,119 @@
   {
     "text": "git stash list",
     "label": "git",
-    "group": "command/git/8"
+    "group": "template/19dc9320aedf0a1fc733"
   },
   {
     "text": "docker stats --no-stream",
     "label": "docker",
-    "group": "command/docker/8"
+    "group": "template/763f32fecc509dbc9230"
   },
   {
     "text": "kubectl get nodes",
     "label": "kubernetes",
-    "group": "command/kubernetes/8"
+    "group": "template/350dc8290b5fe2b18a38"
   },
   {
     "text": "npm ci",
     "label": "package",
-    "group": "command/package/8"
+    "group": "template/f09d546c6713d6eb7a42"
   },
   {
     "text": "ninja all",
     "label": "build",
-    "group": "command/build/8"
+    "group": "template/e1b5f36f71d0252a0862"
   },
   {
     "text": "python3 -m unittest",
     "label": "test",
-    "group": "command/test/8"
+    "group": "template/0d5a886bf7155ca7b556"
   },
   {
     "text": "nc -vz localhost 8080",
     "label": "network",
-    "group": "command/network/8"
+    "group": "template/d1537a7bd6ea18f615f8"
   },
   {
     "text": "stat file",
     "label": "files",
-    "group": "command/files/8"
+    "group": "template/92dfcce368c0a5a557e4"
   },
   {
     "text": "redis-cli info",
     "label": "database",
-    "group": "command/database/8"
+    "group": "template/7a041d64b6c34e5afd28"
   },
   {
     "text": "sysctl hw.memsize",
     "label": "system",
-    "group": "command/system/8"
+    "group": "template/b09cd1476324ae231b94"
   },
   {
     "text": "blorp --help",
     "label": "unknown",
-    "group": "command/unknown/8"
+    "group": "template/31c2f653abce63022fb6"
+  },
+  {
+    "text": "go mod verify",
+    "label": "go",
+    "technology": "go",
+    "group": "template/31ac5cf9f7bf8b8b26d0",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "go version",
+    "label": "go",
+    "technology": "go",
+    "group": "template/ede62076c4e04c82a66e",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "php -d display_errors=1 check.php",
+    "label": "php",
+    "technology": "php",
+    "group": "template/5e366648103fe90e6967",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "php --ini",
+    "label": "php",
+    "technology": "php",
+    "group": "template/6f4a9186e55574d00948",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "sqlite3 :memory:",
+    "label": "database",
+    "technology": "sql",
+    "group": "template/8e61079eb0cd98be7b20",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "bash --noprofile run.sh",
+    "label": "shell",
+    "technology": "bash",
+    "group": "template/2d4e556f58eb2e97c819",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "bash -o errexit verify.sh",
+    "label": "shell",
+    "technology": "bash",
+    "group": "template/17b7ae03ad703190f5fe",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "sh -eu run.sh",
+    "label": "shell",
+    "technology": "sh",
+    "group": "template/497e4bf0b425d40f78da",
+    "provenance": "authored-synthetic-cc0"
+  },
+  {
+    "text": "sh ./scripts/verify.sh",
+    "label": "shell",
+    "technology": "sh",
+    "group": "template/c3bd791c0943a3188a0d",
+    "provenance": "authored-synthetic-cc0"
   }
 ]
