@@ -182,7 +182,16 @@ public enum Benchmark {
                 await provider.inspectComputePlans()
                 let m = await provider.snapshot().first { $0.name == kind.rawValue }!
                 let samples = Array(m.latencies.suffix(iterations)).sorted()
-                rows.append(.init(mode:mode.rawValue,model:kind.rawValue,count:samples.count,loadMS:m.loadMS,coldInferenceMS:m.firstInferenceMS ?? 0,averageMS:samples.reduce(0,+)/Double(samples.count),p95MS:samples[min(samples.count-1,Int(ceil(Double(samples.count)*0.95))-1)],p99MS:samples[min(samples.count-1,Int(ceil(Double(samples.count)*0.99))-1)],effectiveCompute:m.effectiveCompute,devicePlan:m.devicePlan))
+                let average = samples.reduce(0, +) / Double(samples.count)
+                let p95Index = min(samples.count - 1, Int(ceil(Double(samples.count) * 0.95)) - 1)
+                let p99Index = min(samples.count - 1, Int(ceil(Double(samples.count) * 0.99)) - 1)
+                let row = BenchmarkRow(
+                    mode: mode.rawValue, model: kind.rawValue, count: samples.count,
+                    loadMS: m.loadMS, coldInferenceMS: m.firstInferenceMS ?? 0,
+                    averageMS: average, p95MS: samples[p95Index], p99MS: samples[p99Index],
+                    effectiveCompute: m.effectiveCompute, devicePlan: m.devicePlan
+                )
+                rows.append(row)
             }
             await provider.unload()
         }
