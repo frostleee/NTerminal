@@ -14,6 +14,7 @@ The interface is English. Models and synthetic training data are included. Swift
 - Inline cards with likely causes, diagnostic commands, deterministic risk and source links.
 - Local command/error/intent/risk classifiers and learned embeddings, with honest Unknown/Unavailable states.
 - 105 authored knowledge entries for Git, Docker, Kubernetes, Node.js, Python, Go, Rust, PHP and system errors.
+- Go compiler cards extract mismatched types, undefined names, unused declarations/imports and syntax details from the first source diagnostic, including its file and line. This is deterministic output parsing, not source-code generation; source files are not read or edited.
 - Explicit copy/explain commands, natural-language templates and semantic history in SQLite.
 - Private/no-history/no-ai modes; selectable Core ML compute configuration and measured model metrics.
 - Reversible, Terminal.app-only Zsh autostart with backups and stable per-user installation.

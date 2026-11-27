@@ -44,6 +44,18 @@ final class CardTests:XCTestCase {
         XCTAssertFalse(CardRenderer(color:.auto,environment:[:],isTTY:false).colored)
         XCTAssertTrue(CardRenderer(color:.always,environment:["NO_COLOR":"1"],isTTY:false).colored)
     }
+    func testConcreteGoTypeErrorReachesTheCard() async throws {
+        let record = CommandRecord(command:"go run main.go",directory:"/tmp",exitCode:1,output:"main.go:2:31: cannot use \"hello\" (untyped string constant) as int value in variable declaration")
+        let analyzed = try await AnalysisEngine().analyze(record)
+        let result = try XCTUnwrap(analyzed)
+        let card = CardRenderer(columns:120,color:.never).render(result)
+        XCTAssertTrue(card.contains("Go type error"))
+        XCTAssertTrue(card.contains("expected int, got string"))
+        XCTAssertTrue(card.contains("main.go:2:31"))
+        XCTAssertFalse(card.contains("go version"))
+        XCTAssertFalse(card.contains("The compiler found a type error or unknown symbol."))
+        XCTAssertTrue(result.commands.isEmpty)
+    }
 }
 final class InlineServiceTests:XCTestCase {
     func failure(sequence:Int) -> CommandRecord {

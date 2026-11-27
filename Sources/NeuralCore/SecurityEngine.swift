@@ -49,6 +49,9 @@ public enum SecurityEngine {
             if let sub = t.dropFirst().first, ["ps", "images", "version", "info", "get", "describe", "logs"].contains(sub) { return risk(.readOnly, "Inspects resources using the current context; output may contain secrets.") }
             return risk(.modification, "May modify containers or cluster resources.")
         }
+        if executable == "go", Array(t.dropFirst()) == ["version"] {
+            return risk(.readOnly, "Displays Go version metadata; toolchain selection and local configuration still apply.")
+        }
         if ["npm", "pnpm", "yarn", "bun", "pip", "pip3", "cargo", "go", "make", "composer", "python", "python3", "bash", "zsh", "sh", "fish", "node", "env", "eval", "exec", "xargs", "find"].contains(executable) {
             return risk(.unknown, "Can execute project code, helper programs or scripts.")
         }

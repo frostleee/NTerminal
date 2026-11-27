@@ -43,7 +43,11 @@ public actor KnowledgeBase {
             }
             ranked.append((score,e))
         }
-        return ranked.sorted { $0.0 == $1.0 ? $0.1.id<$1.1.id : $0.0>$1.0 }.prefix(3).map(\.1)
+        let matches = ranked.sorted { $0.0 == $1.0 ? $0.1.id<$1.1.id : $0.0>$1.0 }.map(\.1)
+        if let specific = GoCompilerDiagnostic.refine(record, entries: entries) {
+            return [specific] + matches.filter { $0.id != specific.id }.prefix(2)
+        }
+        return Array(matches.prefix(3))
     }
 }
 
