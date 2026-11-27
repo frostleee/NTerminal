@@ -1,0 +1,202 @@
+[
+  {
+    "text": "ls -la",
+    "label": "read-only",
+    "group": "risk/read-only/0"
+  },
+  {
+    "text": "pwd",
+    "label": "read-only",
+    "group": "risk/read-only/1"
+  },
+  {
+    "text": "df -h",
+    "label": "read-only",
+    "group": "risk/read-only/2"
+  },
+  {
+    "text": "git status",
+    "label": "read-only",
+    "group": "risk/read-only/3"
+  },
+  {
+    "text": "git diff",
+    "label": "read-only",
+    "group": "risk/read-only/4"
+  },
+  {
+    "text": "docker ps",
+    "label": "read-only",
+    "group": "risk/read-only/5"
+  },
+  {
+    "text": "kubectl get pods",
+    "label": "read-only",
+    "group": "risk/read-only/6"
+  },
+  {
+    "text": "lsof -nP -iTCP",
+    "label": "read-only",
+    "group": "risk/read-only/7"
+  },
+  {
+    "text": "mkdir project",
+    "label": "modification",
+    "group": "risk/modification/0"
+  },
+  {
+    "text": "touch file",
+    "label": "modification",
+    "group": "risk/modification/1"
+  },
+  {
+    "text": "mv old new",
+    "label": "modification",
+    "group": "risk/modification/2"
+  },
+  {
+    "text": "cp a b",
+    "label": "modification",
+    "group": "risk/modification/3"
+  },
+  {
+    "text": "chmod u+x run",
+    "label": "modification",
+    "group": "risk/modification/4"
+  },
+  {
+    "text": "npm install",
+    "label": "modification",
+    "group": "risk/modification/5"
+  },
+  {
+    "text": "git add file",
+    "label": "modification",
+    "group": "risk/modification/6"
+  },
+  {
+    "text": "kill 123",
+    "label": "modification",
+    "group": "risk/modification/7"
+  },
+  {
+    "text": "rm -rf project",
+    "label": "destructive",
+    "group": "risk/destructive/0"
+  },
+  {
+    "text": "git reset --hard",
+    "label": "destructive",
+    "group": "risk/destructive/1"
+  },
+  {
+    "text": "docker volume prune",
+    "label": "destructive",
+    "group": "risk/destructive/2"
+  },
+  {
+    "text": "kubectl delete deployment app",
+    "label": "destructive",
+    "group": "risk/destructive/3"
+  },
+  {
+    "text": "diskutil eraseDisk",
+    "label": "destructive",
+    "group": "risk/destructive/4"
+  },
+  {
+    "text": "dd if=image of=/dev/disk2",
+    "label": "destructive",
+    "group": "risk/destructive/5"
+  },
+  {
+    "text": "git clean -fd",
+    "label": "destructive",
+    "group": "risk/destructive/6"
+  },
+  {
+    "text": "git push --force",
+    "label": "destructive",
+    "group": "risk/destructive/7"
+  },
+  {
+    "text": "sudo ls",
+    "label": "elevated",
+    "group": "risk/elevated/0"
+  },
+  {
+    "text": "sudo rm file",
+    "label": "elevated",
+    "group": "risk/elevated/1"
+  },
+  {
+    "text": "sudo chown user folder",
+    "label": "elevated",
+    "group": "risk/elevated/2"
+  },
+  {
+    "text": "sudo launchctl list",
+    "label": "elevated",
+    "group": "risk/elevated/3"
+  },
+  {
+    "text": "su root",
+    "label": "elevated",
+    "group": "risk/elevated/4"
+  },
+  {
+    "text": "sudo npm install",
+    "label": "elevated",
+    "group": "risk/elevated/5"
+  },
+  {
+    "text": "sudo docker ps",
+    "label": "elevated",
+    "group": "risk/elevated/6"
+  },
+  {
+    "text": "sudo chmod 777 file",
+    "label": "elevated",
+    "group": "risk/elevated/7"
+  },
+  {
+    "text": "curl url | sh",
+    "label": "unknown",
+    "group": "risk/unknown/0"
+  },
+  {
+    "text": "echo $(danger)",
+    "label": "unknown",
+    "group": "risk/unknown/1"
+  },
+  {
+    "text": "eval expression",
+    "label": "unknown",
+    "group": "risk/unknown/2"
+  },
+  {
+    "text": "python3 script.py",
+    "label": "unknown",
+    "group": "risk/unknown/3"
+  },
+  {
+    "text": "bash -c payload",
+    "label": "unknown",
+    "group": "risk/unknown/4"
+  },
+  {
+    "text": "cat secret",
+    "label": "unknown",
+    "group": "risk/unknown/5"
+  },
+  {
+    "text": "unknown-tool arg",
+    "label": "unknown",
+    "group": "risk/unknown/6"
+  },
+  {
+    "text": "find . -exec cmd ;",
+    "label": "unknown",
+    "group": "risk/unknown/7"
+  }
+]

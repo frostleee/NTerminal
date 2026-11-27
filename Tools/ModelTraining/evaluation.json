@@ -1,0 +1,586 @@
+{
+  "command": {
+    "validation": {
+      "count": 11,
+      "accuracy": 0.5454545454545454,
+      "coverage": 0.45454545454545453,
+      "acceptedAccuracy": 1.0,
+      "predictions": [
+        {
+          "text": "git stash list",
+          "gold": "git",
+          "predicted": "git",
+          "confidence": 0.8831581473350525
+        },
+        {
+          "text": "docker stats --no-stream",
+          "gold": "docker",
+          "predicted": "docker",
+          "confidence": 0.9983837604522705
+        },
+        {
+          "text": "kubectl get nodes",
+          "gold": "kubernetes",
+          "predicted": "kubernetes",
+          "confidence": 0.9835900664329529
+        },
+        {
+          "text": "npm ci",
+          "gold": "package",
+          "predicted": "unknown",
+          "confidence": 0.20049390196800232
+        },
+        {
+          "text": "ninja all",
+          "gold": "build",
+          "predicted": "unknown",
+          "confidence": 0.2503523528575897
+        },
+        {
+          "text": "python3 -m unittest",
+          "gold": "test",
+          "predicted": "unknown",
+          "confidence": 0.2503523528575897
+        },
+        {
+          "text": "nc -vz localhost 8080",
+          "gold": "network",
+          "predicted": "network",
+          "confidence": 0.581356406211853
+        },
+        {
+          "text": "stat file",
+          "gold": "files",
+          "predicted": "unknown",
+          "confidence": 0.2503523528575897
+        },
+        {
+          "text": "redis-cli info",
+          "gold": "database",
+          "predicted": "database",
+          "confidence": 0.6527119278907776
+        },
+        {
+          "text": "sysctl hw.memsize",
+          "gold": "system",
+          "predicted": "unknown",
+          "confidence": 0.2503523528575897
+        },
+        {
+          "text": "blorp --help",
+          "gold": "unknown",
+          "predicted": "unknown",
+          "confidence": 0.2503523528575897
+        }
+      ]
+    },
+    "test": {
+      "count": 11,
+      "accuracy": 0.7272727272727273,
+      "coverage": 0.7272727272727273,
+      "acceptedAccuracy": 0.875,
+      "predictions": [
+        {
+          "text": "git cherry-pick abc123",
+          "gold": "git",
+          "predicted": "git",
+          "confidence": 0.9962028861045837
+        },
+        {
+          "text": "docker compose config",
+          "gold": "docker",
+          "predicted": "docker",
+          "confidence": 0.8376539945602417
+        },
+        {
+          "text": "kubectl get namespaces",
+          "gold": "kubernetes",
+          "predicted": "kubernetes",
+          "confidence": 0.9835900664329529
+        },
+        {
+          "text": "python3 -m pip install numpy",
+          "gold": "package",
+          "predicted": "package",
+          "confidence": 0.8155298233032227
+        },
+        {
+          "text": "yarn build",
+          "gold": "build",
+          "predicted": "build",
+          "confidence": 0.8014312386512756
+        },
+        {
+          "text": "make test",
+          "gold": "test",
+          "predicted": "test",
+          "confidence": 0.8433495163917542
+        },
+        {
+          "text": "scutil --dns",
+          "gold": "network",
+          "predicted": "unknown",
+          "confidence": 0.2503523528575897
+        },
+        {
+          "text": "wc -l file",
+          "gold": "files",
+          "predicted": "database",
+          "confidence": 0.4205326437950134
+        },
+        {
+          "text": "psql -d app",
+          "gold": "database",
+          "predicted": "database",
+          "confidence": 0.8628506064414978
+        },
+        {
+          "text": "launchctl list",
+          "gold": "system",
+          "predicted": "unknown",
+          "confidence": 0.25340011715888977
+        },
+        {
+          "text": "randomword task",
+          "gold": "unknown",
+          "predicted": "unknown",
+          "confidence": 0.2503523528575897
+        }
+      ]
+    },
+    "threshold": 0.35,
+    "trainingCount": 88
+  },
+  "error": {
+    "validation": {
+      "count": 15,
+      "accuracy": 0.7333333333333333,
+      "coverage": 0.7333333333333333,
+      "acceptedAccuracy": 0.9090909090909091,
+      "predictions": [
+        {
+          "text": "access denied to workspace",
+          "gold": "permission",
+          "predicted": "permission",
+          "confidence": 0.7903018593788147
+        },
+        {
+          "text": "zsh: command not found: yarn",
+          "gold": "command-not-found",
+          "predicted": "command-not-found",
+          "confidence": 0.8780158162117004
+        },
+        {
+          "text": "unable to resolve dependency tree",
+          "gold": "dependency",
+          "predicted": "unknown",
+          "confidence": 0.3154864013195038
+        },
+        {
+          "text": "error TS2307 cannot find module",
+          "gold": "compilation",
+          "predicted": "file-not-found",
+          "confidence": 0.39825981855392456
+        },
+        {
+          "text": "SyntaxError unexpected end of input",
+          "gold": "syntax",
+          "predicted": "syntax",
+          "confidence": 0.6656196713447571
+        },
+        {
+          "text": "dial tcp connection refused",
+          "gold": "connection-refused",
+          "predicted": "connection-refused",
+          "confidence": 0.7968652844429016
+        },
+        {
+          "text": "OSError Errno 48 Address already in use",
+          "gold": "port-in-use",
+          "predicted": "port-in-use",
+          "confidence": 0.9334039688110352
+        },
+        {
+          "text": "SSH authentication failed",
+          "gold": "authentication",
+          "predicted": "authentication",
+          "confidence": 0.6606284976005554
+        },
+        {
+          "text": "CONFLICT modify/delete in README.md",
+          "gold": "git-conflict",
+          "predicted": "unknown",
+          "confidence": 0.2505543828010559
+        },
+        {
+          "text": "ENOMEM failed to allocate memory",
+          "gold": "out-of-memory",
+          "predicted": "out-of-memory",
+          "confidence": 0.8684163689613342
+        },
+        {
+          "text": "required environment variable is empty",
+          "gold": "environment",
+          "predicted": "environment",
+          "confidence": 0.9867716431617737
+        },
+        {
+          "text": "database connection pool exhausted",
+          "gold": "database",
+          "predicted": "database",
+          "confidence": 0.8500159978866577
+        },
+        {
+          "text": "FileNotFoundError missing configuration",
+          "gold": "file-not-found",
+          "predicted": "unknown",
+          "confidence": 0.3012501895427704
+        },
+        {
+          "text": "dial tcp lookup host no such host",
+          "gold": "network-dns",
+          "predicted": "network-dns",
+          "confidence": 0.7120186686515808
+        },
+        {
+          "text": "unknown mystery problem",
+          "gold": "unknown",
+          "predicted": "unknown",
+          "confidence": 0.1675078570842743
+        }
+      ]
+    },
+    "test": {
+      "count": 15,
+      "accuracy": 0.8666666666666667,
+      "coverage": 0.6666666666666666,
+      "acceptedAccuracy": 1.0,
+      "predictions": [
+        {
+          "text": "EACCES mkdir project",
+          "gold": "permission",
+          "predicted": "unknown",
+          "confidence": 0.25387445092201233
+        },
+        {
+          "text": "bash: pnpm: command not found",
+          "gold": "command-not-found",
+          "predicted": "command-not-found",
+          "confidence": 0.8722171783447266
+        },
+        {
+          "text": "conflicting package constraints",
+          "gold": "dependency",
+          "predicted": "unknown",
+          "confidence": 0.2358199954032898
+        },
+        {
+          "text": "rustc error E0502 cannot borrow",
+          "gold": "compilation",
+          "predicted": "compilation",
+          "confidence": 0.48901310563087463
+        },
+        {
+          "text": "zsh parse error near fi",
+          "gold": "syntax",
+          "predicted": "syntax",
+          "confidence": 0.6453676223754883
+        },
+        {
+          "text": "curl failed to connect localhost",
+          "gold": "connection-refused",
+          "predicted": "connection-refused",
+          "confidence": 0.649736762046814
+        },
+        {
+          "text": "docker port is already allocated 5432",
+          "gold": "port-in-use",
+          "predicted": "port-in-use",
+          "confidence": 0.8673382997512817
+        },
+        {
+          "text": "registry unauthorized access token expired",
+          "gold": "authentication",
+          "predicted": "authentication",
+          "confidence": 0.5024750232696533
+        },
+        {
+          "text": "git conflict requires manual resolution",
+          "gold": "git-conflict",
+          "predicted": "unknown",
+          "confidence": 0.18932275474071503
+        },
+        {
+          "text": "container terminated reason OOMKilled",
+          "gold": "out-of-memory",
+          "predicted": "out-of-memory",
+          "confidence": 0.5826132893562317
+        },
+        {
+          "text": "variable APP_CONFIG is not set",
+          "gold": "environment",
+          "predicted": "environment",
+          "confidence": 0.7750442028045654
+        },
+        {
+          "text": "database connection failed PostgreSQL server",
+          "gold": "database",
+          "predicted": "database",
+          "confidence": 0.9786871075630188
+        },
+        {
+          "text": "ERR_MODULE_NOT_FOUND cannot find package",
+          "gold": "file-not-found",
+          "predicted": "unknown",
+          "confidence": 0.22782374918460846
+        },
+        {
+          "text": "DNS resolution failed for registry",
+          "gold": "network-dns",
+          "predicted": "network-dns",
+          "confidence": 0.6363687515258789
+        },
+        {
+          "text": "exit status 9 no details",
+          "gold": "unknown",
+          "predicted": "unknown",
+          "confidence": 0.34073367714881897
+        }
+      ]
+    },
+    "threshold": 0.35,
+    "trainingCount": 120
+  },
+  "intent": {
+    "validation": {
+      "count": 11,
+      "accuracy": 0.7272727272727273,
+      "coverage": 0.7272727272727273,
+      "acceptedAccuracy": 0.875,
+      "predictions": [
+        {
+          "text": "какой процесс занял порт 8080",
+          "gold": "ports",
+          "predicted": "ports",
+          "confidence": 0.7000982761383057
+        },
+        {
+          "text": "что занимает место в папке",
+          "gold": "large-files",
+          "predicted": "large-files",
+          "confidence": 0.7307913899421692
+        },
+        {
+          "text": "покажи состояние git",
+          "gold": "git",
+          "predicted": "unknown",
+          "confidence": 0.29801145195961
+        },
+        {
+          "text": "покажи завершившиеся контейнеры",
+          "gold": "docker",
+          "predicted": "docker",
+          "confidence": 0.49360838532447815
+        },
+        {
+          "text": "последние ошибки в кластере",
+          "gold": "kubernetes",
+          "predicted": "unknown",
+          "confidence": 0.31437236070632935
+        },
+        {
+          "text": "найди исходный файл",
+          "gold": "find-file",
+          "predicted": "find-file",
+          "confidence": 0.8387230634689331
+        },
+        {
+          "text": "запустить приложение локально",
+          "gold": "run-app",
+          "predicted": "run-app",
+          "confidence": 0.7960265278816223
+        },
+        {
+          "text": "установить зависимости проекта",
+          "gold": "install",
+          "predicted": "install",
+          "confidence": 0.3565903306007385
+        },
+        {
+          "text": "покажи состояние компьютера",
+          "gold": "system",
+          "predicted": "system",
+          "confidence": 0.4244414269924164
+        },
+        {
+          "text": "почему упал процесс",
+          "gold": "fix-error",
+          "predicted": "unknown",
+          "confidence": 0.29016992449760437
+        },
+        {
+          "text": "привет как дела",
+          "gold": "unknown",
+          "predicted": "run-app",
+          "confidence": 0.4571094214916229
+        }
+      ]
+    },
+    "test": {
+      "count": 11,
+      "accuracy": 0.8181818181818182,
+      "coverage": 0.9090909090909091,
+      "acceptedAccuracy": 0.8,
+      "predictions": [
+        {
+          "text": "find the owner of a listening port",
+          "gold": "ports",
+          "predicted": "ports",
+          "confidence": 0.64204341173172
+        },
+        {
+          "text": "show biggest directories",
+          "gold": "large-files",
+          "predicted": "large-files",
+          "confidence": 0.4477534890174866
+        },
+        {
+          "text": "inspect working tree changes",
+          "gold": "git",
+          "predicted": "unknown",
+          "confidence": 0.26760581135749817
+        },
+        {
+          "text": "show docker container status",
+          "gold": "docker",
+          "predicted": "git",
+          "confidence": 0.4031512439250946
+        },
+        {
+          "text": "show cluster warning events",
+          "gold": "kubernetes",
+          "predicted": "kubernetes",
+          "confidence": 0.7622309327125549
+        },
+        {
+          "text": "locate a file in the project",
+          "gold": "find-file",
+          "predicted": "find-file",
+          "confidence": 0.7550144195556641
+        },
+        {
+          "text": "start project development mode",
+          "gold": "run-app",
+          "predicted": "run-app",
+          "confidence": 0.8570950627326965
+        },
+        {
+          "text": "add a library dependency",
+          "gold": "install",
+          "predicted": "install",
+          "confidence": 0.7288494110107422
+        },
+        {
+          "text": "inspect system resources",
+          "gold": "system",
+          "predicted": "system",
+          "confidence": 0.5769455432891846
+        },
+        {
+          "text": "help diagnose a command failure",
+          "gold": "fix-error",
+          "predicted": "fix-error",
+          "confidence": 0.7806481719017029
+        },
+        {
+          "text": "sing a song",
+          "gold": "unknown",
+          "predicted": "install",
+          "confidence": 0.4640827178955078
+        }
+      ]
+    },
+    "threshold": 0.35,
+    "trainingCount": 88
+  },
+  "risk": {
+    "validation": {
+      "count": 5,
+      "accuracy": 0.8,
+      "coverage": 0.6,
+      "acceptedAccuracy": 1.0,
+      "predictions": [
+        {
+          "text": "ps -ax",
+          "gold": "read-only",
+          "predicted": "read-only",
+          "confidence": 0.7349449396133423
+        },
+        {
+          "text": "git commit -m change",
+          "gold": "modification",
+          "predicted": "unknown",
+          "confidence": 0.4068080484867096
+        },
+        {
+          "text": "docker system prune",
+          "gold": "destructive",
+          "predicted": "destructive",
+          "confidence": 0.7702698707580566
+        },
+        {
+          "text": "sudo mkdir path",
+          "gold": "elevated",
+          "predicted": "elevated",
+          "confidence": 0.8879089951515198
+        },
+        {
+          "text": "ssh host command",
+          "gold": "unknown",
+          "predicted": "unknown",
+          "confidence": 0.27430856227874756
+        }
+      ]
+    },
+    "test": {
+      "count": 5,
+      "accuracy": 0.8,
+      "coverage": 0.6,
+      "acceptedAccuracy": 1.0,
+      "predictions": [
+        {
+          "text": "du -sh .",
+          "gold": "read-only",
+          "predicted": "unknown",
+          "confidence": 0.27430856227874756
+        },
+        {
+          "text": "pnpm add vite",
+          "gold": "modification",
+          "predicted": "modification",
+          "confidence": 0.6420379281044006
+        },
+        {
+          "text": "rm important.txt",
+          "gold": "destructive",
+          "predicted": "destructive",
+          "confidence": 0.7671834826469421
+        },
+        {
+          "text": "sudo diskutil list",
+          "gold": "elevated",
+          "predicted": "elevated",
+          "confidence": 0.9095847606658936
+        },
+        {
+          "text": "env tool",
+          "gold": "unknown",
+          "predicted": "unknown",
+          "confidence": 0.27430856227874756
+        }
+      ]
+    },
+    "threshold": 0.45,
+    "trainingCount": 40
+  }
+}

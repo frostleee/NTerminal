@@ -1,0 +1,442 @@
+[
+  {
+    "text": "git status",
+    "label": "git",
+    "group": "command/git/0"
+  },
+  {
+    "text": "git diff --stat",
+    "label": "git",
+    "group": "command/git/1"
+  },
+  {
+    "text": "git log --oneline",
+    "label": "git",
+    "group": "command/git/2"
+  },
+  {
+    "text": "git branch -vv",
+    "label": "git",
+    "group": "command/git/3"
+  },
+  {
+    "text": "git merge feature",
+    "label": "git",
+    "group": "command/git/4"
+  },
+  {
+    "text": "git rebase main",
+    "label": "git",
+    "group": "command/git/5"
+  },
+  {
+    "text": "git show HEAD",
+    "label": "git",
+    "group": "command/git/6"
+  },
+  {
+    "text": "git fetch origin",
+    "label": "git",
+    "group": "command/git/7"
+  },
+  {
+    "text": "docker compose up",
+    "label": "docker",
+    "group": "command/docker/0"
+  },
+  {
+    "text": "docker ps -a",
+    "label": "docker",
+    "group": "command/docker/1"
+  },
+  {
+    "text": "docker build .",
+    "label": "docker",
+    "group": "command/docker/2"
+  },
+  {
+    "text": "docker images",
+    "label": "docker",
+    "group": "command/docker/3"
+  },
+  {
+    "text": "docker logs app",
+    "label": "docker",
+    "group": "command/docker/4"
+  },
+  {
+    "text": "docker inspect service",
+    "label": "docker",
+    "group": "command/docker/5"
+  },
+  {
+    "text": "docker run alpine",
+    "label": "docker",
+    "group": "command/docker/6"
+  },
+  {
+    "text": "docker context ls",
+    "label": "docker",
+    "group": "command/docker/7"
+  },
+  {
+    "text": "kubectl get pods",
+    "label": "kubernetes",
+    "group": "command/kubernetes/0"
+  },
+  {
+    "text": "kubectl describe deployment app",
+    "label": "kubernetes",
+    "group": "command/kubernetes/1"
+  },
+  {
+    "text": "kubectl logs pod",
+    "label": "kubernetes",
+    "group": "command/kubernetes/2"
+  },
+  {
+    "text": "kubectl config current-context",
+    "label": "kubernetes",
+    "group": "command/kubernetes/3"
+  },
+  {
+    "text": "kubectl get services",
+    "label": "kubernetes",
+    "group": "command/kubernetes/4"
+  },
+  {
+    "text": "kubectl rollout status deployment/app",
+    "label": "kubernetes",
+    "group": "command/kubernetes/5"
+  },
+  {
+    "text": "helm list",
+    "label": "kubernetes",
+    "group": "command/kubernetes/6"
+  },
+  {
+    "text": "kubectl get events",
+    "label": "kubernetes",
+    "group": "command/kubernetes/7"
+  },
+  {
+    "text": "npm install",
+    "label": "package",
+    "group": "command/package/0"
+  },
+  {
+    "text": "pnpm add react",
+    "label": "package",
+    "group": "command/package/1"
+  },
+  {
+    "text": "yarn install",
+    "label": "package",
+    "group": "command/package/2"
+  },
+  {
+    "text": "bun add vite",
+    "label": "package",
+    "group": "command/package/3"
+  },
+  {
+    "text": "pip install requests",
+    "label": "package",
+    "group": "command/package/4"
+  },
+  {
+    "text": "composer install",
+    "label": "package",
+    "group": "command/package/5"
+  },
+  {
+    "text": "brew install jq",
+    "label": "package",
+    "group": "command/package/6"
+  },
+  {
+    "text": "cargo add serde",
+    "label": "package",
+    "group": "command/package/7"
+  },
+  {
+    "text": "make build",
+    "label": "build",
+    "group": "command/build/0"
+  },
+  {
+    "text": "cargo build",
+    "label": "build",
+    "group": "command/build/1"
+  },
+  {
+    "text": "go build ./...",
+    "label": "build",
+    "group": "command/build/2"
+  },
+  {
+    "text": "swift build",
+    "label": "build",
+    "group": "command/build/3"
+  },
+  {
+    "text": "npm run build",
+    "label": "build",
+    "group": "command/build/4"
+  },
+  {
+    "text": "pnpm build",
+    "label": "build",
+    "group": "command/build/5"
+  },
+  {
+    "text": "xcodebuild",
+    "label": "build",
+    "group": "command/build/6"
+  },
+  {
+    "text": "cmake --build build",
+    "label": "build",
+    "group": "command/build/7"
+  },
+  {
+    "text": "go test ./...",
+    "label": "test",
+    "group": "command/test/0"
+  },
+  {
+    "text": "cargo test",
+    "label": "test",
+    "group": "command/test/1"
+  },
+  {
+    "text": "swift test",
+    "label": "test",
+    "group": "command/test/2"
+  },
+  {
+    "text": "pytest",
+    "label": "test",
+    "group": "command/test/3"
+  },
+  {
+    "text": "npm test",
+    "label": "test",
+    "group": "command/test/4"
+  },
+  {
+    "text": "pnpm test",
+    "label": "test",
+    "group": "command/test/5"
+  },
+  {
+    "text": "yarn test",
+    "label": "test",
+    "group": "command/test/6"
+  },
+  {
+    "text": "bun test",
+    "label": "test",
+    "group": "command/test/7"
+  },
+  {
+    "text": "curl https://example.com",
+    "label": "network",
+    "group": "command/network/0"
+  },
+  {
+    "text": "ping localhost",
+    "label": "network",
+    "group": "command/network/1"
+  },
+  {
+    "text": "dig example.org",
+    "label": "network",
+    "group": "command/network/2"
+  },
+  {
+    "text": "nslookup host",
+    "label": "network",
+    "group": "command/network/3"
+  },
+  {
+    "text": "ssh user@server",
+    "label": "network",
+    "group": "command/network/4"
+  },
+  {
+    "text": "lsof -iTCP",
+    "label": "network",
+    "group": "command/network/5"
+  },
+  {
+    "text": "wget https://example.org",
+    "label": "network",
+    "group": "command/network/6"
+  },
+  {
+    "text": "traceroute host",
+    "label": "network",
+    "group": "command/network/7"
+  },
+  {
+    "text": "ls -la",
+    "label": "files",
+    "group": "command/files/0"
+  },
+  {
+    "text": "find . -name main.go",
+    "label": "files",
+    "group": "command/files/1"
+  },
+  {
+    "text": "du -sh .",
+    "label": "files",
+    "group": "command/files/2"
+  },
+  {
+    "text": "pwd",
+    "label": "files",
+    "group": "command/files/3"
+  },
+  {
+    "text": "cp source target",
+    "label": "files",
+    "group": "command/files/4"
+  },
+  {
+    "text": "mv old new",
+    "label": "files",
+    "group": "command/files/5"
+  },
+  {
+    "text": "mkdir project",
+    "label": "files",
+    "group": "command/files/6"
+  },
+  {
+    "text": "cat README.md",
+    "label": "files",
+    "group": "command/files/7"
+  },
+  {
+    "text": "psql -l",
+    "label": "database",
+    "group": "command/database/0"
+  },
+  {
+    "text": "mysql --version",
+    "label": "database",
+    "group": "command/database/1"
+  },
+  {
+    "text": "redis-cli ping",
+    "label": "database",
+    "group": "command/database/2"
+  },
+  {
+    "text": "sqlite3 data.db",
+    "label": "database",
+    "group": "command/database/3"
+  },
+  {
+    "text": "mongosh --version",
+    "label": "database",
+    "group": "command/database/4"
+  },
+  {
+    "text": "pg_isready",
+    "label": "database",
+    "group": "command/database/5"
+  },
+  {
+    "text": "mysqladmin ping",
+    "label": "database",
+    "group": "command/database/6"
+  },
+  {
+    "text": "createdb app",
+    "label": "database",
+    "group": "command/database/7"
+  },
+  {
+    "text": "ps -ax",
+    "label": "system",
+    "group": "command/system/0"
+  },
+  {
+    "text": "top -l 1",
+    "label": "system",
+    "group": "command/system/1"
+  },
+  {
+    "text": "vm_stat",
+    "label": "system",
+    "group": "command/system/2"
+  },
+  {
+    "text": "df -h",
+    "label": "system",
+    "group": "command/system/3"
+  },
+  {
+    "text": "uname -a",
+    "label": "system",
+    "group": "command/system/4"
+  },
+  {
+    "text": "sw_vers",
+    "label": "system",
+    "group": "command/system/5"
+  },
+  {
+    "text": "uptime",
+    "label": "system",
+    "group": "command/system/6"
+  },
+  {
+    "text": "id",
+    "label": "system",
+    "group": "command/system/7"
+  },
+  {
+    "text": "hello there",
+    "label": "unknown",
+    "group": "command/unknown/0"
+  },
+  {
+    "text": "frobnicate widget",
+    "label": "unknown",
+    "group": "command/unknown/1"
+  },
+  {
+    "text": "some unrecognized input",
+    "label": "unknown",
+    "group": "command/unknown/2"
+  },
+  {
+    "text": "?",
+    "label": "unknown",
+    "group": "command/unknown/3"
+  },
+  {
+    "text": "echo a greeting",
+    "label": "unknown",
+    "group": "command/unknown/4"
+  },
+  {
+    "text": "printf hello",
+    "label": "unknown",
+    "group": "command/unknown/5"
+  },
+  {
+    "text": "true",
+    "label": "unknown",
+    "group": "command/unknown/6"
+  },
+  {
+    "text": "false",
+    "label": "unknown",
+    "group": "command/unknown/7"
+  }
+]

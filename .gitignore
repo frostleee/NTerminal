@@ -1,0 +1,33 @@
+# SwiftPM and generated distributions
+.build/
+.swiftpm/
+dist/
+releases/
+.neural-dist.*/
+.neural-dist.*.old/
+
+# Editor and macOS state
+.idea/
+.vscode/
+.DS_Store
+*.xcuserstate
+*.xcuserdatad/
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local logs, reports, coverage and credentials
+*.log
+*.xcresult/
+.coverage
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+Tools/test-results.txt

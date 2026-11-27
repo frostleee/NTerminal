@@ -1,0 +1,77 @@
+[
+  {
+    "text": "EACCES mkdir project",
+    "label": "permission",
+    "group": "error/permission/9"
+  },
+  {
+    "text": "bash: pnpm: command not found",
+    "label": "command-not-found",
+    "group": "error/command-not-found/9"
+  },
+  {
+    "text": "conflicting package constraints",
+    "label": "dependency",
+    "group": "error/dependency/9"
+  },
+  {
+    "text": "rustc error E0502 cannot borrow",
+    "label": "compilation",
+    "group": "error/compilation/9"
+  },
+  {
+    "text": "zsh parse error near fi",
+    "label": "syntax",
+    "group": "error/syntax/9"
+  },
+  {
+    "text": "curl failed to connect localhost",
+    "label": "connection-refused",
+    "group": "error/connection-refused/9"
+  },
+  {
+    "text": "docker port is already allocated 5432",
+    "label": "port-in-use",
+    "group": "error/port-in-use/9"
+  },
+  {
+    "text": "registry unauthorized access token expired",
+    "label": "authentication",
+    "group": "error/authentication/9"
+  },
+  {
+    "text": "git conflict requires manual resolution",
+    "label": "git-conflict",
+    "group": "error/git-conflict/9"
+  },
+  {
+    "text": "container terminated reason OOMKilled",
+    "label": "out-of-memory",
+    "group": "error/out-of-memory/9"
+  },
+  {
+    "text": "variable APP_CONFIG is not set",
+    "label": "environment",
+    "group": "error/environment/9"
+  },
+  {
+    "text": "database connection failed PostgreSQL server",
+    "label": "database",
+    "group": "error/database/9"
+  },
+  {
+    "text": "ERR_MODULE_NOT_FOUND cannot find package",
+    "label": "file-not-found",
+    "group": "error/file-not-found/9"
+  },
+  {
+    "text": "DNS resolution failed for registry",
+    "label": "network-dns",
+    "group": "error/network-dns/9"
+  },
+  {
+    "text": "exit status 9 no details",
+    "label": "unknown",
+    "group": "error/unknown/9"
+  }
+]

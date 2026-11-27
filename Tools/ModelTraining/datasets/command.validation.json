@@ -1,0 +1,57 @@
+[
+  {
+    "text": "git stash list",
+    "label": "git",
+    "group": "command/git/8"
+  },
+  {
+    "text": "docker stats --no-stream",
+    "label": "docker",
+    "group": "command/docker/8"
+  },
+  {
+    "text": "kubectl get nodes",
+    "label": "kubernetes",
+    "group": "command/kubernetes/8"
+  },
+  {
+    "text": "npm ci",
+    "label": "package",
+    "group": "command/package/8"
+  },
+  {
+    "text": "ninja all",
+    "label": "build",
+    "group": "command/build/8"
+  },
+  {
+    "text": "python3 -m unittest",
+    "label": "test",
+    "group": "command/test/8"
+  },
+  {
+    "text": "nc -vz localhost 8080",
+    "label": "network",
+    "group": "command/network/8"
+  },
+  {
+    "text": "stat file",
+    "label": "files",
+    "group": "command/files/8"
+  },
+  {
+    "text": "redis-cli info",
+    "label": "database",
+    "group": "command/database/8"
+  },
+  {
+    "text": "sysctl hw.memsize",
+    "label": "system",
+    "group": "command/system/8"
+  },
+  {
+    "text": "blorp --help",
+    "label": "unknown",
+    "group": "command/unknown/8"
+  }
+]

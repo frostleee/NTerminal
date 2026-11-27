@@ -1,0 +1,57 @@
+[
+  {
+    "text": "find the owner of a listening port",
+    "label": "ports",
+    "group": "intent/ports/9"
+  },
+  {
+    "text": "show biggest directories",
+    "label": "large-files",
+    "group": "intent/large-files/9"
+  },
+  {
+    "text": "inspect working tree changes",
+    "label": "git",
+    "group": "intent/git/9"
+  },
+  {
+    "text": "show docker container status",
+    "label": "docker",
+    "group": "intent/docker/9"
+  },
+  {
+    "text": "show cluster warning events",
+    "label": "kubernetes",
+    "group": "intent/kubernetes/9"
+  },
+  {
+    "text": "locate a file in the project",
+    "label": "find-file",
+    "group": "intent/find-file/9"
+  },
+  {
+    "text": "start project development mode",
+    "label": "run-app",
+    "group": "intent/run-app/9"
+  },
+  {
+    "text": "add a library dependency",
+    "label": "install",
+    "group": "intent/install/9"
+  },
+  {
+    "text": "inspect system resources",
+    "label": "system",
+    "group": "intent/system/9"
+  },
+  {
+    "text": "help diagnose a command failure",
+    "label": "fix-error",
+    "group": "intent/fix-error/9"
+  },
+  {
+    "text": "sing a song",
+    "label": "unknown",
+    "group": "intent/unknown/9"
+  }
+]

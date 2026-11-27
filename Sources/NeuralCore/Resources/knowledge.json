@@ -1,0 +1,2484 @@
+[
+  {
+    "id": "git-001",
+    "category": "git-conflict",
+    "technology": "git",
+    "patterns": [
+      "CONFLICT (content): Merge conflict"
+    ],
+    "title": "Merge conflict",
+    "explanation": "Overlapping changes need a manual merge.",
+    "causes": [
+      "Overlapping changes need a manual merge."
+    ],
+    "diagnostics": [
+      "git status"
+    ],
+    "fixes": [
+      "Resolve the conflict in an editor, stage only reviewed files, then continue the merge."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for git failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://git-scm.com/docs",
+    "version": 1
+  },
+  {
+    "id": "git-002",
+    "category": "authentication",
+    "technology": "git",
+    "patterns": [
+      "Permission denied (publickey)"
+    ],
+    "title": "SSH key rejected",
+    "explanation": "The server rejected the offered SSH identity.",
+    "causes": [
+      "The server rejected the offered SSH identity."
+    ],
+    "diagnostics": [
+      "git remote -v"
+    ],
+    "fixes": [
+      "Check the remote account and registered public key; never paste a private key."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for git failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://git-scm.com/docs",
+    "version": 1
+  },
+  {
+    "id": "git-003",
+    "category": "authentication",
+    "technology": "git",
+    "patterns": [
+      "Authentication failed for"
+    ],
+    "title": "HTTPS authentication failed",
+    "explanation": "The HTTPS credentials are invalid or expired.",
+    "causes": [
+      "The HTTPS credentials are invalid or expired."
+    ],
+    "diagnostics": [
+      "git remote -v"
+    ],
+    "fixes": [
+      "Refresh credentials through the approved credential helper."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for git failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://git-scm.com/docs",
+    "version": 1
+  },
+  {
+    "id": "git-004",
+    "category": "file-not-found",
+    "technology": "git",
+    "patterns": [
+      "not a git repository"
+    ],
+    "title": "Outside a repository",
+    "explanation": "The current directory has no Git repository ancestor.",
+    "causes": [
+      "The current directory has no Git repository ancestor."
+    ],
+    "diagnostics": [
+      "pwd"
+    ],
+    "fixes": [
+      "Navigate to the intended checkout."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for git failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://git-scm.com/docs",
+    "version": 1
+  },
+  {
+    "id": "git-005",
+    "category": "dependency",
+    "technology": "git",
+    "patterns": [
+      "non-fast-forward"
+    ],
+    "title": "Push rejected",
+    "explanation": "The upstream branch contains commits missing locally.",
+    "causes": [
+      "The upstream branch contains commits missing locally."
+    ],
+    "diagnostics": [
+      "git status"
+    ],
+    "fixes": [
+      "Fetch and review upstream changes before deciding how to integrate them."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for git failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://git-scm.com/docs",
+    "version": 1
+  },
+  {
+    "id": "git-006",
+    "category": "git-conflict",
+    "technology": "git",
+    "patterns": [
+      "you need to resolve your current index first"
+    ],
+    "title": "Unmerged index",
+    "explanation": "An earlier merge or rebase is unfinished.",
+    "causes": [
+      "An earlier merge or rebase is unfinished."
+    ],
+    "diagnostics": [
+      "git status"
+    ],
+    "fixes": [
+      "Resolve pending conflicts or explicitly abort the in-progress operation."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for git failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://git-scm.com/docs",
+    "version": 1
+  },
+  {
+    "id": "git-007",
+    "category": "git-conflict",
+    "technology": "git",
+    "patterns": [
+      "local changes would be overwritten"
+    ],
+    "title": "Local changes would be overwritten",
+    "explanation": "The working tree contains changes that switching would overwrite.",
+    "causes": [
+      "The working tree contains changes that switching would overwrite."
+    ],
+    "diagnostics": [
+      "git diff"
+    ],
+    "fixes": [
+      "Commit or deliberately stash reviewed changes first."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for git failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://git-scm.com/docs",
+    "version": 1
+  },
+  {
+    "id": "git-008",
+    "category": "file-not-found",
+    "technology": "git",
+    "patterns": [
+      "unknown revision or path"
+    ],
+    "title": "Unknown Git revision",
+    "explanation": "The revision or path does not exist locally.",
+    "causes": [
+      "The revision or path does not exist locally."
+    ],
+    "diagnostics": [
+      "git log -5 --oneline"
+    ],
+    "fixes": [
+      "Check spelling and available branches."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for git failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://git-scm.com/docs",
+    "version": 1
+  },
+  {
+    "id": "git-009",
+    "category": "permission",
+    "technology": "git",
+    "patterns": [
+      "Unable to create",
+      "index.lock"
+    ],
+    "title": "Git lock unavailable",
+    "explanation": "Git cannot obtain its index lock.",
+    "causes": [
+      "Git cannot obtain its index lock."
+    ],
+    "diagnostics": [
+      "git status"
+    ],
+    "fixes": [
+      "Check running Git processes and permissions before removing any stale lock."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for git failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://git-scm.com/docs",
+    "version": 1
+  },
+  {
+    "id": "git-010",
+    "category": "authentication",
+    "technology": "git",
+    "patterns": [
+      "unable to auto-detect email address"
+    ],
+    "title": "Commit identity missing",
+    "explanation": "No commit identity is configured.",
+    "causes": [
+      "No commit identity is configured."
+    ],
+    "diagnostics": [
+      "git config --get user.email"
+    ],
+    "fixes": [
+      "Set an appropriate repository-local identity."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for git failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://git-scm.com/docs",
+    "version": 1
+  },
+  {
+    "id": "git-011",
+    "category": "dependency",
+    "technology": "git",
+    "patterns": [
+      "has no upstream branch"
+    ],
+    "title": "No upstream branch",
+    "explanation": "The local branch has no tracking branch.",
+    "causes": [
+      "The local branch has no tracking branch."
+    ],
+    "diagnostics": [
+      "git branch -vv"
+    ],
+    "fixes": [
+      "Select the intended upstream explicitly."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for git failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://git-scm.com/docs",
+    "version": 1
+  },
+  {
+    "id": "git-012",
+    "category": "connection-refused",
+    "technology": "git",
+    "patterns": [
+      "unable to access"
+    ],
+    "title": "Git remote unreachable",
+    "explanation": "The remote is unavailable or the network is misconfigured.",
+    "causes": [
+      "The remote is unavailable or the network is misconfigured."
+    ],
+    "diagnostics": [
+      "git remote -v"
+    ],
+    "fixes": [
+      "Check the remote URL, VPN and service status."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for git failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://git-scm.com/docs",
+    "version": 1
+  },
+  {
+    "id": "git-013",
+    "category": "permission",
+    "technology": "git",
+    "patterns": [
+      "detected dubious ownership"
+    ],
+    "title": "Dubious ownership",
+    "explanation": "Git distrusts the repository owner.",
+    "causes": [
+      "Git distrusts the repository owner."
+    ],
+    "diagnostics": [
+      "ls -ld ."
+    ],
+    "fixes": [
+      "Verify ownership before adding a specific safe.directory exception."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for git failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://git-scm.com/docs",
+    "version": 1
+  },
+  {
+    "id": "git-014",
+    "category": "git-conflict",
+    "technology": "git",
+    "patterns": [
+      "rebase-merge directory"
+    ],
+    "title": "Rebase in progress",
+    "explanation": "A previous rebase is still active.",
+    "causes": [
+      "A previous rebase is still active."
+    ],
+    "diagnostics": [
+      "git status"
+    ],
+    "fixes": [
+      "Finish or explicitly abort the previous rebase."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for git failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://git-scm.com/docs",
+    "version": 1
+  },
+  {
+    "id": "git-015",
+    "category": "file-not-found",
+    "technology": "git",
+    "patterns": [
+      "pathspec",
+      "did not match any file"
+    ],
+    "title": "Pathspec did not match",
+    "explanation": "The requested file or branch does not match tracked state.",
+    "causes": [
+      "The requested file or branch does not match tracked state."
+    ],
+    "diagnostics": [
+      "git ls-files"
+    ],
+    "fixes": [
+      "Check exact capitalization and spelling."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for git failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://git-scm.com/docs",
+    "version": 1
+  },
+  {
+    "id": "docker-001",
+    "category": "port-in-use",
+    "technology": "docker",
+    "patterns": [
+      "port is already allocated",
+      "Bind for",
+      "address already in use"
+    ],
+    "title": "Container port conflict",
+    "explanation": "A published host port is occupied.",
+    "causes": [
+      "A published host port is occupied."
+    ],
+    "diagnostics": [
+      "docker ps"
+    ],
+    "fixes": [
+      "Inspect the listener and choose a free host port in Compose configuration."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for docker failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://docs.docker.com/reference/cli/docker/",
+    "version": 1
+  },
+  {
+    "id": "docker-002",
+    "category": "connection-refused",
+    "technology": "docker",
+    "patterns": [
+      "Cannot connect to the Docker daemon"
+    ],
+    "title": "Docker daemon unavailable",
+    "explanation": "The container daemon is stopped or the selected context is unavailable.",
+    "causes": [
+      "The container daemon is stopped or the selected context is unavailable."
+    ],
+    "diagnostics": [
+      "docker context ls"
+    ],
+    "fixes": [
+      "Start the selected runtime or switch to the intended context."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for docker failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://docs.docker.com/reference/cli/docker/",
+    "version": 1
+  },
+  {
+    "id": "docker-003",
+    "category": "permission",
+    "technology": "docker",
+    "patterns": [
+      "permission denied while trying to connect"
+    ],
+    "title": "Docker socket permission",
+    "explanation": "The current user cannot access the runtime socket.",
+    "causes": [
+      "The current user cannot access the runtime socket."
+    ],
+    "diagnostics": [
+      "docker context ls"
+    ],
+    "fixes": [
+      "Check runtime installation and socket ownership; avoid chmod 777."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for docker failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://docs.docker.com/reference/cli/docker/",
+    "version": 1
+  },
+  {
+    "id": "docker-004",
+    "category": "file-not-found",
+    "technology": "docker",
+    "patterns": [
+      "no configuration file provided"
+    ],
+    "title": "Compose file missing",
+    "explanation": "Compose cannot find a configuration file here.",
+    "causes": [
+      "Compose cannot find a configuration file here."
+    ],
+    "diagnostics": [
+      "pwd"
+    ],
+    "fixes": [
+      "Run from the project root or supply the known Compose file path."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for docker failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://docs.docker.com/reference/cli/docker/",
+    "version": 1
+  },
+  {
+    "id": "docker-005",
+    "category": "dependency",
+    "technology": "docker",
+    "patterns": [
+      "pull access denied",
+      "manifest unknown"
+    ],
+    "title": "Docker image missing",
+    "explanation": "The image reference is absent or private.",
+    "causes": [
+      "The image reference is absent or private."
+    ],
+    "diagnostics": [
+      "docker images"
+    ],
+    "fixes": [
+      "Verify the image tag, registry and account access."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for docker failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://docs.docker.com/reference/cli/docker/",
+    "version": 1
+  },
+  {
+    "id": "docker-006",
+    "category": "out-of-memory",
+    "technology": "docker",
+    "patterns": [
+      "OOMKilled",
+      "exited with code 137"
+    ],
+    "title": "Container killed",
+    "explanation": "The container may have exceeded its memory allocation.",
+    "causes": [
+      "The container may have exceeded its memory allocation."
+    ],
+    "diagnostics": [
+      "docker stats --no-stream"
+    ],
+    "fixes": [
+      "Inspect memory limits and application memory usage."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for docker failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://docs.docker.com/reference/cli/docker/",
+    "version": 1
+  },
+  {
+    "id": "docker-007",
+    "category": "dependency",
+    "technology": "docker",
+    "patterns": [
+      "failed to calculate checksum",
+      "COPY failed"
+    ],
+    "title": "Docker build context file absent",
+    "explanation": "A COPY source is missing from the build context.",
+    "causes": [
+      "A COPY source is missing from the build context."
+    ],
+    "diagnostics": [
+      "ls -la"
+    ],
+    "fixes": [
+      "Review the build context and .dockerignore."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for docker failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://docs.docker.com/reference/cli/docker/",
+    "version": 1
+  },
+  {
+    "id": "docker-008",
+    "category": "network-dns",
+    "technology": "docker",
+    "patterns": [
+      "lookup registry",
+      "no such host"
+    ],
+    "title": "Registry DNS failure",
+    "explanation": "The registry hostname cannot be resolved.",
+    "causes": [
+      "The registry hostname cannot be resolved."
+    ],
+    "diagnostics": [
+      "docker info"
+    ],
+    "fixes": [
+      "Check DNS and proxy settings for the runtime."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for docker failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://docs.docker.com/reference/cli/docker/",
+    "version": 1
+  },
+  {
+    "id": "docker-009",
+    "category": "dependency",
+    "technology": "docker",
+    "patterns": [
+      "container name",
+      "is already in use"
+    ],
+    "title": "Container name occupied",
+    "explanation": "A container already uses this name.",
+    "causes": [
+      "A container already uses this name."
+    ],
+    "diagnostics": [
+      "docker ps -a"
+    ],
+    "fixes": [
+      "Inspect the existing container before deciding to rename or remove it."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for docker failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://docs.docker.com/reference/cli/docker/",
+    "version": 1
+  },
+  {
+    "id": "docker-010",
+    "category": "dependency",
+    "technology": "docker",
+    "patterns": [
+      "no matching manifest"
+    ],
+    "title": "Unsupported image architecture",
+    "explanation": "The image has no matching platform variant.",
+    "causes": [
+      "The image has no matching platform variant."
+    ],
+    "diagnostics": [
+      "docker version"
+    ],
+    "fixes": [
+      "Choose an arm64 image or explicitly review emulation requirements."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for docker failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://docs.docker.com/reference/cli/docker/",
+    "version": 1
+  },
+  {
+    "id": "docker-011",
+    "category": "permission",
+    "technology": "docker",
+    "patterns": [
+      "Mounts denied",
+      "is not shared from the host"
+    ],
+    "title": "Bind mount denied",
+    "explanation": "The runtime cannot access the bind mount directory.",
+    "causes": [
+      "The runtime cannot access the bind mount directory."
+    ],
+    "diagnostics": [
+      "docker context show"
+    ],
+    "fixes": [
+      "Allow only the required project directory in runtime sharing settings."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for docker failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://docs.docker.com/reference/cli/docker/",
+    "version": 1
+  },
+  {
+    "id": "docker-012",
+    "category": "compilation",
+    "technology": "docker",
+    "patterns": [
+      "failed to solve",
+      "did not complete successfully"
+    ],
+    "title": "Docker build command failed",
+    "explanation": "A build stage exited unsuccessfully.",
+    "causes": [
+      "A build stage exited unsuccessfully."
+    ],
+    "diagnostics": [
+      "docker version"
+    ],
+    "fixes": [
+      "Inspect the first failing build command and reproduce it in the project environment."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for docker failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://docs.docker.com/reference/cli/docker/",
+    "version": 1
+  },
+  {
+    "id": "docker-013",
+    "category": "dependency",
+    "technology": "docker",
+    "patterns": [
+      "no space left on device"
+    ],
+    "title": "No space in Docker runtime",
+    "explanation": "The runtime disk or host disk is full.",
+    "causes": [
+      "The runtime disk or host disk is full."
+    ],
+    "diagnostics": [
+      "docker system df"
+    ],
+    "fixes": [
+      "Review disk use; remove only explicitly selected unused data."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for docker failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://docs.docker.com/reference/cli/docker/",
+    "version": 1
+  },
+  {
+    "id": "docker-014",
+    "category": "authentication",
+    "technology": "docker",
+    "patterns": [
+      "unauthorized: authentication required"
+    ],
+    "title": "Registry authentication required",
+    "explanation": "The registry requires valid credentials.",
+    "causes": [
+      "The registry requires valid credentials."
+    ],
+    "diagnostics": [
+      "docker context show"
+    ],
+    "fixes": [
+      "Authenticate interactively to the intended registry."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for docker failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://docs.docker.com/reference/cli/docker/",
+    "version": 1
+  },
+  {
+    "id": "docker-015",
+    "category": "dependency",
+    "technology": "docker",
+    "patterns": [
+      "no such service"
+    ],
+    "title": "Compose service missing",
+    "explanation": "The service name is absent from this Compose project.",
+    "causes": [
+      "The service name is absent from this Compose project."
+    ],
+    "diagnostics": [
+      "docker compose config --services"
+    ],
+    "fixes": [
+      "Use a service listed in the active configuration."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for docker failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://docs.docker.com/reference/cli/docker/",
+    "version": 1
+  },
+  {
+    "id": "kubernetes-001",
+    "category": "connection-refused",
+    "technology": "kubernetes",
+    "patterns": [
+      "connection to the server",
+      "was refused"
+    ],
+    "title": "Cluster connection refused",
+    "explanation": "The API server endpoint is unavailable.",
+    "causes": [
+      "The API server endpoint is unavailable."
+    ],
+    "diagnostics": [
+      "kubectl config current-context"
+    ],
+    "fixes": [
+      "Check the intended cluster and VPN."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for kubernetes failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://kubernetes.io/docs/reference/kubectl/",
+    "version": 1
+  },
+  {
+    "id": "kubernetes-002",
+    "category": "authentication",
+    "technology": "kubernetes",
+    "patterns": [
+      "You must be logged in",
+      "Unauthorized"
+    ],
+    "title": "Cluster credentials expired",
+    "explanation": "The API rejected the current credentials.",
+    "causes": [
+      "The API rejected the current credentials."
+    ],
+    "diagnostics": [
+      "kubectl config current-context"
+    ],
+    "fixes": [
+      "Refresh credentials through the cluster provider."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for kubernetes failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://kubernetes.io/docs/reference/kubectl/",
+    "version": 1
+  },
+  {
+    "id": "kubernetes-003",
+    "category": "permission",
+    "technology": "kubernetes",
+    "patterns": [
+      "Forbidden",
+      "cannot list resource"
+    ],
+    "title": "Kubernetes RBAC denied",
+    "explanation": "The identity lacks the requested permission.",
+    "causes": [
+      "The identity lacks the requested permission."
+    ],
+    "diagnostics": [
+      "kubectl auth can-i get pods"
+    ],
+    "fixes": [
+      "Ask for a narrowly scoped role in the intended namespace."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for kubernetes failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://kubernetes.io/docs/reference/kubectl/",
+    "version": 1
+  },
+  {
+    "id": "kubernetes-004",
+    "category": "dependency",
+    "technology": "kubernetes",
+    "patterns": [
+      "ImagePullBackOff",
+      "ErrImagePull"
+    ],
+    "title": "Image pull failure",
+    "explanation": "A pod cannot retrieve its container image.",
+    "causes": [
+      "A pod cannot retrieve its container image."
+    ],
+    "diagnostics": [
+      "kubectl get pods"
+    ],
+    "fixes": [
+      "Inspect pod events and verify image reference and pull credentials."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for kubernetes failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://kubernetes.io/docs/reference/kubectl/",
+    "version": 1
+  },
+  {
+    "id": "kubernetes-005",
+    "category": "compilation",
+    "technology": "kubernetes",
+    "patterns": [
+      "CrashLoopBackOff"
+    ],
+    "title": "Crash loop",
+    "explanation": "A container repeatedly exits after startup.",
+    "causes": [
+      "A container repeatedly exits after startup."
+    ],
+    "diagnostics": [
+      "kubectl get pods"
+    ],
+    "fixes": [
+      "Read logs for the selected pod, including the previous container instance."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for kubernetes failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://kubernetes.io/docs/reference/kubectl/",
+    "version": 1
+  },
+  {
+    "id": "kubernetes-006",
+    "category": "dependency",
+    "technology": "kubernetes",
+    "patterns": [
+      "FailedScheduling",
+      "Pending"
+    ],
+    "title": "Pod cannot be scheduled",
+    "explanation": "No node currently satisfies the pod requirements.",
+    "causes": [
+      "No node currently satisfies the pod requirements."
+    ],
+    "diagnostics": [
+      "kubectl get events --sort-by=.lastTimestamp"
+    ],
+    "fixes": [
+      "Review resource requests, node selectors and capacity."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for kubernetes failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://kubernetes.io/docs/reference/kubectl/",
+    "version": 1
+  },
+  {
+    "id": "kubernetes-007",
+    "category": "file-not-found",
+    "technology": "kubernetes",
+    "patterns": [
+      "NotFound",
+      "not found"
+    ],
+    "title": "Cluster resource absent",
+    "explanation": "The object is absent from the selected namespace.",
+    "causes": [
+      "The object is absent from the selected namespace."
+    ],
+    "diagnostics": [
+      "kubectl get namespaces"
+    ],
+    "fixes": [
+      "Verify the context, namespace and object name."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for kubernetes failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://kubernetes.io/docs/reference/kubectl/",
+    "version": 1
+  },
+  {
+    "id": "kubernetes-008",
+    "category": "syntax",
+    "technology": "kubernetes",
+    "patterns": [
+      "error validating",
+      "unknown field"
+    ],
+    "title": "Invalid Kubernetes manifest",
+    "explanation": "The manifest does not match the resource schema.",
+    "causes": [
+      "The manifest does not match the resource schema."
+    ],
+    "diagnostics": [
+      "kubectl version --client"
+    ],
+    "fixes": [
+      "Validate field names and supported API versions."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for kubernetes failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://kubernetes.io/docs/reference/kubectl/",
+    "version": 1
+  },
+  {
+    "id": "kubernetes-009",
+    "category": "out-of-memory",
+    "technology": "kubernetes",
+    "patterns": [
+      "OOMKilled"
+    ],
+    "title": "Pod memory limit exceeded",
+    "explanation": "A container exceeded its cgroup memory limit.",
+    "causes": [
+      "A container exceeded its cgroup memory limit."
+    ],
+    "diagnostics": [
+      "kubectl get pods"
+    ],
+    "fixes": [
+      "Review memory usage and resource limits for the affected pod."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for kubernetes failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://kubernetes.io/docs/reference/kubectl/",
+    "version": 1
+  },
+  {
+    "id": "kubernetes-010",
+    "category": "dependency",
+    "technology": "kubernetes",
+    "patterns": [
+      "FailedMount",
+      "unbound immediate PersistentVolumeClaims"
+    ],
+    "title": "Volume claim pending",
+    "explanation": "A pod cannot obtain its storage.",
+    "causes": [
+      "A pod cannot obtain its storage."
+    ],
+    "diagnostics": [
+      "kubectl get pvc"
+    ],
+    "fixes": [
+      "Review storage class, claim size and volume events."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for kubernetes failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://kubernetes.io/docs/reference/kubectl/",
+    "version": 1
+  },
+  {
+    "id": "kubernetes-011",
+    "category": "network-dns",
+    "technology": "kubernetes",
+    "patterns": [
+      "Could not resolve host",
+      "NXDOMAIN"
+    ],
+    "title": "Service name unresolved",
+    "explanation": "The in-cluster service hostname cannot be resolved.",
+    "causes": [
+      "The in-cluster service hostname cannot be resolved."
+    ],
+    "diagnostics": [
+      "kubectl get services"
+    ],
+    "fixes": [
+      "Check namespace-qualified names and cluster DNS health."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for kubernetes failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://kubernetes.io/docs/reference/kubectl/",
+    "version": 1
+  },
+  {
+    "id": "kubernetes-012",
+    "category": "port-in-use",
+    "technology": "kubernetes",
+    "patterns": [
+      "unable to listen on any of the requested ports"
+    ],
+    "title": "Port-forward bind failed",
+    "explanation": "The local forwarding port is occupied.",
+    "causes": [
+      "The local forwarding port is occupied."
+    ],
+    "diagnostics": [
+      "lsof -nP -iTCP -sTCP:LISTEN"
+    ],
+    "fixes": [
+      "Choose an available local forwarding port."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for kubernetes failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://kubernetes.io/docs/reference/kubectl/",
+    "version": 1
+  },
+  {
+    "id": "node-001",
+    "category": "dependency",
+    "technology": "node",
+    "patterns": [
+      "ERESOLVE",
+      "unable to resolve dependency tree"
+    ],
+    "title": "Peer dependency conflict",
+    "explanation": "Package versions have incompatible peer requirements.",
+    "causes": [
+      "Package versions have incompatible peer requirements."
+    ],
+    "diagnostics": [
+      "{pm} --version"
+    ],
+    "fixes": [
+      "Review peer version ranges and update compatible versions together."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for node failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://docs.npmjs.com/",
+    "version": 1
+  },
+  {
+    "id": "node-002",
+    "category": "file-not-found",
+    "technology": "node",
+    "patterns": [
+      "Cannot find module",
+      "ERR_MODULE_NOT_FOUND"
+    ],
+    "title": "Node module missing",
+    "explanation": "The referenced module is missing or cannot be resolved.",
+    "causes": [
+      "The referenced module is missing or cannot be resolved."
+    ],
+    "diagnostics": [
+      "{pm} --version"
+    ],
+    "fixes": [
+      "Check package.json, lockfile and the selected package manager."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for node failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://docs.npmjs.com/",
+    "version": 1
+  },
+  {
+    "id": "node-003",
+    "category": "compilation",
+    "technology": "node",
+    "patterns": [
+      "TS2322",
+      "TS2307",
+      "error TS"
+    ],
+    "title": "TypeScript compile failure",
+    "explanation": "TypeScript rejected source types or imports.",
+    "causes": [
+      "TypeScript rejected source types or imports."
+    ],
+    "diagnostics": [
+      "node --version"
+    ],
+    "fixes": [
+      "Fix the first compiler diagnostic and verify tsconfig."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for node failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://docs.npmjs.com/",
+    "version": 1
+  },
+  {
+    "id": "node-004",
+    "category": "port-in-use",
+    "technology": "node",
+    "patterns": [
+      "EADDRINUSE"
+    ],
+    "title": "Node listen address occupied",
+    "explanation": "Another process is listening on the requested address.",
+    "causes": [
+      "Another process is listening on the requested address."
+    ],
+    "diagnostics": [
+      "lsof -nP -iTCP -sTCP:LISTEN"
+    ],
+    "fixes": [
+      "Inspect the owning process before changing the application port."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for node failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://docs.npmjs.com/",
+    "version": 1
+  },
+  {
+    "id": "node-005",
+    "category": "permission",
+    "technology": "node",
+    "patterns": [
+      "EACCES"
+    ],
+    "title": "Package cache permission",
+    "explanation": "The package manager cannot write its cache or target directory.",
+    "causes": [
+      "The package manager cannot write its cache or target directory."
+    ],
+    "diagnostics": [
+      "{pm} --version"
+    ],
+    "fixes": [
+      "Use a user-owned installation and inspect directory ownership."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for node failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://docs.npmjs.com/",
+    "version": 1
+  },
+  {
+    "id": "node-006",
+    "category": "network-dns",
+    "technology": "node",
+    "patterns": [
+      "EAI_AGAIN",
+      "ENOTFOUND"
+    ],
+    "title": "npm registry resolution failure",
+    "explanation": "The registry hostname cannot be resolved.",
+    "causes": [
+      "The registry hostname cannot be resolved."
+    ],
+    "diagnostics": [
+      "{pm} config get registry"
+    ],
+    "fixes": [
+      "Check configured registry, DNS and corporate proxy."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for node failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://docs.npmjs.com/",
+    "version": 1
+  },
+  {
+    "id": "node-007",
+    "category": "syntax",
+    "technology": "node",
+    "patterns": [
+      "SyntaxError:",
+      "Unexpected token"
+    ],
+    "title": "JavaScript syntax failure",
+    "explanation": "The runtime cannot parse this JavaScript.",
+    "causes": [
+      "The runtime cannot parse this JavaScript."
+    ],
+    "diagnostics": [
+      "node --version"
+    ],
+    "fixes": [
+      "Check the reported line and required runtime version."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for node failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://docs.npmjs.com/",
+    "version": 1
+  },
+  {
+    "id": "node-008",
+    "category": "out-of-memory",
+    "technology": "node",
+    "patterns": [
+      "JavaScript heap out of memory",
+      "Reached heap limit"
+    ],
+    "title": "Node heap exhausted",
+    "explanation": "The Node process exceeded its heap budget.",
+    "causes": [
+      "The Node process exceeded its heap budget."
+    ],
+    "diagnostics": [
+      "node --version"
+    ],
+    "fixes": [
+      "Profile allocations before increasing the heap limit."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for node failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://docs.npmjs.com/",
+    "version": 1
+  },
+  {
+    "id": "node-009",
+    "category": "dependency",
+    "technology": "node",
+    "patterns": [
+      "EBADENGINE",
+      "Unsupported engine"
+    ],
+    "title": "Unsupported Node engine",
+    "explanation": "A package requires a different Node version.",
+    "causes": [
+      "A package requires a different Node version."
+    ],
+    "diagnostics": [
+      "node --version"
+    ],
+    "fixes": [
+      "Use the project-specified runtime version."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for node failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://docs.npmjs.com/",
+    "version": 1
+  },
+  {
+    "id": "node-010",
+    "category": "file-not-found",
+    "technology": "node",
+    "patterns": [
+      "Missing script:",
+      "ERR_PNPM_NO_SCRIPT"
+    ],
+    "title": "Missing package script",
+    "explanation": "The requested script is absent from package.json.",
+    "causes": [
+      "The requested script is absent from package.json."
+    ],
+    "diagnostics": [
+      "{pm} run"
+    ],
+    "fixes": [
+      "Select a listed script or define the intended one."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for node failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://docs.npmjs.com/",
+    "version": 1
+  },
+  {
+    "id": "node-011",
+    "category": "dependency",
+    "technology": "node",
+    "patterns": [
+      "ERR_PNPM_OUTDATED_LOCKFILE",
+      "npm ci can only install"
+    ],
+    "title": "Lockfile out of date",
+    "explanation": "The manifest and lockfile disagree.",
+    "causes": [
+      "The manifest and lockfile disagree."
+    ],
+    "diagnostics": [
+      "git diff"
+    ],
+    "fixes": [
+      "Update the lockfile with the project package manager and review the diff."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for node failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://docs.npmjs.com/",
+    "version": 1
+  },
+  {
+    "id": "node-012",
+    "category": "compilation",
+    "technology": "node",
+    "patterns": [
+      "node-gyp",
+      "gyp ERR!"
+    ],
+    "title": "Native Node addon failed",
+    "explanation": "A native addon could not compile.",
+    "causes": [
+      "A native addon could not compile."
+    ],
+    "diagnostics": [
+      "xcode-select -p"
+    ],
+    "fixes": [
+      "Check the addon support matrix, Python and Xcode command line tools."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for node failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://docs.npmjs.com/",
+    "version": 1
+  },
+  {
+    "id": "node-013",
+    "category": "authentication",
+    "technology": "node",
+    "patterns": [
+      "E401",
+      "E403"
+    ],
+    "title": "npm registry token rejected",
+    "explanation": "The registry denied authentication or package access.",
+    "causes": [
+      "The registry denied authentication or package access."
+    ],
+    "diagnostics": [
+      "{pm} config get registry"
+    ],
+    "fixes": [
+      "Renew credentials interactively without pasting tokens into commands."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for node failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://docs.npmjs.com/",
+    "version": 1
+  },
+  {
+    "id": "node-014",
+    "category": "dependency",
+    "technology": "node",
+    "patterns": [
+      "EINTEGRITY"
+    ],
+    "title": "Package integrity mismatch",
+    "explanation": "Downloaded content differs from the lockfile integrity.",
+    "causes": [
+      "Downloaded content differs from the lockfile integrity."
+    ],
+    "diagnostics": [
+      "{pm} config get registry"
+    ],
+    "fixes": [
+      "Verify the registry and lockfile provenance before retrying."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for node failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://docs.npmjs.com/",
+    "version": 1
+  },
+  {
+    "id": "python-001",
+    "category": "file-not-found",
+    "technology": "python",
+    "patterns": [
+      "ModuleNotFoundError",
+      "No module named"
+    ],
+    "title": "Python module missing",
+    "explanation": "The active interpreter cannot import the dependency.",
+    "causes": [
+      "The active interpreter cannot import the dependency."
+    ],
+    "diagnostics": [
+      "python3 -m pip --version"
+    ],
+    "fixes": [
+      "Use the project virtual environment and declared requirements."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for python failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://docs.python.org/3/",
+    "version": 1
+  },
+  {
+    "id": "python-002",
+    "category": "dependency",
+    "technology": "python",
+    "patterns": [
+      "Requires-Python",
+      "requires a different Python"
+    ],
+    "title": "Python version conflict",
+    "explanation": "A dependency does not support this Python version.",
+    "causes": [
+      "A dependency does not support this Python version."
+    ],
+    "diagnostics": [
+      "python3 --version"
+    ],
+    "fixes": [
+      "Select a supported interpreter for this project."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for python failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://docs.python.org/3/",
+    "version": 1
+  },
+  {
+    "id": "python-003",
+    "category": "dependency",
+    "technology": "python",
+    "patterns": [
+      "ResolutionImpossible",
+      "conflicting dependencies"
+    ],
+    "title": "pip resolver conflict",
+    "explanation": "Declared dependency constraints are incompatible.",
+    "causes": [
+      "Declared dependency constraints are incompatible."
+    ],
+    "diagnostics": [
+      "python3 -m pip check"
+    ],
+    "fixes": [
+      "Review and reconcile the conflicting version ranges."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for python failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://docs.python.org/3/",
+    "version": 1
+  },
+  {
+    "id": "python-004",
+    "category": "syntax",
+    "technology": "python",
+    "patterns": [
+      "SyntaxError",
+      "IndentationError"
+    ],
+    "title": "Python syntax failure",
+    "explanation": "The interpreter cannot parse the source.",
+    "causes": [
+      "The interpreter cannot parse the source."
+    ],
+    "diagnostics": [
+      "python3 --version"
+    ],
+    "fixes": [
+      "Fix the indicated syntax or indentation."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for python failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://docs.python.org/3/",
+    "version": 1
+  },
+  {
+    "id": "python-005",
+    "category": "permission",
+    "technology": "python",
+    "patterns": [
+      "externally-managed-environment"
+    ],
+    "title": "Externally managed Python",
+    "explanation": "The system Python is managed by another package manager.",
+    "causes": [
+      "The system Python is managed by another package manager."
+    ],
+    "diagnostics": [
+      "python3 -m pip --version"
+    ],
+    "fixes": [
+      "Create a project virtual environment instead of overriding system protection."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for python failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://docs.python.org/3/",
+    "version": 1
+  },
+  {
+    "id": "python-006",
+    "category": "compilation",
+    "technology": "python",
+    "patterns": [
+      "Failed building wheel",
+      "Could not build wheels"
+    ],
+    "title": "Wheel build failed",
+    "explanation": "A source dependency failed to compile.",
+    "causes": [
+      "A source dependency failed to compile."
+    ],
+    "diagnostics": [
+      "xcode-select -p"
+    ],
+    "fixes": [
+      "Check compiler availability and wheel support for Python and arm64."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for python failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://docs.python.org/3/",
+    "version": 1
+  },
+  {
+    "id": "python-007",
+    "category": "file-not-found",
+    "technology": "python",
+    "patterns": [
+      "activate: no such file",
+      "bad interpreter"
+    ],
+    "title": "Virtual environment missing",
+    "explanation": "The virtual environment was moved, deleted or belongs to another interpreter.",
+    "causes": [
+      "The virtual environment was moved, deleted or belongs to another interpreter."
+    ],
+    "diagnostics": [
+      "pwd"
+    ],
+    "fixes": [
+      "Recreate the environment from declared project requirements."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for python failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://docs.python.org/3/",
+    "version": 1
+  },
+  {
+    "id": "python-008",
+    "category": "permission",
+    "technology": "python",
+    "patterns": [
+      "PermissionError"
+    ],
+    "title": "Python file access denied",
+    "explanation": "The process cannot access the requested path.",
+    "causes": [
+      "The process cannot access the requested path."
+    ],
+    "diagnostics": [
+      "id"
+    ],
+    "fixes": [
+      "Inspect ownership and macOS privacy access for the specific directory."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for python failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://docs.python.org/3/",
+    "version": 1
+  },
+  {
+    "id": "python-009",
+    "category": "out-of-memory",
+    "technology": "python",
+    "patterns": [
+      "MemoryError"
+    ],
+    "title": "Python memory exhausted",
+    "explanation": "The process failed to allocate memory.",
+    "causes": [
+      "The process failed to allocate memory."
+    ],
+    "diagnostics": [
+      "vm_stat"
+    ],
+    "fixes": [
+      "Reduce input size or stream processing before increasing resources."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for python failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://docs.python.org/3/",
+    "version": 1
+  },
+  {
+    "id": "python-010",
+    "category": "compilation",
+    "technology": "python",
+    "patterns": [
+      "ImportError: cannot import name"
+    ],
+    "title": "Python import API mismatch",
+    "explanation": "Installed package APIs differ from the code expectations.",
+    "causes": [
+      "Installed package APIs differ from the code expectations."
+    ],
+    "diagnostics": [
+      "python3 -m pip check"
+    ],
+    "fixes": [
+      "Compare the installed dependency versions against project constraints."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for python failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://docs.python.org/3/",
+    "version": 1
+  },
+  {
+    "id": "python-011",
+    "category": "connection-refused",
+    "technology": "python",
+    "patterns": [
+      "ConnectionError",
+      "Max retries exceeded"
+    ],
+    "title": "Python requests connection failed",
+    "explanation": "The destination endpoint is unavailable.",
+    "causes": [
+      "The destination endpoint is unavailable."
+    ],
+    "diagnostics": [
+      "lsof -nP -iTCP -sTCP:LISTEN"
+    ],
+    "fixes": [
+      "Confirm service host, port and network reachability."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for python failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://docs.python.org/3/",
+    "version": 1
+  },
+  {
+    "id": "python-012",
+    "category": "environment",
+    "technology": "python",
+    "patterns": [
+      "KeyError:",
+      "environment variable"
+    ],
+    "title": "Python environment variable missing",
+    "explanation": "A required setting is absent.",
+    "causes": [
+      "A required setting is absent."
+    ],
+    "diagnostics": [
+      "pwd"
+    ],
+    "fixes": [
+      "Consult project documentation; never display all environment variables."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for python failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://docs.python.org/3/",
+    "version": 1
+  },
+  {
+    "id": "go-001",
+    "category": "dependency",
+    "technology": "go",
+    "patterns": [
+      "no required module provides package"
+    ],
+    "title": "Go module missing",
+    "explanation": "The imported package is absent from the module graph.",
+    "causes": [
+      "The imported package is absent from the module graph."
+    ],
+    "diagnostics": [
+      "go env GOMOD"
+    ],
+    "fixes": [
+      "Check the module root and declared dependency."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for go failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://go.dev/doc/",
+    "version": 1
+  },
+  {
+    "id": "go-002",
+    "category": "dependency",
+    "technology": "go",
+    "patterns": [
+      "checksum mismatch",
+      "missing go.sum entry"
+    ],
+    "title": "Go checksum mismatch",
+    "explanation": "Downloaded module content or checksums do not match.",
+    "causes": [
+      "Downloaded module content or checksums do not match."
+    ],
+    "diagnostics": [
+      "git diff -- go.mod go.sum"
+    ],
+    "fixes": [
+      "Verify module provenance before updating checksums."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for go failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://go.dev/doc/",
+    "version": 1
+  },
+  {
+    "id": "go-003",
+    "category": "compilation",
+    "technology": "go",
+    "patterns": [
+      "cannot use",
+      "undefined:"
+    ],
+    "title": "Go type error",
+    "explanation": "The compiler found a type error or unknown symbol.",
+    "causes": [
+      "The compiler found a type error or unknown symbol."
+    ],
+    "diagnostics": [
+      "go version"
+    ],
+    "fixes": [
+      "Fix the first compiler diagnostic in the current module."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for go failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://go.dev/doc/",
+    "version": 1
+  },
+  {
+    "id": "go-004",
+    "category": "syntax",
+    "technology": "go",
+    "patterns": [
+      "syntax error:",
+      "expected declaration"
+    ],
+    "title": "Go syntax error",
+    "explanation": "The Go source is syntactically invalid.",
+    "causes": [
+      "The Go source is syntactically invalid."
+    ],
+    "diagnostics": [
+      "go version"
+    ],
+    "fixes": [
+      "Fix the reported source location before rebuilding."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for go failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://go.dev/doc/",
+    "version": 1
+  },
+  {
+    "id": "go-005",
+    "category": "dependency",
+    "technology": "go",
+    "patterns": [
+      "requires go >=",
+      "go.mod requires"
+    ],
+    "title": "Go toolchain too old",
+    "explanation": "The module requires a newer Go toolchain.",
+    "causes": [
+      "The module requires a newer Go toolchain."
+    ],
+    "diagnostics": [
+      "go version"
+    ],
+    "fixes": [
+      "Install the project-required supported Go version."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for go failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://go.dev/doc/",
+    "version": 1
+  },
+  {
+    "id": "go-006",
+    "category": "network-dns",
+    "technology": "go",
+    "patterns": [
+      "proxy.golang.org",
+      "no such host"
+    ],
+    "title": "Go proxy unreachable",
+    "explanation": "The module proxy is unreachable.",
+    "causes": [
+      "The module proxy is unreachable."
+    ],
+    "diagnostics": [
+      "go env GOPROXY"
+    ],
+    "fixes": [
+      "Check DNS, proxy configuration and private module settings."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for go failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://go.dev/doc/",
+    "version": 1
+  },
+  {
+    "id": "go-007",
+    "category": "dependency",
+    "technology": "go",
+    "patterns": [
+      "go.mod file not found"
+    ],
+    "title": "Go module root absent",
+    "explanation": "The current directory is outside a Go module.",
+    "causes": [
+      "The current directory is outside a Go module."
+    ],
+    "diagnostics": [
+      "pwd"
+    ],
+    "fixes": [
+      "Navigate to the module root."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for go failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://go.dev/doc/",
+    "version": 1
+  },
+  {
+    "id": "go-008",
+    "category": "compilation",
+    "technology": "go",
+    "patterns": [
+      "--- FAIL:",
+      "FAIL\t"
+    ],
+    "title": "Go test failure",
+    "explanation": "A Go test assertion or setup failed.",
+    "causes": [
+      "A Go test assertion or setup failed."
+    ],
+    "diagnostics": [
+      "go version"
+    ],
+    "fixes": [
+      "Inspect the first failing test and its fixture requirements."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for go failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://go.dev/doc/",
+    "version": 1
+  },
+  {
+    "id": "go-009",
+    "category": "authentication",
+    "technology": "go",
+    "patterns": [
+      "terminal prompts disabled",
+      "could not read Username"
+    ],
+    "title": "Private Go module access",
+    "explanation": "Git cannot authenticate a private dependency fetch.",
+    "causes": [
+      "Git cannot authenticate a private dependency fetch."
+    ],
+    "diagnostics": [
+      "go env GOPRIVATE"
+    ],
+    "fixes": [
+      "Configure approved Git authentication and private module patterns."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for go failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://go.dev/doc/",
+    "version": 1
+  },
+  {
+    "id": "go-010",
+    "category": "compilation",
+    "technology": "go",
+    "patterns": [
+      "C compiler",
+      "cgo:"
+    ],
+    "title": "CGO compiler missing",
+    "explanation": "The C toolchain is missing or incompatible.",
+    "causes": [
+      "The C toolchain is missing or incompatible."
+    ],
+    "diagnostics": [
+      "xcode-select -p"
+    ],
+    "fixes": [
+      "Install/select the intended Xcode tools for this architecture."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for go failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://go.dev/doc/",
+    "version": 1
+  },
+  {
+    "id": "rust-001",
+    "category": "compilation",
+    "technology": "rust",
+    "patterns": [
+      "E0502",
+      "E0499",
+      "cannot borrow"
+    ],
+    "title": "Rust borrow checker error",
+    "explanation": "The borrow rules disallow these overlapping accesses.",
+    "causes": [
+      "The borrow rules disallow these overlapping accesses."
+    ],
+    "diagnostics": [
+      "rustc --version"
+    ],
+    "fixes": [
+      "Review the lifetime and ownership of the referenced values."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for rust failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://doc.rust-lang.org/cargo/",
+    "version": 1
+  },
+  {
+    "id": "rust-002",
+    "category": "compilation",
+    "technology": "rust",
+    "patterns": [
+      "E0432",
+      "E0433",
+      "unresolved import"
+    ],
+    "title": "Rust unresolved symbol",
+    "explanation": "An import or crate name is not resolved.",
+    "causes": [
+      "An import or crate name is not resolved."
+    ],
+    "diagnostics": [
+      "cargo --version"
+    ],
+    "fixes": [
+      "Check module declarations, features and Cargo.toml."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for rust failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://doc.rust-lang.org/cargo/",
+    "version": 1
+  },
+  {
+    "id": "rust-003",
+    "category": "dependency",
+    "technology": "rust",
+    "patterns": [
+      "failed to select a version"
+    ],
+    "title": "Cargo version selection failed",
+    "explanation": "Crate constraints cannot be satisfied together.",
+    "causes": [
+      "Crate constraints cannot be satisfied together."
+    ],
+    "diagnostics": [
+      "cargo --version"
+    ],
+    "fixes": [
+      "Review dependency versions and feature constraints."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for rust failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://doc.rust-lang.org/cargo/",
+    "version": 1
+  },
+  {
+    "id": "rust-004",
+    "category": "compilation",
+    "technology": "rust",
+    "patterns": [
+      "linking with",
+      "linker",
+      "ld:"
+    ],
+    "title": "Rust linker failed",
+    "explanation": "A native library or linker invocation failed.",
+    "causes": [
+      "A native library or linker invocation failed."
+    ],
+    "diagnostics": [
+      "xcode-select -p"
+    ],
+    "fixes": [
+      "Inspect the first missing native symbol or library."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for rust failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://doc.rust-lang.org/cargo/",
+    "version": 1
+  },
+  {
+    "id": "rust-005",
+    "category": "compilation",
+    "technology": "rust",
+    "patterns": [
+      "E0308",
+      "mismatched types"
+    ],
+    "title": "Rust mismatched types",
+    "explanation": "An expression has a different type than expected.",
+    "causes": [
+      "An expression has a different type than expected."
+    ],
+    "diagnostics": [
+      "rustc --version"
+    ],
+    "fixes": [
+      "Resolve the indicated expected and found types."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for rust failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://doc.rust-lang.org/cargo/",
+    "version": 1
+  },
+  {
+    "id": "rust-006",
+    "category": "file-not-found",
+    "technology": "rust",
+    "patterns": [
+      "could not find Cargo.toml"
+    ],
+    "title": "Cargo manifest missing",
+    "explanation": "The directory is outside a Cargo project.",
+    "causes": [
+      "The directory is outside a Cargo project."
+    ],
+    "diagnostics": [
+      "pwd"
+    ],
+    "fixes": [
+      "Run Cargo from the intended project root."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for rust failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://doc.rust-lang.org/cargo/",
+    "version": 1
+  },
+  {
+    "id": "rust-007",
+    "category": "dependency",
+    "technology": "rust",
+    "patterns": [
+      "rustc is not supported",
+      "requires rustc"
+    ],
+    "title": "Rust toolchain unsupported",
+    "explanation": "The crate needs a different compiler version.",
+    "causes": [
+      "The crate needs a different compiler version."
+    ],
+    "diagnostics": [
+      "rustc --version"
+    ],
+    "fixes": [
+      "Select the project toolchain and supported minimum Rust version."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for rust failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://doc.rust-lang.org/cargo/",
+    "version": 1
+  },
+  {
+    "id": "rust-008",
+    "category": "network-dns",
+    "technology": "rust",
+    "patterns": [
+      "failed to download",
+      "Could not resolve host"
+    ],
+    "title": "Cargo registry unreachable",
+    "explanation": "Cargo cannot reach its registry.",
+    "causes": [
+      "Cargo cannot reach its registry."
+    ],
+    "diagnostics": [
+      "cargo --version"
+    ],
+    "fixes": [
+      "Check registry availability, DNS and proxy configuration."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for rust failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://doc.rust-lang.org/cargo/",
+    "version": 1
+  },
+  {
+    "id": "rust-009",
+    "category": "compilation",
+    "technology": "rust",
+    "patterns": [
+      "test result: FAILED",
+      "panicked at"
+    ],
+    "title": "Rust test panic",
+    "explanation": "A test or application panicked.",
+    "causes": [
+      "A test or application panicked."
+    ],
+    "diagnostics": [
+      "rustc --version"
+    ],
+    "fixes": [
+      "Inspect the panic location and reproduce with the relevant test."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for rust failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://doc.rust-lang.org/cargo/",
+    "version": 1
+  },
+  {
+    "id": "rust-010",
+    "category": "permission",
+    "technology": "rust",
+    "patterns": [
+      "Blocking waiting for file lock"
+    ],
+    "title": "Cargo cache lock",
+    "explanation": "Another Cargo process is using shared state.",
+    "causes": [
+      "Another Cargo process is using shared state."
+    ],
+    "diagnostics": [
+      "ps -ax"
+    ],
+    "fixes": [
+      "Wait for the owning process; do not delete active lock files."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for rust failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://doc.rust-lang.org/cargo/",
+    "version": 1
+  },
+  {
+    "id": "system-001",
+    "category": "permission",
+    "technology": "system",
+    "patterns": [
+      "permission denied"
+    ],
+    "title": "Executable access denied",
+    "explanation": "The user lacks permission to access a path or execute a file.",
+    "causes": [
+      "The user lacks permission to access a path or execute a file."
+    ],
+    "diagnostics": [
+      "ls -ld ."
+    ],
+    "fixes": [
+      "Inspect ownership and the exact required permission; avoid broad recursive chmod."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for system failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://support.apple.com/guide/terminal/welcome/mac",
+    "version": 1
+  },
+  {
+    "id": "system-002",
+    "category": "command-not-found",
+    "technology": "system",
+    "patterns": [
+      "command not found"
+    ],
+    "title": "Command unavailable",
+    "explanation": "The executable is absent from PATH or not installed.",
+    "causes": [
+      "The executable is absent from PATH or not installed."
+    ],
+    "diagnostics": [
+      "which zsh"
+    ],
+    "fixes": [
+      "Verify the command spelling and install through a trusted package manager."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for system failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://support.apple.com/guide/terminal/welcome/mac",
+    "version": 1
+  },
+  {
+    "id": "system-003",
+    "category": "file-not-found",
+    "technology": "system",
+    "patterns": [
+      "No such file or directory"
+    ],
+    "title": "Path missing",
+    "explanation": "A path does not exist in the current environment.",
+    "causes": [
+      "A path does not exist in the current environment."
+    ],
+    "diagnostics": [
+      "pwd"
+    ],
+    "fixes": [
+      "Verify the path and current directory."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for system failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://support.apple.com/guide/terminal/welcome/mac",
+    "version": 1
+  },
+  {
+    "id": "system-004",
+    "category": "port-in-use",
+    "technology": "system",
+    "patterns": [
+      "Address already in use",
+      "EADDRINUSE"
+    ],
+    "title": "Listener port occupied",
+    "explanation": "A process already owns this listening address.",
+    "causes": [
+      "A process already owns this listening address."
+    ],
+    "diagnostics": [
+      "lsof -nP -iTCP -sTCP:LISTEN"
+    ],
+    "fixes": [
+      "Inspect the process; choose another port or stop it explicitly."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for system failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://support.apple.com/guide/terminal/welcome/mac",
+    "version": 1
+  },
+  {
+    "id": "system-005",
+    "category": "connection-refused",
+    "technology": "system",
+    "patterns": [
+      "Connection refused"
+    ],
+    "title": "Service connection refused",
+    "explanation": "No service accepts connections at the specified endpoint.",
+    "causes": [
+      "No service accepts connections at the specified endpoint."
+    ],
+    "diagnostics": [
+      "lsof -nP -iTCP -sTCP:LISTEN"
+    ],
+    "fixes": [
+      "Verify the service is started and listening on the intended interface."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for system failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://support.apple.com/guide/terminal/welcome/mac",
+    "version": 1
+  },
+  {
+    "id": "system-006",
+    "category": "network-dns",
+    "technology": "system",
+    "patterns": [
+      "Could not resolve host",
+      "Name or service not known",
+      "nodename nor servname"
+    ],
+    "title": "DNS resolution failed",
+    "explanation": "The hostname could not be resolved.",
+    "causes": [
+      "The hostname could not be resolved."
+    ],
+    "diagnostics": [
+      "scutil --dns"
+    ],
+    "fixes": [
+      "Check hostname spelling, DNS servers and VPN configuration."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for system failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://support.apple.com/guide/terminal/welcome/mac",
+    "version": 1
+  },
+  {
+    "id": "system-007",
+    "category": "out-of-memory",
+    "technology": "system",
+    "patterns": [
+      "Cannot allocate memory",
+      "out of memory"
+    ],
+    "title": "Process memory pressure",
+    "explanation": "The process or system cannot satisfy memory allocation.",
+    "causes": [
+      "The process or system cannot satisfy memory allocation."
+    ],
+    "diagnostics": [
+      "vm_stat"
+    ],
+    "fixes": [
+      "Review active workloads and reduce memory consumption."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for system failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://support.apple.com/guide/terminal/welcome/mac",
+    "version": 1
+  },
+  {
+    "id": "system-008",
+    "category": "dependency",
+    "technology": "system",
+    "patterns": [
+      "No space left on device"
+    ],
+    "title": "Host disk full",
+    "explanation": "The destination filesystem has no free capacity.",
+    "causes": [
+      "The destination filesystem has no free capacity."
+    ],
+    "diagnostics": [
+      "df -h"
+    ],
+    "fixes": [
+      "Review large files and remove only confirmed disposable data."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for system failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://support.apple.com/guide/terminal/welcome/mac",
+    "version": 1
+  },
+  {
+    "id": "system-009",
+    "category": "environment",
+    "technology": "system",
+    "patterns": [
+      "variable is not set",
+      "Missing environment variable"
+    ],
+    "title": "Required setting missing",
+    "explanation": "A required environment setting was not supplied.",
+    "causes": [
+      "A required environment setting was not supplied."
+    ],
+    "diagnostics": [
+      "pwd"
+    ],
+    "fixes": [
+      "Use project documentation to identify the required variable without printing secrets."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for system failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://support.apple.com/guide/terminal/welcome/mac",
+    "version": 1
+  },
+  {
+    "id": "system-010",
+    "category": "syntax",
+    "technology": "system",
+    "patterns": [
+      "parse error",
+      "syntax error near"
+    ],
+    "title": "Shell syntax error",
+    "explanation": "The shell cannot parse the command.",
+    "causes": [
+      "The shell cannot parse the command."
+    ],
+    "diagnostics": [
+      "which zsh"
+    ],
+    "fixes": [
+      "Review quoting and shell-specific syntax."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for system failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://support.apple.com/guide/terminal/welcome/mac",
+    "version": 1
+  },
+  {
+    "id": "system-011",
+    "category": "permission",
+    "technology": "system",
+    "patterns": [
+      "Operation not permitted"
+    ],
+    "title": "macOS privacy access denied",
+    "explanation": "macOS privacy controls or filesystem flags blocked this operation.",
+    "causes": [
+      "macOS privacy controls or filesystem flags blocked this operation."
+    ],
+    "diagnostics": [
+      "id"
+    ],
+    "fixes": [
+      "Grant only required directory access after verifying the executable."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for system failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://support.apple.com/guide/terminal/welcome/mac",
+    "version": 1
+  },
+  {
+    "id": "system-012",
+    "category": "database",
+    "technology": "system",
+    "patterns": [
+      "could not connect to server",
+      "ECONNREFUSED",
+      "database connection"
+    ],
+    "title": "Database unavailable",
+    "explanation": "The configured database endpoint is unavailable.",
+    "causes": [
+      "The configured database endpoint is unavailable."
+    ],
+    "diagnostics": [
+      "lsof -nP -iTCP -sTCP:LISTEN"
+    ],
+    "fixes": [
+      "Verify database service status and endpoint without exposing credentials."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for system failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://support.apple.com/guide/terminal/welcome/mac",
+    "version": 1
+  },
+  {
+    "id": "php-001",
+    "category": "dependency",
+    "technology": "php",
+    "patterns": [
+      "Your requirements could not be resolved"
+    ],
+    "title": "Composer constraints unsatisfied",
+    "explanation": "Package or PHP version requirements conflict.",
+    "causes": [
+      "Package or PHP version requirements conflict."
+    ],
+    "diagnostics": [
+      "composer --version"
+    ],
+    "fixes": [
+      "Review the conflicting constraints and project PHP requirement."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for php failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://getcomposer.org/doc/",
+    "version": 1
+  },
+  {
+    "id": "php-002",
+    "category": "file-not-found",
+    "technology": "php",
+    "patterns": [
+      "vendor/autoload.php"
+    ],
+    "title": "PHP autoloader missing",
+    "explanation": "Composer dependencies have not been installed in the intended directory.",
+    "causes": [
+      "Composer dependencies have not been installed in the intended directory."
+    ],
+    "diagnostics": [
+      "pwd"
+    ],
+    "fixes": [
+      "Install reviewed project dependencies with Composer from the project root."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for php failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://getcomposer.org/doc/",
+    "version": 1
+  },
+  {
+    "id": "php-003",
+    "category": "compilation",
+    "technology": "php",
+    "patterns": [
+      "PHP Parse error"
+    ],
+    "title": "PHP syntax failure",
+    "explanation": "PHP cannot parse a source file.",
+    "causes": [
+      "PHP cannot parse a source file."
+    ],
+    "diagnostics": [
+      "php --version"
+    ],
+    "fixes": [
+      "Fix the reported syntax and confirm the target PHP version."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for php failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://getcomposer.org/doc/",
+    "version": 1
+  },
+  {
+    "id": "php-004",
+    "category": "dependency",
+    "technology": "php",
+    "patterns": [
+      "requires ext-",
+      "missing from your system"
+    ],
+    "title": "PHP extension absent",
+    "explanation": "A required PHP extension is unavailable.",
+    "causes": [
+      "A required PHP extension is unavailable."
+    ],
+    "diagnostics": [
+      "php -m"
+    ],
+    "fixes": [
+      "Enable the specific required extension for the active PHP interpreter."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for php failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://getcomposer.org/doc/",
+    "version": 1
+  },
+  {
+    "id": "php-005",
+    "category": "out-of-memory",
+    "technology": "php",
+    "patterns": [
+      "Allowed memory size"
+    ],
+    "title": "PHP memory limit exceeded",
+    "explanation": "PHP exceeded its configured memory allowance.",
+    "causes": [
+      "PHP exceeded its configured memory allowance."
+    ],
+    "diagnostics": [
+      "php --version"
+    ],
+    "fixes": [
+      "Profile application allocation before increasing the memory limit."
+    ],
+    "risk": "read-only",
+    "applicability": "Use only for php failures matching the diagnostic. Verify the active environment; commands may expose metadata.",
+    "source": "https://getcomposer.org/doc/",
+    "version": 1
+  }
+]

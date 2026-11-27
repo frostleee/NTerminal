@@ -1,0 +1,602 @@
+[
+  {
+    "text": "permission denied opening file",
+    "label": "permission",
+    "group": "error/permission/0"
+  },
+  {
+    "text": "EACCES writing package cache",
+    "label": "permission",
+    "group": "error/permission/1"
+  },
+  {
+    "text": "Operation not permitted by macOS",
+    "label": "permission",
+    "group": "error/permission/2"
+  },
+  {
+    "text": "PermissionError access to directory",
+    "label": "permission",
+    "group": "error/permission/3"
+  },
+  {
+    "text": "cannot create file access denied",
+    "label": "permission",
+    "group": "error/permission/4"
+  },
+  {
+    "text": "Forbidden cannot list resource",
+    "label": "permission",
+    "group": "error/permission/5"
+  },
+  {
+    "text": "read-only file system",
+    "label": "permission",
+    "group": "error/permission/6"
+  },
+  {
+    "text": "insufficient permissions to open repository",
+    "label": "permission",
+    "group": "error/permission/7"
+  },
+  {
+    "text": "zsh: command not found: widget",
+    "label": "command-not-found",
+    "group": "error/command-not-found/0"
+  },
+  {
+    "text": "bash: tool: command not found",
+    "label": "command-not-found",
+    "group": "error/command-not-found/1"
+  },
+  {
+    "text": "fish: Unknown command: runner",
+    "label": "command-not-found",
+    "group": "error/command-not-found/2"
+  },
+  {
+    "text": "executable file not found in PATH",
+    "label": "command-not-found",
+    "group": "error/command-not-found/3"
+  },
+  {
+    "text": "No command named deploy",
+    "label": "command-not-found",
+    "group": "error/command-not-found/4"
+  },
+  {
+    "text": "tool is not recognized as a command",
+    "label": "command-not-found",
+    "group": "error/command-not-found/5"
+  },
+  {
+    "text": "command not found package manager",
+    "label": "command-not-found",
+    "group": "error/command-not-found/6"
+  },
+  {
+    "text": "cannot locate executable",
+    "label": "command-not-found",
+    "group": "error/command-not-found/7"
+  },
+  {
+    "text": "npm ERR ERESOLVE dependency conflict",
+    "label": "dependency",
+    "group": "error/dependency/0"
+  },
+  {
+    "text": "pip ResolutionImpossible conflicting dependencies",
+    "label": "dependency",
+    "group": "error/dependency/1"
+  },
+  {
+    "text": "failed to select a version for crate",
+    "label": "dependency",
+    "group": "error/dependency/2"
+  },
+  {
+    "text": "Your requirements could not be resolved",
+    "label": "dependency",
+    "group": "error/dependency/3"
+  },
+  {
+    "text": "peer dependency mismatch react",
+    "label": "dependency",
+    "group": "error/dependency/4"
+  },
+  {
+    "text": "requires a different Python version",
+    "label": "dependency",
+    "group": "error/dependency/5"
+  },
+  {
+    "text": "unsupported engine EBADENGINE",
+    "label": "dependency",
+    "group": "error/dependency/6"
+  },
+  {
+    "text": "missing go.sum entry for module",
+    "label": "dependency",
+    "group": "error/dependency/7"
+  },
+  {
+    "text": "error TS2322 Type string is not assignable",
+    "label": "compilation",
+    "group": "error/compilation/0"
+  },
+  {
+    "text": "cannot use value as int in argument",
+    "label": "compilation",
+    "group": "error/compilation/1"
+  },
+  {
+    "text": "error E0308 mismatched types",
+    "label": "compilation",
+    "group": "error/compilation/2"
+  },
+  {
+    "text": "error cannot borrow mutable reference",
+    "label": "compilation",
+    "group": "error/compilation/3"
+  },
+  {
+    "text": "undefined: NewServer",
+    "label": "compilation",
+    "group": "error/compilation/4"
+  },
+  {
+    "text": "PHP Fatal error undefined function",
+    "label": "compilation",
+    "group": "error/compilation/5"
+  },
+  {
+    "text": "failed to compile source file",
+    "label": "compilation",
+    "group": "error/compilation/6"
+  },
+  {
+    "text": "linking with cc failed",
+    "label": "compilation",
+    "group": "error/compilation/7"
+  },
+  {
+    "text": "SyntaxError unexpected token",
+    "label": "syntax",
+    "group": "error/syntax/0"
+  },
+  {
+    "text": "syntax error near unexpected token",
+    "label": "syntax",
+    "group": "error/syntax/1"
+  },
+  {
+    "text": "IndentationError unexpected indent",
+    "label": "syntax",
+    "group": "error/syntax/2"
+  },
+  {
+    "text": "parse error near newline",
+    "label": "syntax",
+    "group": "error/syntax/3"
+  },
+  {
+    "text": "SyntaxError invalid syntax",
+    "label": "syntax",
+    "group": "error/syntax/4"
+  },
+  {
+    "text": "expected declaration found identifier",
+    "label": "syntax",
+    "group": "error/syntax/5"
+  },
+  {
+    "text": "PHP Parse error unexpected identifier",
+    "label": "syntax",
+    "group": "error/syntax/6"
+  },
+  {
+    "text": "syntax error missing closing brace",
+    "label": "syntax",
+    "group": "error/syntax/7"
+  },
+  {
+    "text": "connect ECONNREFUSED 127.0.0.1",
+    "label": "connection-refused",
+    "group": "error/connection-refused/0"
+  },
+  {
+    "text": "Connection refused connecting service",
+    "label": "connection-refused",
+    "group": "error/connection-refused/1"
+  },
+  {
+    "text": "Cannot connect to the Docker daemon",
+    "label": "connection-refused",
+    "group": "error/connection-refused/2"
+  },
+  {
+    "text": "connection to the server localhost was refused",
+    "label": "connection-refused",
+    "group": "error/connection-refused/3"
+  },
+  {
+    "text": "Max retries exceeded with url",
+    "label": "connection-refused",
+    "group": "error/connection-refused/4"
+  },
+  {
+    "text": "service unavailable connection refused",
+    "label": "connection-refused",
+    "group": "error/connection-refused/5"
+  },
+  {
+    "text": "Failed to connect to host port",
+    "label": "connection-refused",
+    "group": "error/connection-refused/6"
+  },
+  {
+    "text": "No connection could be made",
+    "label": "connection-refused",
+    "group": "error/connection-refused/7"
+  },
+  {
+    "text": "Error EADDRINUSE address already in use",
+    "label": "port-in-use",
+    "group": "error/port-in-use/0"
+  },
+  {
+    "text": "Bind for 0.0.0.0:5432 failed port is already allocated",
+    "label": "port-in-use",
+    "group": "error/port-in-use/1"
+  },
+  {
+    "text": "listen tcp :8080 bind address already in use",
+    "label": "port-in-use",
+    "group": "error/port-in-use/2"
+  },
+  {
+    "text": "port 3000 is already in use",
+    "label": "port-in-use",
+    "group": "error/port-in-use/3"
+  },
+  {
+    "text": "unable to listen on any of the requested ports",
+    "label": "port-in-use",
+    "group": "error/port-in-use/4"
+  },
+  {
+    "text": "Address already in use bind socket",
+    "label": "port-in-use",
+    "group": "error/port-in-use/5"
+  },
+  {
+    "text": "port is already allocated by container",
+    "label": "port-in-use",
+    "group": "error/port-in-use/6"
+  },
+  {
+    "text": "failed to bind port 9000 occupied",
+    "label": "port-in-use",
+    "group": "error/port-in-use/7"
+  },
+  {
+    "text": "Authentication failed for remote",
+    "label": "authentication",
+    "group": "error/authentication/0"
+  },
+  {
+    "text": "Permission denied (publickey)",
+    "label": "authentication",
+    "group": "error/authentication/1"
+  },
+  {
+    "text": "unauthorized authentication required",
+    "label": "authentication",
+    "group": "error/authentication/2"
+  },
+  {
+    "text": "You must be logged in to the server",
+    "label": "authentication",
+    "group": "error/authentication/3"
+  },
+  {
+    "text": "npm E401 invalid authentication token",
+    "label": "authentication",
+    "group": "error/authentication/4"
+  },
+  {
+    "text": "password authentication failed for user",
+    "label": "authentication",
+    "group": "error/authentication/5"
+  },
+  {
+    "text": "fatal could not read Username",
+    "label": "authentication",
+    "group": "error/authentication/6"
+  },
+  {
+    "text": "invalid credentials expired token",
+    "label": "authentication",
+    "group": "error/authentication/7"
+  },
+  {
+    "text": "CONFLICT content Merge conflict in main.go",
+    "label": "git-conflict",
+    "group": "error/git-conflict/0"
+  },
+  {
+    "text": "Automatic merge failed fix conflicts",
+    "label": "git-conflict",
+    "group": "error/git-conflict/1"
+  },
+  {
+    "text": "you need to resolve your current index first",
+    "label": "git-conflict",
+    "group": "error/git-conflict/2"
+  },
+  {
+    "text": "local changes would be overwritten by merge",
+    "label": "git-conflict",
+    "group": "error/git-conflict/3"
+  },
+  {
+    "text": "cannot pull because you have unmerged files",
+    "label": "git-conflict",
+    "group": "error/git-conflict/4"
+  },
+  {
+    "text": "rebase failed resolve merge conflict",
+    "label": "git-conflict",
+    "group": "error/git-conflict/5"
+  },
+  {
+    "text": "CONFLICT add/add in package.json",
+    "label": "git-conflict",
+    "group": "error/git-conflict/6"
+  },
+  {
+    "text": "unmerged paths both modified",
+    "label": "git-conflict",
+    "group": "error/git-conflict/7"
+  },
+  {
+    "text": "JavaScript heap out of memory",
+    "label": "out-of-memory",
+    "group": "error/out-of-memory/0"
+  },
+  {
+    "text": "MemoryError cannot allocate memory",
+    "label": "out-of-memory",
+    "group": "error/out-of-memory/1"
+  },
+  {
+    "text": "OOMKilled container exited 137",
+    "label": "out-of-memory",
+    "group": "error/out-of-memory/2"
+  },
+  {
+    "text": "Allowed memory size exhausted PHP",
+    "label": "out-of-memory",
+    "group": "error/out-of-memory/3"
+  },
+  {
+    "text": "fatal runtime out of memory",
+    "label": "out-of-memory",
+    "group": "error/out-of-memory/4"
+  },
+  {
+    "text": "Reached heap limit Allocation failed",
+    "label": "out-of-memory",
+    "group": "error/out-of-memory/5"
+  },
+  {
+    "text": "Cannot allocate memory fork",
+    "label": "out-of-memory",
+    "group": "error/out-of-memory/6"
+  },
+  {
+    "text": "killed process due to memory pressure",
+    "label": "out-of-memory",
+    "group": "error/out-of-memory/7"
+  },
+  {
+    "text": "Missing environment variable DATABASE_URL",
+    "label": "environment",
+    "group": "error/environment/0"
+  },
+  {
+    "text": "required variable is not set",
+    "label": "environment",
+    "group": "error/environment/1"
+  },
+  {
+    "text": "KeyError API_ENDPOINT environment",
+    "label": "environment",
+    "group": "error/environment/2"
+  },
+  {
+    "text": "environment variable PORT is undefined",
+    "label": "environment",
+    "group": "error/environment/3"
+  },
+  {
+    "text": "configuration missing required env setting",
+    "label": "environment",
+    "group": "error/environment/4"
+  },
+  {
+    "text": "set the required environment variable",
+    "label": "environment",
+    "group": "error/environment/5"
+  },
+  {
+    "text": "undefined environment variable APP_MODE",
+    "label": "environment",
+    "group": "error/environment/6"
+  },
+  {
+    "text": "Missing environment variable SERVICE_URL",
+    "label": "environment",
+    "group": "error/environment/7"
+  },
+  {
+    "text": "database connection error timeout",
+    "label": "database",
+    "group": "error/database/0"
+  },
+  {
+    "text": "could not connect to server PostgreSQL",
+    "label": "database",
+    "group": "error/database/1"
+  },
+  {
+    "text": "database system is starting up",
+    "label": "database",
+    "group": "error/database/2"
+  },
+  {
+    "text": "database does not exist PostgreSQL",
+    "label": "database",
+    "group": "error/database/3"
+  },
+  {
+    "text": "SQLSTATE connection exception",
+    "label": "database",
+    "group": "error/database/4"
+  },
+  {
+    "text": "MongoServerSelectionError database unavailable",
+    "label": "database",
+    "group": "error/database/5"
+  },
+  {
+    "text": "MySQL server has gone away",
+    "label": "database",
+    "group": "error/database/6"
+  },
+  {
+    "text": "unable to open database file",
+    "label": "database",
+    "group": "error/database/7"
+  },
+  {
+    "text": "No such file or directory",
+    "label": "file-not-found",
+    "group": "error/file-not-found/0"
+  },
+  {
+    "text": "ModuleNotFoundError No module named requests",
+    "label": "file-not-found",
+    "group": "error/file-not-found/1"
+  },
+  {
+    "text": "Cannot find module express",
+    "label": "file-not-found",
+    "group": "error/file-not-found/2"
+  },
+  {
+    "text": "could not find Cargo.toml",
+    "label": "file-not-found",
+    "group": "error/file-not-found/3"
+  },
+  {
+    "text": "go.mod file not found",
+    "label": "file-not-found",
+    "group": "error/file-not-found/4"
+  },
+  {
+    "text": "not a git repository",
+    "label": "file-not-found",
+    "group": "error/file-not-found/5"
+  },
+  {
+    "text": "Missing script start",
+    "label": "file-not-found",
+    "group": "error/file-not-found/6"
+  },
+  {
+    "text": "no configuration file provided",
+    "label": "file-not-found",
+    "group": "error/file-not-found/7"
+  },
+  {
+    "text": "Could not resolve host registry",
+    "label": "network-dns",
+    "group": "error/network-dns/0"
+  },
+  {
+    "text": "lookup proxy no such host",
+    "label": "network-dns",
+    "group": "error/network-dns/1"
+  },
+  {
+    "text": "getaddrinfo ENOTFOUND registry.npmjs.org",
+    "label": "network-dns",
+    "group": "error/network-dns/2"
+  },
+  {
+    "text": "Temporary failure in name resolution",
+    "label": "network-dns",
+    "group": "error/network-dns/3"
+  },
+  {
+    "text": "Name or service not known",
+    "label": "network-dns",
+    "group": "error/network-dns/4"
+  },
+  {
+    "text": "nodename nor servname provided",
+    "label": "network-dns",
+    "group": "error/network-dns/5"
+  },
+  {
+    "text": "EAI_AGAIN DNS lookup failed",
+    "label": "network-dns",
+    "group": "error/network-dns/6"
+  },
+  {
+    "text": "NXDOMAIN unable to resolve domain",
+    "label": "network-dns",
+    "group": "error/network-dns/7"
+  },
+  {
+    "text": "something went wrong",
+    "label": "unknown",
+    "group": "error/unknown/0"
+  },
+  {
+    "text": "task failed without diagnostics",
+    "label": "unknown",
+    "group": "error/unknown/1"
+  },
+  {
+    "text": "unexpected event code xyz",
+    "label": "unknown",
+    "group": "error/unknown/2"
+  },
+  {
+    "text": "unrecognized output here",
+    "label": "unknown",
+    "group": "error/unknown/3"
+  },
+  {
+    "text": "application exited unsuccessfully",
+    "label": "unknown",
+    "group": "error/unknown/4"
+  },
+  {
+    "text": "nothing useful was printed",
+    "label": "unknown",
+    "group": "error/unknown/5"
+  },
+  {
+    "text": "generic failure opaque data",
+    "label": "unknown",
+    "group": "error/unknown/6"
+  },
+  {
+    "text": "the operation did not succeed",
+    "label": "unknown",
+    "group": "error/unknown/7"
+  }
+]

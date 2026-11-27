@@ -1,0 +1,55 @@
+{
+  "description": "8 authored queries against 8 candidate commands. Independent of classifier held-out sets; small illustrative fixture, not production validation.",
+  "top1": 0.875,
+  "mrr": 0.890625,
+  "queries": [
+    {
+      "query": "docker containers",
+      "expected": "docker compose up",
+      "top": "docker compose up",
+      "rank": 1
+    },
+    {
+      "query": "uncommitted git changes",
+      "expected": "git diff --stat",
+      "top": "git diff --stat",
+      "rank": 1
+    },
+    {
+      "query": "list processes listening on TCP",
+      "expected": "lsof -nP -iTCP:5432 -sTCP:LISTEN",
+      "top": "lsof -nP -iTCP:5432 -sTCP:LISTEN",
+      "rank": 1
+    },
+    {
+      "query": "run go tests",
+      "expected": "go test ./...",
+      "top": "go test ./...",
+      "rank": 1
+    },
+    {
+      "query": "disk usage folder",
+      "expected": "du -sh .",
+      "top": "docker compose up",
+      "rank": 8
+    },
+    {
+      "query": "kubernetes events",
+      "expected": "kubectl get events",
+      "top": "kubectl get events",
+      "rank": 1
+    },
+    {
+      "query": "install a package dependency",
+      "expected": "npm install",
+      "top": "npm install",
+      "rank": 1
+    },
+    {
+      "query": "покажи docker контейнеры",
+      "expected": "docker compose up",
+      "top": "docker compose up",
+      "rank": 1
+    }
+  ]
+}

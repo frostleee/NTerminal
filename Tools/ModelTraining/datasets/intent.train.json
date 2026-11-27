@@ -1,0 +1,442 @@
+[
+  {
+    "text": "show listening ports",
+    "label": "ports",
+    "group": "intent/ports/0"
+  },
+  {
+    "text": "покажи процессы которые слушают порты",
+    "label": "ports",
+    "group": "intent/ports/1"
+  },
+  {
+    "text": "list processes listening on TCP",
+    "label": "ports",
+    "group": "intent/ports/2"
+  },
+  {
+    "text": "which process is using port 5432",
+    "label": "ports",
+    "group": "intent/ports/3"
+  },
+  {
+    "text": "освободи порт 3000",
+    "label": "ports",
+    "group": "intent/ports/4"
+  },
+  {
+    "text": "найди процесс на порту",
+    "label": "ports",
+    "group": "intent/ports/5"
+  },
+  {
+    "text": "inspect open listening sockets",
+    "label": "ports",
+    "group": "intent/ports/6"
+  },
+  {
+    "text": "diagnose occupied port",
+    "label": "ports",
+    "group": "intent/ports/7"
+  },
+  {
+    "text": "find largest files here",
+    "label": "large-files",
+    "group": "intent/large-files/0"
+  },
+  {
+    "text": "найди самые большие файлы в текущей папке",
+    "label": "large-files",
+    "group": "intent/large-files/1"
+  },
+  {
+    "text": "show disk usage in this folder",
+    "label": "large-files",
+    "group": "intent/large-files/2"
+  },
+  {
+    "text": "find what takes up disk space",
+    "label": "large-files",
+    "group": "intent/large-files/3"
+  },
+  {
+    "text": "освободи место на диске",
+    "label": "large-files",
+    "group": "intent/large-files/4"
+  },
+  {
+    "text": "покажи размер папки",
+    "label": "large-files",
+    "group": "intent/large-files/5"
+  },
+  {
+    "text": "list large directories",
+    "label": "large-files",
+    "group": "intent/large-files/6"
+  },
+  {
+    "text": "inspect folder disk consumption",
+    "label": "large-files",
+    "group": "intent/large-files/7"
+  },
+  {
+    "text": "show uncommitted changes",
+    "label": "git",
+    "group": "intent/git/0"
+  },
+  {
+    "text": "покажи незакоммиченные изменения",
+    "label": "git",
+    "group": "intent/git/1"
+  },
+  {
+    "text": "analyze git status",
+    "label": "git",
+    "group": "intent/git/2"
+  },
+  {
+    "text": "review current branch changes",
+    "label": "git",
+    "group": "intent/git/3"
+  },
+  {
+    "text": "проанализируй git",
+    "label": "git",
+    "group": "intent/git/4"
+  },
+  {
+    "text": "посмотри изменения в репозитории",
+    "label": "git",
+    "group": "intent/git/5"
+  },
+  {
+    "text": "show repository status",
+    "label": "git",
+    "group": "intent/git/6"
+  },
+  {
+    "text": "which files did I modify",
+    "label": "git",
+    "group": "intent/git/7"
+  },
+  {
+    "text": "find stopped docker containers",
+    "label": "docker",
+    "group": "intent/docker/0"
+  },
+  {
+    "text": "найди остановленные контейнеры docker",
+    "label": "docker",
+    "group": "intent/docker/1"
+  },
+  {
+    "text": "show all containers",
+    "label": "docker",
+    "group": "intent/docker/2"
+  },
+  {
+    "text": "how did I start docker yesterday",
+    "label": "docker",
+    "group": "intent/docker/3"
+  },
+  {
+    "text": "как я вчера запускал Docker",
+    "label": "docker",
+    "group": "intent/docker/4"
+  },
+  {
+    "text": "покажи docker контейнеры",
+    "label": "docker",
+    "group": "intent/docker/5"
+  },
+  {
+    "text": "list docker images",
+    "label": "docker",
+    "group": "intent/docker/6"
+  },
+  {
+    "text": "inspect containers that exited",
+    "label": "docker",
+    "group": "intent/docker/7"
+  },
+  {
+    "text": "show recent kubernetes errors",
+    "label": "kubernetes",
+    "group": "intent/kubernetes/0"
+  },
+  {
+    "text": "покажи последние ошибки Kubernetes",
+    "label": "kubernetes",
+    "group": "intent/kubernetes/1"
+  },
+  {
+    "text": "inspect cluster events",
+    "label": "kubernetes",
+    "group": "intent/kubernetes/2"
+  },
+  {
+    "text": "find failing pods",
+    "label": "kubernetes",
+    "group": "intent/kubernetes/3"
+  },
+  {
+    "text": "почему падают поды",
+    "label": "kubernetes",
+    "group": "intent/kubernetes/4"
+  },
+  {
+    "text": "покажи события кластера",
+    "label": "kubernetes",
+    "group": "intent/kubernetes/5"
+  },
+  {
+    "text": "review k8s warnings",
+    "label": "kubernetes",
+    "group": "intent/kubernetes/6"
+  },
+  {
+    "text": "list kubernetes failures",
+    "label": "kubernetes",
+    "group": "intent/kubernetes/7"
+  },
+  {
+    "text": "find a file",
+    "label": "find-file",
+    "group": "intent/find-file/0"
+  },
+  {
+    "text": "найти файл",
+    "label": "find-file",
+    "group": "intent/find-file/1"
+  },
+  {
+    "text": "search for a source file",
+    "label": "find-file",
+    "group": "intent/find-file/2"
+  },
+  {
+    "text": "найди файл по имени",
+    "label": "find-file",
+    "group": "intent/find-file/3"
+  },
+  {
+    "text": "locate configuration files",
+    "label": "find-file",
+    "group": "intent/find-file/4"
+  },
+  {
+    "text": "где находится файл",
+    "label": "find-file",
+    "group": "intent/find-file/5"
+  },
+  {
+    "text": "find README in this directory",
+    "label": "find-file",
+    "group": "intent/find-file/6"
+  },
+  {
+    "text": "search filenames",
+    "label": "find-file",
+    "group": "intent/find-file/7"
+  },
+  {
+    "text": "start the application",
+    "label": "run-app",
+    "group": "intent/run-app/0"
+  },
+  {
+    "text": "запусти приложение",
+    "label": "run-app",
+    "group": "intent/run-app/1"
+  },
+  {
+    "text": "how do I run this project",
+    "label": "run-app",
+    "group": "intent/run-app/2"
+  },
+  {
+    "text": "как запустить сервис",
+    "label": "run-app",
+    "group": "intent/run-app/3"
+  },
+  {
+    "text": "start development server",
+    "label": "run-app",
+    "group": "intent/run-app/4"
+  },
+  {
+    "text": "запуск проекта",
+    "label": "run-app",
+    "group": "intent/run-app/5"
+  },
+  {
+    "text": "run the app locally",
+    "label": "run-app",
+    "group": "intent/run-app/6"
+  },
+  {
+    "text": "launch this application",
+    "label": "run-app",
+    "group": "intent/run-app/7"
+  },
+  {
+    "text": "install a dependency",
+    "label": "install",
+    "group": "intent/install/0"
+  },
+  {
+    "text": "установи зависимость",
+    "label": "install",
+    "group": "intent/install/1"
+  },
+  {
+    "text": "add a package",
+    "label": "install",
+    "group": "intent/install/2"
+  },
+  {
+    "text": "установить пакет",
+    "label": "install",
+    "group": "intent/install/3"
+  },
+  {
+    "text": "install project requirements",
+    "label": "install",
+    "group": "intent/install/4"
+  },
+  {
+    "text": "добавь библиотеку",
+    "label": "install",
+    "group": "intent/install/5"
+  },
+  {
+    "text": "download dependencies",
+    "label": "install",
+    "group": "intent/install/6"
+  },
+  {
+    "text": "setup packages",
+    "label": "install",
+    "group": "intent/install/7"
+  },
+  {
+    "text": "check system status",
+    "label": "system",
+    "group": "intent/system/0"
+  },
+  {
+    "text": "проверь состояние системы",
+    "label": "system",
+    "group": "intent/system/1"
+  },
+  {
+    "text": "show memory pressure",
+    "label": "system",
+    "group": "intent/system/2"
+  },
+  {
+    "text": "покажи свободную память",
+    "label": "system",
+    "group": "intent/system/3"
+  },
+  {
+    "text": "inspect this mac",
+    "label": "system",
+    "group": "intent/system/4"
+  },
+  {
+    "text": "загрузка системы",
+    "label": "system",
+    "group": "intent/system/5"
+  },
+  {
+    "text": "show filesystem capacity",
+    "label": "system",
+    "group": "intent/system/6"
+  },
+  {
+    "text": "check host health",
+    "label": "system",
+    "group": "intent/system/7"
+  },
+  {
+    "text": "fix this error",
+    "label": "fix-error",
+    "group": "intent/fix-error/0"
+  },
+  {
+    "text": "исправь ошибку",
+    "label": "fix-error",
+    "group": "intent/fix-error/1"
+  },
+  {
+    "text": "why does the application crash",
+    "label": "fix-error",
+    "group": "intent/fix-error/2"
+  },
+  {
+    "text": "найди причину падения приложения",
+    "label": "fix-error",
+    "group": "intent/fix-error/3"
+  },
+  {
+    "text": "diagnose failed command",
+    "label": "fix-error",
+    "group": "intent/fix-error/4"
+  },
+  {
+    "text": "почему не запускается приложение",
+    "label": "fix-error",
+    "group": "intent/fix-error/5"
+  },
+  {
+    "text": "explain the latest failure",
+    "label": "fix-error",
+    "group": "intent/fix-error/6"
+  },
+  {
+    "text": "найди причину ошибки",
+    "label": "fix-error",
+    "group": "intent/fix-error/7"
+  },
+  {
+    "text": "hello",
+    "label": "unknown",
+    "group": "intent/unknown/0"
+  },
+  {
+    "text": "good morning",
+    "label": "unknown",
+    "group": "intent/unknown/1"
+  },
+  {
+    "text": "расскажи анекдот",
+    "label": "unknown",
+    "group": "intent/unknown/2"
+  },
+  {
+    "text": "weather tomorrow",
+    "label": "unknown",
+    "group": "intent/unknown/3"
+  },
+  {
+    "text": "какая погода",
+    "label": "unknown",
+    "group": "intent/unknown/4"
+  },
+  {
+    "text": "what is your name",
+    "label": "unknown",
+    "group": "intent/unknown/5"
+  },
+  {
+    "text": "напиши стих",
+    "label": "unknown",
+    "group": "intent/unknown/6"
+  },
+  {
+    "text": "tell a story",
+    "label": "unknown",
+    "group": "intent/unknown/7"
+  }
+]

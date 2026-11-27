@@ -1,0 +1,27 @@
+[
+  {
+    "text": "ps -ax",
+    "label": "read-only",
+    "group": "risk/read-only/8"
+  },
+  {
+    "text": "git commit -m change",
+    "label": "modification",
+    "group": "risk/modification/8"
+  },
+  {
+    "text": "docker system prune",
+    "label": "destructive",
+    "group": "risk/destructive/8"
+  },
+  {
+    "text": "sudo mkdir path",
+    "label": "elevated",
+    "group": "risk/elevated/8"
+  },
+  {
+    "text": "ssh host command",
+    "label": "unknown",
+    "group": "risk/unknown/8"
+  }
+]

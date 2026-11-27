@@ -1,0 +1,57 @@
+[
+  {
+    "text": "какой процесс занял порт 8080",
+    "label": "ports",
+    "group": "intent/ports/8"
+  },
+  {
+    "text": "что занимает место в папке",
+    "label": "large-files",
+    "group": "intent/large-files/8"
+  },
+  {
+    "text": "покажи состояние git",
+    "label": "git",
+    "group": "intent/git/8"
+  },
+  {
+    "text": "покажи завершившиеся контейнеры",
+    "label": "docker",
+    "group": "intent/docker/8"
+  },
+  {
+    "text": "последние ошибки в кластере",
+    "label": "kubernetes",
+    "group": "intent/kubernetes/8"
+  },
+  {
+    "text": "найди исходный файл",
+    "label": "find-file",
+    "group": "intent/find-file/8"
+  },
+  {
+    "text": "запустить приложение локально",
+    "label": "run-app",
+    "group": "intent/run-app/8"
+  },
+  {
+    "text": "установить зависимости проекта",
+    "label": "install",
+    "group": "intent/install/8"
+  },
+  {
+    "text": "покажи состояние компьютера",
+    "label": "system",
+    "group": "intent/system/8"
+  },
+  {
+    "text": "почему упал процесс",
+    "label": "fix-error",
+    "group": "intent/fix-error/8"
+  },
+  {
+    "text": "привет как дела",
+    "label": "unknown",
+    "group": "intent/unknown/8"
+  }
+]

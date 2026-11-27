@@ -1,0 +1,3 @@
+numpy==2.5.5
+coremltools==9.0
+protobuf==7.36.2

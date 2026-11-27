@@ -1,0 +1,43 @@
+name: macOS CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Toolchain
+        run: |
+          sw_vers
+          xcodebuild -version
+          swift --version
+          python3 --version
+      - name: Resolve pinned dependencies
+        run: swift package resolve
+      - name: Swift tests, including real PTY and Core ML
+        run: swift test
+      - name: Reversible installer tests
+        run: python3 Tools/test_terminal_autostart.py
+      - name: Release packaging
+        run: bash Tools/build-cli.sh release
+      - name: Portable CLI smoke test
+        run: |
+          ./dist/neural --version
+          ./dist/neural --help
+          printf '%s\n' 'Bind for 0.0.0.0:5432 failed: port is already allocated' |
+            ./dist/neural inspect --command 'docker compose up' --exit-code 1 --color never
+          codesign --verify --strict dist/neural

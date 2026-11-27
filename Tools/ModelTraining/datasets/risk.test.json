@@ -1,0 +1,27 @@
+[
+  {
+    "text": "du -sh .",
+    "label": "read-only",
+    "group": "risk/read-only/9"
+  },
+  {
+    "text": "pnpm add vite",
+    "label": "modification",
+    "group": "risk/modification/9"
+  },
+  {
+    "text": "rm important.txt",
+    "label": "destructive",
+    "group": "risk/destructive/9"
+  },
+  {
+    "text": "sudo diskutil list",
+    "label": "elevated",
+    "group": "risk/elevated/9"
+  },
+  {
+    "text": "env tool",
+    "label": "unknown",
+    "group": "risk/unknown/9"
+  }
+]

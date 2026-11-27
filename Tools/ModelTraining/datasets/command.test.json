@@ -1,0 +1,57 @@
+[
+  {
+    "text": "git cherry-pick abc123",
+    "label": "git",
+    "group": "command/git/9"
+  },
+  {
+    "text": "docker compose config",
+    "label": "docker",
+    "group": "command/docker/9"
+  },
+  {
+    "text": "kubectl get namespaces",
+    "label": "kubernetes",
+    "group": "command/kubernetes/9"
+  },
+  {
+    "text": "python3 -m pip install numpy",
+    "label": "package",
+    "group": "command/package/9"
+  },
+  {
+    "text": "yarn build",
+    "label": "build",
+    "group": "command/build/9"
+  },
+  {
+    "text": "make test",
+    "label": "test",
+    "group": "command/test/9"
+  },
+  {
+    "text": "scutil --dns",
+    "label": "network",
+    "group": "command/network/9"
+  },
+  {
+    "text": "wc -l file",
+    "label": "files",
+    "group": "command/files/9"
+  },
+  {
+    "text": "psql -d app",
+    "label": "database",
+    "group": "command/database/9"
+  },
+  {
+    "text": "launchctl list",
+    "label": "system",
+    "group": "command/system/9"
+  },
+  {
+    "text": "randomword task",
+    "label": "unknown",
+    "group": "command/unknown/9"
+  }
+]

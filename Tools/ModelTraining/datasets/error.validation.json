@@ -1,0 +1,77 @@
+[
+  {
+    "text": "access denied to workspace",
+    "label": "permission",
+    "group": "error/permission/8"
+  },
+  {
+    "text": "zsh: command not found: yarn",
+    "label": "command-not-found",
+    "group": "error/command-not-found/8"
+  },
+  {
+    "text": "unable to resolve dependency tree",
+    "label": "dependency",
+    "group": "error/dependency/8"
+  },
+  {
+    "text": "error TS2307 cannot find module",
+    "label": "compilation",
+    "group": "error/compilation/8"
+  },
+  {
+    "text": "SyntaxError unexpected end of input",
+    "label": "syntax",
+    "group": "error/syntax/8"
+  },
+  {
+    "text": "dial tcp connection refused",
+    "label": "connection-refused",
+    "group": "error/connection-refused/8"
+  },
+  {
+    "text": "OSError Errno 48 Address already in use",
+    "label": "port-in-use",
+    "group": "error/port-in-use/8"
+  },
+  {
+    "text": "SSH authentication failed",
+    "label": "authentication",
+    "group": "error/authentication/8"
+  },
+  {
+    "text": "CONFLICT modify/delete in README.md",
+    "label": "git-conflict",
+    "group": "error/git-conflict/8"
+  },
+  {
+    "text": "ENOMEM failed to allocate memory",
+    "label": "out-of-memory",
+    "group": "error/out-of-memory/8"
+  },
+  {
+    "text": "required environment variable is empty",
+    "label": "environment",
+    "group": "error/environment/8"
+  },
+  {
+    "text": "database connection pool exhausted",
+    "label": "database",
+    "group": "error/database/8"
+  },
+  {
+    "text": "FileNotFoundError missing configuration",
+    "label": "file-not-found",
+    "group": "error/file-not-found/8"
+  },
+  {
+    "text": "dial tcp lookup host no such host",
+    "label": "network-dns",
+    "group": "error/network-dns/8"
+  },
+  {
+    "text": "unknown mystery problem",
+    "label": "unknown",
+    "group": "error/unknown/8"
+  }
+]
