@@ -155,3 +155,26 @@ final class ModelIntegrationTests: XCTestCase {
         do { try await kb.importEntries(Data(repeating:65,count:2_000_001)); XCTFail("Must reject large import") } catch {}
     }
 }
+
+final class ResourceLayoutTests: XCTestCase {
+    func testCopiedResourcesWithBothBuildBackends() throws {
+        let temporary = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: temporary) }
+        for (layout, resourcePath, payloadPath) in [
+            ("native", "Resources", "Resources"),
+            ("swiftbuild", "Contents/Resources", "Contents/Resources/Resources")
+        ] {
+            let bundle = temporary.appendingPathComponent(layout + ".bundle")
+            let payload = bundle.appendingPathComponent(payloadPath)
+            for file in ["knowledge.json", "Models/metadata.json", "Shell/zsh.sh", "Shell/bash.sh"] {
+                let url = payload.appendingPathComponent(file)
+                try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+                try Data(file.utf8).write(to: url)
+            }
+            let resolved = Resources.directory(in: bundle.appendingPathComponent(resourcePath))
+            for file in ["knowledge.json", "Models/metadata.json", "Shell/zsh.sh", "Shell/bash.sh"] {
+                XCTAssertEqual(try String(contentsOf: resolved.appendingPathComponent(file), encoding: .utf8), file, layout)
+            }
+        }
+    }
+}

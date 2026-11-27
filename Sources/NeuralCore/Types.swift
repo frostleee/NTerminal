@@ -90,6 +90,15 @@ public struct AnalysisResult: Sendable {
     }
 }
 public enum Resources {
-    public static var root: URL { Bundle.module.resourceURL!.appendingPathComponent("Resources") }
+    public static var root: URL { directory(in: Bundle.module.resourceURL!) }
+    // Native SwiftPM treats the copied Resources folder as the bundle resource URL;
+    // the Swift Build backend preserves it below Contents/Resources instead.
+    static func directory(in resourceURL: URL) -> URL {
+        let nested = resourceURL.appendingPathComponent("Resources")
+        if FileManager.default.fileExists(atPath: nested.appendingPathComponent("knowledge.json").path) {
+            return nested
+        }
+        return resourceURL
+    }
     public static func file(_ name: String) -> URL { root.appendingPathComponent(name) }
 }
