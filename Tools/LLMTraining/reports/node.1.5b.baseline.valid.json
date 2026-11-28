@@ -1,0 +1,336 @@
+{
+  "dataset_sha256": {
+    "train.jsonl": "0959044b6eef3d95ee0f31f61e1112355b327c9df93978486c623a6d61069aea",
+    "valid.jsonl": "482dc3b861cddb1975d828f29984f77ce5b33a279acb7617e73150089d07fcbf",
+    "test.jsonl": "e311907bfb88d5c7450c1ae6f72ec9d969bc0ab9b22f2f56e2ee42d84b1b31a0",
+    "eval.jsonl": "81b4244b50dc0d688346372002f43622424d8a842f5c90e542540fdf42bb5114"
+  },
+  "grader_version": 2,
+  "grader_sha256": "c989a49fc57efc6fdb6db8e584264e61a55c97f61886d4d1930b511a1af6816d",
+  "domain": "node",
+  "split": "valid",
+  "model_path": ".llm-artifacts/base-coder1.5b",
+  "adapter": null,
+  "model_lock": {
+    "repository": "mlx-community/Qwen2.5-Coder-1.5B-Instruct-4bit",
+    "revision": "b3252a2f97102b1fb1571fec2c9b27219a8536be",
+    "license": "Apache-2.0",
+    "local_directory": ".llm-artifacts/base-coder1.5b",
+    "files": {
+      "model.safetensors": {
+        "sha256": "daeab4764fb420d161721791cf2e509e2de81a7af4223646e7bed2bf82c57b58",
+        "bytes": 868628559
+      },
+      "added_tokens.json": {
+        "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+        "bytes": 605
+      },
+      "tokenizer_config.json": {
+        "sha256": "dced901d401aa828f313a2baec70d0ce164653285812237b5285c7efd5b9e760",
+        "bytes": 7228
+      },
+      "special_tokens_map.json": {
+        "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+        "bytes": 613
+      },
+      "config.json": {
+        "sha256": "0708e236aa7b7db3c01bf8a46200e1a92d57f20fa668a7c430154bd6a21cdba5",
+        "bytes": 785
+      },
+      "tokenizer.json": {
+        "sha256": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+        "bytes": 7031673
+      },
+      "README.md": {
+        "sha256": "f164287c8bb0d595f172a4be0329660c35208249f360e0c84780e1fcc251e29b",
+        "bytes": 863
+      },
+      "vocab.json": {
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "bytes": 2776833
+      },
+      "model.safetensors.index.json": {
+        "sha256": "6b98634d5044f0e2ad45228a374f8445904e571f1082392d08a6ce54f5d517ca",
+        "bytes": 51569
+      }
+    }
+  },
+  "max_tokens": 192,
+  "temperature": 0,
+  "taxonomy_context": "Allowed IDs are derived exclusively from train; identical for baseline and adapter.",
+  "description": "Original authored grouped scenarios. Literal remedy concepts and forbidden-pattern checks are incomplete proxies; no model-generated code is executed. Not production or 99% correctness certification.",
+  "summary": {
+    "count": 15,
+    "valid_json": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "diagnosis_correct": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "context_correct": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "remedy_rubric_pass": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "joint_pass": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "rubric_99_statistical_gate": false,
+    "target_99_met": false,
+    "semantic_correctness_certified": false,
+    "target_note": "99% semantic correctness is not established by this lexical rubric. The separate statistical gate requires99% observed rubric success and Wilson95 lower>=99%, but does not certify repairs."
+  },
+  "predictions": [
+    {
+      "id": "node.esm-directory-global",
+      "group": "node.esm-directory-global",
+      "gold": "node.esm_cjs_interop",
+      "response": "```json\n{\n  \"diagnosis_id\": \"node.esm_cjs_interop\",\n  \"cause\": \"The script is using ES module syntax, but the `__dirname` variable is not defined in the scope of an ES module. This is a common issue when using `node:path` in an ES module.\",\n  \"solution\": \"To fix this issue, you need to use the `import.meta.url` property to get the current module's URL, and then use `new URL` to create a `URL` object from it. This will allow you to use `__dirname` correctly in an ES module.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 1.2471215419936925,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "node.bundler-local-alias",
+      "group": "node.bundler-local-alias",
+      "gold": "node.module_resolution",
+      "response": "```json\n{\n  \"diagnosis_id\": \"node.esm_cjs_interop\",\n  \"cause\": \"The compiled CLI is using ES module syntax, but the user.js file is using CommonJS syntax. This can cause issues with module resolution.\",\n  \"solution\": \"Ensure that both the compiled CLI and user.js files are using the same module system. If the CLI is using ES modules, make sure the user.js file also uses ES modules. If the CLI is using CommonJS, make sure the user.js file also uses CommonJS.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 1.0295394170098007,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "node.private-feature-disabled",
+      "group": "node.private-feature-disabled",
+      "gold": "node.package_exports",
+      "response": "```json\n{\n  \"diagnosis_id\": \"node.esm_cjs_interop\",\n  \"cause\": \"The package 'field-book/debug' is using ES module syntax, but the environment it's running in does not support it. The 'debug' module exports './debug' to null by design, which means it's not available for use in this environment.\",\n  \"solution\": \"To resolve this issue, you need to ensure that the environment you're running the package in supports ES module syntax. If you're using Node.js, you can use the `--experimental-modules` flag to enable ES module support. If you're using a different environment, you may need to find a package that supports that environment's module system.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 1.2909734999993816,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "node.worker-strips-loader",
+      "group": "node.worker-strips-loader",
+      "gold": "node.loader_extension",
+      "response": "```json\n{\n  \"diagnosis_id\": \"node.esm_cjs_interop\",\n  \"cause\": \"The main process uses the experimental loader './loader.mjs' which supports ES modules. However, the worker process, which inherits the main process options, uses the default loader which does not support ES modules. This leads to the ERR_UNKNOWN_FILE_EXTENSION error when the worker attempts to import a .md file.\",\n  \"solution\": \"To resolve this issue, you need to ensure that the worker process uses the same loader as the main process. You can do this by setting the `--experimental-loader` option in the worker process as well. Here's an example of how to do this:\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 1.3139105420559645,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "node.dev-proxy-port",
+      "group": "node.dev-proxy-port",
+      "gold": "node.address_in_use",
+      "response": "```json\n{\n  \"diagnosis_id\": \"node.address_in_use\",\n  \"cause\": \"The port 4173 is already in use by another process.\",\n  \"solution\": \"Check if another process is using port 4173. You can use the `netstat` command to find out which process is using the port. For example, `netstat -ano | findstr :4173` will show you the process ID (PID) of the process using the port. You can then stop the process using `taskkill /PID <PID> /F`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 1.1436327920528129,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "node.service-disabled",
+      "group": "node.service-disabled",
+      "gold": "node.connection_refused",
+      "response": "```json\n{\n  \"diagnosis_id\": \"node.connection_refused\",\n  \"cause\": \"The client is attempting to connect to the server at 192.0.2.24:8822, but the server is not responding.\",\n  \"solution\": \"Check if the server is running and listening on the specified address and port. Ensure that the server is configured to accept connections from the client's IP address.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.895016707945615,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "node.stale-static-hostname",
+      "group": "node.stale-static-hostname",
+      "gold": "node.dns_lookup",
+      "response": "```json\n{\n  \"diagnosis_id\": \"dns_lookup\",\n  \"cause\": \"The DNS service has retired the old name for the service 'exports-v1.lab.invalid'. The new name is 'exports-v2.lab.invalid'. The Node CLI is unable to resolve the old name, leading to the 'ENOTFOUND' error.\",\n  \"solution\": \"Update the DNS configuration to use the new name 'exports-v2.lab.invalid'. This can be done by modifying the DNS settings in the network configuration or by updating the DNS resolver settings in the Node CLI.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 1.044184457976371,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "node.nonsearchable-parent",
+      "group": "node.nonsearchable-parent",
+      "gold": "node.fs_permissions",
+      "response": "```json\n{\n  \"diagnosis_id\": \"node.fs_permissions\",\n  \"cause\": \"The worker does not have the necessary permissions to read the file.\",\n  \"solution\": \"Ensure that the worker has the correct permissions to read the file. You can do this by changing the file permissions to 644 using the command `chmod 644 /srv/tasks/private/job.json`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.8433373339939862,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "node.dangling-worktree-link",
+      "group": "node.dangling-worktree-link",
+      "gold": "node.fs_path",
+      "response": "```json\n{\n  \"diagnosis_id\": \"node.fs_path\",\n  \"cause\": \"The file '/workspace/cfg/active.json' does not exist, but a symlink to '/workspace/cfg/retired.json' exists, and the target of the symlink is '/workspace/cfg/current.json'.\",\n  \"solution\": \"Ensure that the file '/workspace/cfg/active.json' exists. If it does not exist, create it. If it does exist, verify that the symlink points to the correct file.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 1.0241813330212608,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "node.huge-json-input",
+      "group": "node.huge-json-input",
+      "gold": "node.heap_exhaustion",
+      "response": "```json\n{\n  \"diagnosis_id\": \"node.heap_exhaustion\",\n  \"cause\": \"The command reads a 5 GB object dump into a string, which is then parsed using JSON.parse. This process consumes a significant amount of memory, leading to heap exhaustion.\",\n  \"solution\": \"To address this issue, consider the following strategies:\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7400859579211101,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "node.addon-snapshot-glibc",
+      "group": "node.addon-snapshot-glibc",
+      "gold": "node.native_abi",
+      "response": "```json\n{\n  \"diagnosis_id\": \"node.esm_cjs_interop\",\n  \"cause\": \"The deployment image uses glibc 2.36, which is incompatible with the .node addon that requires GLIBC_2.31.\",\n  \"solution\": \"Update the deployment image to use glibc 2.31 or higher, or downgrade the .node addon to a version that is compatible with glibc 2.31.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.9298880839487538,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "node.dotenv-relative-location",
+      "group": "node.dotenv-relative-location",
+      "gold": "node.env_config",
+      "response": "```json\n{\n  \"diagnosis_id\": \"node.env_config\",\n  \"cause\": \"The .env file is not found in the specified path.\",\n  \"solution\": \"Ensure that the .env file is located at /srv/indexer/.env and that the file path is correctly specified in the start.js script.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.708396750036627,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "node.worker-error-emission",
+      "group": "node.worker-error-emission",
+      "gold": "node.async_failure",
+      "response": "```json\n{\n  \"diagnosis_id\": \"node.async_failure\",\n  \"cause\": \"The Worker threw an error during the record decode process, causing the parent process to exit with an 'error' event.\",\n  \"solution\": \"Check the error message for details and ensure that the record decode process is correctly implemented. If the issue persists, consider updating the Node.js version or checking for any known issues related to the record decode process.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.8682682919315994,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "node.runner-deadline",
+      "group": "node.runner-deadline",
+      "gold": "node.signal_termination",
+      "response": "```json\n{\n  \"diagnosis_id\": \"node.signal_termination\",\n  \"cause\": \"The deployment runner sent a SIGTERM signal to the node process, indicating that the service has been paused for approval.\",\n  \"solution\": \"The service should be allowed to continue running until the approval process is complete. If the service needs to be stopped, it should be done gracefully by sending a SIGTERM signal. If the approval process is not completed within the expected time, the service should be terminated forcefully.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 1.071228833985515,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "node.ambiguous-heap-crash",
+      "group": "node.ambiguous-heap-crash",
+      "gold": "node.insufficient_context",
+      "response": "```json\n{\n  \"diagnosis_id\": \"heap_exhaustion\",\n  \"cause\": \"The Node.js process ran out of memory due to excessive memory usage.\",\n  \"solution\": \"Increase the Node.js heap size by setting the `NODE_OPTIONS` environment variable to a higher value. For example, to set the heap size to 4GB, use `export NODE_OPTIONS=\"--max-old-space-size=4096\"`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.8932314169360325,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    }
+  ]
+}

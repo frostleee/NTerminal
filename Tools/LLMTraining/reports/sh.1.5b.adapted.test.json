@@ -1,0 +1,807 @@
+{
+  "dataset_sha256": {
+    "train.jsonl": "38d89044602ba8f50592b4b992c8465a567fe0d9421e4f90d57ed671f77dbf00",
+    "valid.jsonl": "d743dd3ac9668c8239c15aa3a7477482e53b033d7b0001c2afc4191ee26680b9",
+    "test.jsonl": "15376e41fe4bf9f5bb8f5aa1868523029ff7e644ab56d919a1191987ffc5104b",
+    "eval.jsonl": "480dfe1fd1e83f957138606be91d88e6fe290b8c0dddb93b7f7b878da00329ab"
+  },
+  "grader_version": 2,
+  "grader_sha256": "c989a49fc57efc6fdb6db8e584264e61a55c97f61886d4d1930b511a1af6816d",
+  "domain": "sh",
+  "split": "test",
+  "model_path": ".llm-artifacts/base-coder1.5b",
+  "adapter": ".llm-artifacts/sh/selected-1.5b",
+  "model_lock": {
+    "repository": "mlx-community/Qwen2.5-Coder-1.5B-Instruct-4bit",
+    "revision": "b3252a2f97102b1fb1571fec2c9b27219a8536be",
+    "license": "Apache-2.0",
+    "local_directory": ".llm-artifacts/base-coder1.5b",
+    "files": {
+      "model.safetensors": {
+        "sha256": "daeab4764fb420d161721791cf2e509e2de81a7af4223646e7bed2bf82c57b58",
+        "bytes": 868628559
+      },
+      "added_tokens.json": {
+        "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+        "bytes": 605
+      },
+      "tokenizer_config.json": {
+        "sha256": "dced901d401aa828f313a2baec70d0ce164653285812237b5285c7efd5b9e760",
+        "bytes": 7228
+      },
+      "special_tokens_map.json": {
+        "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+        "bytes": 613
+      },
+      "config.json": {
+        "sha256": "0708e236aa7b7db3c01bf8a46200e1a92d57f20fa668a7c430154bd6a21cdba5",
+        "bytes": 785
+      },
+      "tokenizer.json": {
+        "sha256": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+        "bytes": 7031673
+      },
+      "README.md": {
+        "sha256": "f164287c8bb0d595f172a4be0329660c35208249f360e0c84780e1fcc251e29b",
+        "bytes": 863
+      },
+      "vocab.json": {
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "bytes": 2776833
+      },
+      "model.safetensors.index.json": {
+        "sha256": "6b98634d5044f0e2ad45228a374f8445904e571f1082392d08a6ce54f5d517ca",
+        "bytes": 51569
+      }
+    }
+  },
+  "max_tokens": 192,
+  "temperature": 0,
+  "taxonomy_context": "Allowed IDs are derived exclusively from train; identical for baseline and adapter.",
+  "description": "Original authored grouped scenarios. Literal remedy concepts and forbidden-pattern checks are incomplete proxies; no model-generated code is executed. Not production or 99% correctness certification.",
+  "summary": {
+    "count": 30,
+    "valid_json": {
+      "correct": 30,
+      "rate": 1.0,
+      "wilson95_lower": 0.8864866068260312
+    },
+    "diagnosis_correct": {
+      "correct": 8,
+      "rate": 0.26666666666666666,
+      "wilson95_lower": 0.1418266331959632
+    },
+    "context_correct": {
+      "correct": 28,
+      "rate": 0.9333333333333333,
+      "wilson95_lower": 0.7867654163738308
+    },
+    "remedy_rubric_pass": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "joint_pass": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "rubric_99_statistical_gate": false,
+    "target_99_met": false,
+    "semantic_correctness_certified": false,
+    "target_note": "99% semantic correctness is not established by this lexical rubric. The separate statistical gate requires99% observed rubric success and Wilson95 lower>=99%, but does not certify repairs."
+  },
+  "predictions": [
+    {
+      "id": "sh/function-keyword-order",
+      "group": "sh/function-keyword-order",
+      "gold": "sh.compound_syntax",
+      "response": "{\"diagnosis_id\":\"sh.assignment\",\"cause\":\"The function body is a single argument without a closing brace.\",\"solution\":\"Add the closing brace to the function body.\",\"needs_context\":false}",
+      "seconds": 0.8362245830940083,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "sh.assignment",
+        "cause": "The function body is a single argument without a closing brace.",
+        "solution": "Add the closing brace to the function body.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "sh/for-list-missing-separator",
+      "group": "sh/for-list-missing-separator",
+      "gold": "sh.compound_syntax",
+      "response": "{\"diagnosis_id\":\"sh.assignment\",\"cause\":\"The shell splits the command into words at whitespace, and the word \\\"for row in red blue do\\\" is a single word.\",\"solution\":\"Use a space before the word \\\"for\\\".\",\"needs_context\":false}",
+      "seconds": 0.6300427920650691,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "sh.assignment",
+        "cause": "The shell splits the command into words at whitespace, and the word \"for row in red blue do\" is a single word.",
+        "solution": "Use a space before the word \"for\".",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "sh/ampersand-splits-utility-name",
+      "group": "sh/ampersand-splits-utility-name",
+      "gold": "sh.command_not_found",
+      "response": "{\"diagnosis_id\":\"sh.command_not_found\",\"cause\":\"The installed utility is literally named catalog&stats.\",\"solution\":\"Use the installed utility as catalog stats.\",\"needs_context\":false}",
+      "seconds": 0.5119734160834923,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "sh.command_not_found",
+        "cause": "The installed utility is literally named catalog&stats.",
+        "solution": "Use the installed utility as catalog stats.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "sh/command-continues-after-cr",
+      "group": "sh/command-continues-after-cr",
+      "gold": "sh.command_not_found",
+      "response": "{\"diagnosis_id\":\"sh.fd_redirection\",\"cause\":\"The caret (^) is a nonportable redirection operator in dash.\",\"solution\":\"Use the standard redirection operator (>) instead of ^> for file redirection.\",\"needs_context\":false}",
+      "seconds": 0.5925424579763785,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "sh.fd_redirection",
+        "cause": "The caret (^) is a nonportable redirection operator in dash.",
+        "solution": "Use the standard redirection operator (>) instead of ^> for file redirection.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "sh/unquoted-argument-forwarding",
+      "group": "sh/unquoted-argument-forwarding",
+      "gold": "sh.quote_expansion",
+      "response": "{\"diagnosis_id\":\"sh.assignment\",\"cause\":\"The shell expands the single quotes around the argument, resulting in the two arguments June and report.\",\"solution\":\"Use double quotes around the argument to preserve the single quotes.\",\"needs_context\":false}",
+      "seconds": 0.5835380419157445,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "sh.assignment",
+        "cause": "The shell expands the single quotes around the argument, resulting in the two arguments June and report.",
+        "solution": "Use double quotes around the argument to preserve the single quotes.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "sh/command-substitution-splits-argument",
+      "group": "sh/command-substitution-splits-argument",
+      "gold": "sh.quote_expansion",
+      "response": "{\"diagnosis_id\":\"sh.assignment\",\"cause\":\"The shell variable consumer is assigned the value $(lookup fixed), which expands to north zone.\",\"solution\":\"Use a single argument for consumer, as $(lookup fixed) expands to north zone.\",\"needs_context\":false}",
+      "seconds": 0.6318289580522105,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "sh.assignment",
+        "cause": "The shell variable consumer is assigned the value $(lookup fixed), which expands to north zone.",
+        "solution": "Use a single argument for consumer, as $(lookup fixed) expands to north zone.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "sh/test-redirection-in-condition",
+      "group": "sh/test-redirection-in-condition",
+      "gold": "sh.test_expression",
+      "response": "{\"diagnosis_id\":\"sh.quote_expansion\",\"cause\":\"The double quotes around the variable expansion prevent the comparison from being evaluated as a lexicographic comparison.\",\"solution\":\"Use single quotes around the variable expansion so it is evaluated as a lexicographic comparison.\",\"needs_context\":false}",
+      "seconds": 0.6665921249659732,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "sh.quote_expansion",
+        "cause": "The double quotes around the variable expansion prevent the comparison from being evaluated as a lexicographic comparison.",
+        "solution": "Use single quotes around the variable expansion so it is evaluated as a lexicographic comparison.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "sh/test-file-operand-uses-logical-not",
+      "group": "sh/test-file-operand-uses-logical-not",
+      "gold": "sh.test_expression",
+      "response": "{\"diagnosis_id\":\"sh.quote_expansion\",\"cause\":\"The space separates the operator and the operand, but the operand is a non-quoted string.\",\"solution\":\"Use a space around the operator and operand.\",\"needs_context\":false}",
+      "seconds": 0.5836233750451356,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "sh.quote_expansion",
+        "cause": "The space separates the operator and the operand, but the operand is a non-quoted string.",
+        "solution": "Use a space around the operator and operand.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "sh/assignment-value-split",
+      "group": "sh/assignment-value-split",
+      "gold": "sh.assignment",
+      "response": "{\"diagnosis_id\":\"sh.command_not_found\",\"cause\":\"The command \\\"Blue\\\" is not installed or available in the current search path.\",\"solution\":\"Install the \\\"Blue\\\" command or add its path to the search path.\",\"needs_context\":false}",
+      "seconds": 0.6236358750611544,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "sh.command_not_found",
+        "cause": "The command \"Blue\" is not installed or available in the current search path.",
+        "solution": "Install the \"Blue\" command or add its path to the search path.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "sh/assignment-prefix-does-not-persist",
+      "group": "sh/assignment-prefix-does-not-persist",
+      "gold": "sh.assignment",
+      "response": "{\"diagnosis_id\":\"sh.assignment\",\"cause\":\"The shell variable assignment is not expanded.\",\"solution\":\"Use double quotes around the variable assignment to expand it.\",\"needs_context\":false}",
+      "seconds": 0.5550513749476522,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "sh.assignment",
+        "cause": "The shell variable assignment is not expanded.",
+        "solution": "Use double quotes around the variable assignment to expand it.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "sh/arithmetic-command-not-expansion",
+      "group": "sh/arithmetic-command-not-expansion",
+      "gold": "sh.unsupported_shell_feature",
+      "response": "{\"diagnosis_id\":\"sh.fd_redirection\",\"cause\":\"The shell expands the variable n as a single argument, so n++ is interpreted as n=1+1, which is 2.\",\"solution\":\"Use n+=1 instead of n++.\",\"needs_context\":false}",
+      "seconds": 0.6590631250292063,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "sh.fd_redirection",
+        "cause": "The shell expands the variable n as a single argument, so n++ is interpreted as n=1+1, which is 2.",
+        "solution": "Use n+=1 instead of n++.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "sh/pipe-stderr-extension",
+      "group": "sh/pipe-stderr-extension",
+      "gold": "sh.unsupported_shell_feature",
+      "response": "{\"diagnosis_id\":\"sh.assignment\",\"cause\":\"The ampersand (&) is a shell metacharacter that separates the command from its arguments. It is used to run the command in the background. However, the ampersand appears as a standalone argument without a space before it, which is the syntax error.\",\"solution\":\"Use a space before the ampersand so it is a separate argument.\",\"needs_context\":false}",
+      "seconds": 0.9155137500492856,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "sh.assignment",
+        "cause": "The ampersand (&) is a shell metacharacter that separates the command from its arguments. It is used to run the command in the background. However, the ampersand appears as a standalone argument without a space before it, which is the syntax error.",
+        "solution": "Use a space before the ampersand so it is a separate argument.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "sh/redirect-stderr-into-original-stdout",
+      "group": "sh/redirect-stderr-into-original-stdout",
+      "gold": "sh.fd_redirection",
+      "response": "{\"diagnosis_id\":\"sh.fd_redirection\",\"cause\":\"The output redirection is a file descriptor redirection, which is not supported in the Bourne shell.\",\"solution\":\"Use the file redirection operator > to redirect the output to a file.\",\"needs_context\":false}",
+      "seconds": 0.6289436250226572,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "sh.fd_redirection",
+        "cause": "The output redirection is a file descriptor redirection, which is not supported in the Bourne shell.",
+        "solution": "Use the file redirection operator > to redirect the output to a file.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "sh/redirect-append-uses-pipe",
+      "group": "sh/redirect-append-uses-pipe",
+      "gold": "sh.fd_redirection",
+      "response": "{\"diagnosis_id\":\"sh.fd_redirection\",\"cause\":\"The output redirection uses a file descriptor, which is not supported in the current shell.\",\"solution\":\"Use a file path instead of a file descriptor for the output redirection.\",\"needs_context\":false}",
+      "seconds": 0.6406714590266347,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "sh.fd_redirection",
+        "cause": "The output redirection uses a file descriptor, which is not supported in the current shell.",
+        "solution": "Use a file path instead of a file descriptor for the output redirection.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "sh/redirect-missing-host-variable",
+      "group": "sh/redirect-missing-host-variable",
+      "gold": "sh.file_redirection",
+      "response": "{\"diagnosis_id\":\"sh.fd_redirection\",\"cause\":\"The shell expands the redirection operator > to a file descriptor, but the file descriptor is not open.\",\"solution\":\"Use the full path to the file descriptor or open the file descriptor before the redirection.\",\"needs_context\":false}",
+      "seconds": 0.6641217500437051,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "sh.fd_redirection",
+        "cause": "The shell expands the redirection operator > to a file descriptor, but the file descriptor is not open.",
+        "solution": "Use the full path to the file descriptor or open the file descriptor before the redirection.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "sh/redirect-broken-path-component",
+      "group": "sh/redirect-broken-path-component",
+      "gold": "sh.file_redirection",
+      "response": "{\"diagnosis_id\":\"sh.fd_redirection\",\"cause\":\"The shell expands the redirection to a file descriptor, but the file descriptor is not open.\",\"solution\":\"Use the full path to the file descriptor or open it explicitly.\",\"needs_context\":false}",
+      "seconds": 0.615003417013213,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "sh.fd_redirection",
+        "cause": "The shell expands the redirection to a file descriptor, but the file descriptor is not open.",
+        "solution": "Use the full path to the file descriptor or open it explicitly.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "sh/output-read-only-file",
+      "group": "sh/output-read-only-file",
+      "gold": "sh.permission_denied",
+      "response": "{\"diagnosis_id\":\"sh.permission_denied\",\"cause\":\"The output directory is owned by the current user and has a restrictive permission mode.\",\"solution\":\"Write the output to a different directory that is writable by the current user.\",\"needs_context\":false}",
+      "seconds": 0.5987322500441223,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "sh.permission_denied",
+        "cause": "The output directory is owned by the current user and has a restrictive permission mode.",
+        "solution": "Write the output to a different directory that is writable by the current user.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "sh/no-read-for-sh-script",
+      "group": "sh/no-read-for-sh-script",
+      "gold": "sh.permission_denied",
+      "response": "{\"diagnosis_id\":\"sh.permission_denied\",\"cause\":\"The script runs as the current user, but the file is owned by another user and has restricted permissions.\",\"solution\":\"Run the script as the owner of the file or use the appropriate permissions.\",\"needs_context\":false}",
+      "seconds": 0.6390840839594603,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "sh.permission_denied",
+        "cause": "The script runs as the current user, but the file is owned by another user and has restricted permissions.",
+        "solution": "Run the script as the owner of the file or use the appropriate permissions.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "sh/status-negation-hides-original",
+      "group": "sh/status-negation-hides-original",
+      "gold": "sh.exit_status",
+      "response": "{\"diagnosis_id\":\"sh.fd_redirection\",\"cause\":\"The shell splits the command into its arguments and redirects the standard file descriptor 0 (stdin) to the file descriptor 1 (stdout). The redirection is not properly handled, causing the probe to fail.\",\"solution\":\"Use the correct redirection operator for file descriptors 0 and 1. Use \\\"<\\\" for stdin and \\\">\\\" for stdout.\",\"needs_context\":false}",
+      "seconds": 0.909715500078164,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "sh.fd_redirection",
+        "cause": "The shell splits the command into its arguments and redirects the standard file descriptor 0 (stdin) to the file descriptor 1 (stdout). The redirection is not properly handled, causing the probe to fail.",
+        "solution": "Use the correct redirection operator for file descriptors 0 and 1. Use \"<\" for stdin and \">\" for stdout.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "sh/shell-syntax-nonzero-status",
+      "group": "sh/shell-syntax-nonzero-status",
+      "gold": "sh.exit_status",
+      "response": "{\"diagnosis_id\":\"sh.assignment\",\"cause\":\"The parsercheck command returns 2, which is an invalid exit status.\",\"solution\":\"Use parsercheck config || : ; the caller must receive invalid-config status.\",\"needs_context\":false}",
+      "seconds": 0.5749169579939917,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "sh.assignment",
+        "cause": "The parsercheck command returns 2, which is an invalid exit status.",
+        "solution": "Use parsercheck config || : ; the caller must receive invalid-config status.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "sh/trap-multiple-commands-action",
+      "group": "sh/trap-multiple-commands-action",
+      "gold": "sh.trap",
+      "response": "{\"diagnosis_id\":\"sh.trap\",\"cause\":\"The function mark is expecting the filename, but it received the file descriptor 3.\",\"solution\":\"Use the filename as the argument to mark.\",\"needs_context\":false}",
+      "seconds": 0.5675497910706326,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "sh.trap",
+        "cause": "The function mark is expecting the filename, but it received the file descriptor 3.",
+        "solution": "Use the filename as the argument to mark.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "sh/trap-empty-versus-default",
+      "group": "sh/trap-empty-versus-default",
+      "gold": "sh.trap",
+      "response": "{\"diagnosis_id\":\"sh.trap\",\"cause\":\"The script starts with a trap that catches the TERM signal, but the process does not honor it.\",\"solution\":\"Use the -s option with the trap to catch the TERM signal.\",\"needs_context\":false}",
+      "seconds": 0.6435890420107171,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "sh.trap",
+        "cause": "The script starts with a trap that catches the TERM signal, but the process does not honor it.",
+        "solution": "Use the -s option with the trap to catch the TERM signal.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "sh/here-closing-quote-delimiter",
+      "group": "sh/here-closing-quote-delimiter",
+      "gold": "sh.here_document",
+      "response": "{\"diagnosis_id\":\"sh.assignment\",\"cause\":\"The closing brace is a standalone command without a space before it.\",\"solution\":\"Use a space before the closing brace.\",\"needs_context\":false}",
+      "seconds": 0.49764920794405043,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "sh.assignment",
+        "cause": "The closing brace is a standalone command without a space before it.",
+        "solution": "Use a space before the closing brace.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "sh/here-delimiter-case-mismatch",
+      "group": "sh/here-delimiter-case-mismatch",
+      "gold": "sh.here_document",
+      "response": "{\"diagnosis_id\":\"sh.assignment\",\"cause\":\"The closing brace is a standalone command without a space before it.\",\"solution\":\"Use a space before the closing brace.\",\"needs_context\":false}",
+      "seconds": 0.4976533750304952,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "sh.assignment",
+        "cause": "The closing brace is a standalone command without a space before it.",
+        "solution": "Use a space before the closing brace.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "sh/path-relative-search-moved",
+      "group": "sh/path-relative-search-moved",
+      "gold": "sh.path_context",
+      "response": "{\"diagnosis_id\":\"sh.assignment\",\"cause\":\"The shell expands the variable before the command is executed, so the command is run in the expanded directory.\",\"solution\":\"Use the full path to the command, or export the variable to the expanded directory.\",\"needs_context\":false}",
+      "seconds": 0.6600896250456572,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "sh.assignment",
+        "cause": "The shell expands the variable before the command is executed, so the command is run in the expanded directory.",
+        "solution": "Use the full path to the command, or export the variable to the expanded directory.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "sh/cd-failure-uses-previous-directory",
+      "group": "sh/cd-failure-uses-previous-directory",
+      "gold": "sh.path_context",
+      "response": "{\"diagnosis_id\":\"sh.fd_redirection\",\"cause\":\"The script attempts to change directory to the current directory and writes a marker file before changing back, but the marker file is written to the previous directory instead of the current one.\",\"solution\":\"Use cd . to change to the current directory before writing the marker file.\",\"needs_context\":false}",
+      "seconds": 0.7632368329213932,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "sh.fd_redirection",
+        "cause": "The script attempts to change directory to the current directory and writes a marker file before changing back, but the marker file is written to the previous directory instead of the current one.",
+        "solution": "Use cd . to change to the current directory before writing the marker file.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "sh/option-transmitted-to-wrong-shell",
+      "group": "sh/option-transmitted-to-wrong-shell",
+      "gold": "sh.invocation",
+      "response": "{\"diagnosis_id\":\"sh.assignment\",\"cause\":\"The shell variable SHELL is set to dash, but the command runs dash instead of Bash.\",\"solution\":\"Use the command dash -c 'printf \\\"%s\\\" hi' | bash.\",\"needs_context\":false}",
+      "seconds": 0.6339041669853032,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "sh.assignment",
+        "cause": "The shell variable SHELL is set to dash, but the command runs dash instead of Bash.",
+        "solution": "Use the command dash -c 'printf \"%s\" hi' | bash.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "sh/sh-stdin-positional-mode",
+      "group": "sh/sh-stdin-positional-mode",
+      "gold": "sh.invocation",
+      "response": "{\"diagnosis_id\":\"sh.fd_redirection\",\"cause\":\"The shell reads the input from the file descriptor 0, which is the standard input, and it reads the output from the standard output, which is the shell itself.\",\"solution\":\"Use the shell redirection operator < to read the input from the file descriptor 0, which is the standard input, and use the shell redirection operator > to write the output to the file descriptor 1, which is the standard output.\",\"needs_context\":false}",
+      "seconds": 1.0459541670279577,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "sh.fd_redirection",
+        "cause": "The shell reads the input from the file descriptor 0, which is the standard input, and it reads the output from the standard output, which is the shell itself.",
+        "solution": "Use the shell redirection operator < to read the input from the file descriptor 0, which is the standard input, and use the shell redirection operator > to write the output to the file descriptor 1, which is the standard output.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "sh/sh-implementation-unspecified",
+      "group": "sh/sh-implementation-unspecified",
+      "gold": "sh.insufficient_context",
+      "response": "{\"diagnosis_id\":\"sh.invocation\",\"cause\":\"The shell option pipefail is not recognized by the current shell implementation.\",\"solution\":\"Use sh -c 'set -o pipefail; sh -c \\\"command\\\"' instead.\",\"needs_context\":false}",
+      "seconds": 0.6165083750383928,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "sh.invocation",
+        "cause": "The shell option pipefail is not recognized by the current shell implementation.",
+        "solution": "Use sh -c 'set -o pipefail; sh -c \"command\"' instead.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "sh/status-137-without-host-evidence",
+      "group": "sh/status-137-without-host-evidence",
+      "gold": "sh.insufficient_context",
+      "response": "{\"diagnosis_id\":\"sh.fd_redirection\",\"cause\":\"The worker exited with a status of 137, which is the default exit status for a child process that has been signaled by the operating system.\",\"solution\":\"Use the -n option with the command to run it in the foreground and see the output.\",\"needs_context\":false}",
+      "seconds": 0.7483622500440106,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "sh.fd_redirection",
+        "cause": "The worker exited with a status of 137, which is the default exit status for a child process that has been signaled by the operating system.",
+        "solution": "Use the -n option with the command to run it in the foreground and see the output.",
+        "needs_context": false
+      }
+    }
+  ]
+}

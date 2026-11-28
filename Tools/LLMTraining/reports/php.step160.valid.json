@@ -1,0 +1,401 @@
+{
+  "domain": "php",
+  "split": "valid",
+  "model_path": ".llm-artifacts/base",
+  "adapter": ".llm-artifacts/php/pilot",
+  "model_lock": {
+    "repository": "mlx-community/Qwen2.5-Coder-0.5B-Instruct-4bit",
+    "revision": "6b16732e5af5cd9bd600186ad59fa618867ef7a4",
+    "upstream": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+    "license": "Apache-2.0",
+    "local_directory": ".llm-artifacts/base",
+    "files": {
+      "model.safetensors": {
+        "sha256": "162e6341bc937d1880cc7f76fbb80831f4fb30684345c59a7b055a5c716d25bd",
+        "bytes": 278064920
+      },
+      "added_tokens.json": {
+        "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+        "bytes": 605
+      },
+      "tokenizer_config.json": {
+        "sha256": "7e88129d9769a0b14b1587a7d5e829fe93ac0e1511636471fdfc0811951418e6",
+        "bytes": 7306
+      },
+      "special_tokens_map.json": {
+        "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+        "bytes": 613
+      },
+      "config.json": {
+        "sha256": "3542f21e28bfe8422fe98249af39a5b7770fa41ca7d60cda1b72906c2c53b998",
+        "bytes": 863
+      },
+      "tokenizer.json": {
+        "sha256": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+        "bytes": 7031673
+      },
+      "README.md": {
+        "sha256": "edf947c2f10021f57b7382a69ab9f844cd174a6e2a13c31b4658933f54172c94",
+        "bytes": 1137
+      },
+      "vocab.json": {
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "bytes": 2776833
+      },
+      "model.safetensors.index.json": {
+        "sha256": "54001cb4c11197119c206dde28e7be08e5872aab6c6d271aed339ec77e84f870",
+        "bytes": 44209
+      }
+    }
+  },
+  "max_tokens": 192,
+  "temperature": 0,
+  "description": "Original authored grouped scenarios. Literal remedy concepts and forbidden-pattern checks are incomplete proxies; no model-generated code is executed. Not production or 99% correctness certification.",
+  "summary": {
+    "count": 16,
+    "valid_json": {
+      "correct": 15,
+      "rate": 0.9375,
+      "wilson95_lower": 0.7167126242970107
+    },
+    "diagnosis_correct": {
+      "correct": 6,
+      "rate": 0.375,
+      "wilson95_lower": 0.18481232558863636
+    },
+    "context_correct": {
+      "correct": 14,
+      "rate": 0.875,
+      "wilson95_lower": 0.6397717273424132
+    },
+    "remedy_rubric_pass": {
+      "correct": 14,
+      "rate": 0.875,
+      "wilson95_lower": 0.6397717273424132
+    },
+    "joint_pass": {
+      "correct": 6,
+      "rate": 0.375,
+      "wilson95_lower": 0.18481232558863636
+    },
+    "target_99_met": false,
+    "target_note": "Requires both 99% observed joint rubric success and a 95% Wilson lower bound >=99%; rubric success is not an independent proof of semantic correctness."
+  },
+  "predictions": [
+    {
+      "id": "php.union-argument",
+      "group": "php.union-argument",
+      "gold": "php.type_error",
+      "response": "{\"diagnosis_id\": \"php.runtime_error\", \"cause\": \"The input is of type string and the call requires a float.\", \"solution\": \"Pass the amount as a float and check the caller to see how the configuration was built. Validate the configured amount type before formatting.\", \"needs_context\": false}",
+      "seconds": 0.5186172920512035,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": false,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "php.runtime_error",
+        "cause": "The input is of type string and the call requires a float.",
+        "solution": "Pass the amount as a float and check the caller to see how the configuration was built. Validate the configured amount type before formatting.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "php.duplicate-named-argument",
+      "group": "php.duplicate-named-argument",
+      "gold": "php.type_error",
+      "response": "{\"diagnosis_id\": \"php.runtime_error\", \"cause\": \"The parameter declaration ends before a parameter name is supplied.\", \"solution\": \"Add a default only if the application defines one. Validate the configured parameter name and handle missing values before calling the function. Ensure that the application defines one.\", \"needs_context\": false}",
+      "seconds": 0.3778014589333907,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": false,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "php.runtime_error",
+        "cause": "The parameter declaration ends before a parameter name is supplied.",
+        "solution": "Add a default only if the application defines one. Validate the configured parameter name and handle missing values before calling the function. Ensure that the application defines one.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "php.invalid-visibility-order",
+      "group": "php.invalid-visibility-order",
+      "gold": "php.parse_error",
+      "response": "{\"diagnosis_id\": \"php.parse_error\", \"cause\": \"A parameter declaration ends before a variable name is supplied.\", \"solution\": \"Add the intended parameter name and check the function signature around line 14. Add a default only if the application defines one.\", \"needs_context\": false}",
+      "seconds": 0.3557479160372168,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "php.parse_error",
+        "cause": "A parameter declaration ends before a variable name is supplied.",
+        "solution": "Add the intended parameter name and check the function signature around line 14. Add a default only if the application defines one.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "php.unterminated-heredoc",
+      "group": "php.unterminated-heredoc",
+      "gold": "php.parse_error",
+      "response": "{\"diagnosis_id\": \"php.parse_error\", \"cause\": \"A parameter declaration ends before a variable name is supplied.\", \"solution\": \"Add the intended parameter name and check the function signature around line 47. Add a default only if the application defines one.\", \"needs_context\": false}",
+      "seconds": 0.3692806250182912,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "php.parse_error",
+        "cause": "A parameter declaration ends before a variable name is supplied.",
+        "solution": "Add the intended parameter name and check the function signature around line 47. Add a default only if the application defines one.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "php.trait-missing",
+      "group": "php.trait-missing",
+      "gold": "php.undefined_symbol",
+      "response": "{\"diagnosis_id\": \"php.autoload\", \"cause\": \"The key name differs from the expected name. NormalizeKeys is the expected name and the current key is App\\NormalizesKeys.\", \"solution\": \"Align the reference or import with the expected name and remove or add the intended use function or method. NormalizeKeys is the default and the original name is preserved.\", \"needs_context\": false}",
+      "seconds": 0.4740370420040563,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "php.static-method-nonstatic",
+      "group": "php.static-method-nonstatic",
+      "gold": "php.type_error",
+      "response": "{\"diagnosis_id\": \"php.runtime_error\", \"cause\": \"The method signature requires a static reference or an instance.\", \"solution\": \"Confirm the receiver type and receiver name. Add the intended use function import if needed. Add a default only if the method signature is void.\", \"needs_context\": false}",
+      "seconds": 0.3636234999867156,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": false,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "php.runtime_error",
+        "cause": "The method signature requires a static reference or an instance.",
+        "solution": "Confirm the receiver type and receiver name. Add the intended use function import if needed. Add a default only if the method signature is void.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "php.autoload-stale-release",
+      "group": "php.autoload-stale-release",
+      "gold": "php.autoload",
+      "response": "{\"diagnosis_id\": \"php.file_io\", \"cause\": \"The process could not open the intended location.\", \"solution\": \"Confirm the project root and vendor directory, and anchor the path relative to the project root. Restore reviewed dependencies using lockfile or vendor update.\", \"needs_context\": false}",
+      "seconds": 0.35532816709019244,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": false,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "php.file_io",
+        "cause": "The process could not open the intended location.",
+        "solution": "Confirm the project root and vendor directory, and anchor the path relative to the project root. Restore reviewed dependencies using lockfile or vendor update.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "php.php-extension-disabled-function",
+      "group": "php.php-extension-disabled-function",
+      "gold": "php.configuration",
+      "response": "{\"diagnosis_id\": \"php.undefined_symbol\", \"cause\": \"The process could not open the required function. The text is missing.\", \"solution\": \"Ask for the intended use function and ensure it is available. Disable the open function in the php ini file or use a supported open function and ensure it is loaded.\", \"needs_context\": false}",
+      "seconds": 0.42049970908556134,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": false,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "php.undefined_symbol",
+        "cause": "The process could not open the required function. The text is missing.",
+        "solution": "Ask for the intended use function and ensure it is available. Disable the open function in the php ini file or use a supported open function and ensure it is loaded.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "php.composer-extension-version",
+      "group": "php.composer-extension-version",
+      "gold": "php.extension",
+      "response": "{\"diagnosis_id\": \"php.extension\", \"cause\": \"The PHP interpreter running Composer does not have ext-imagick available.\", \"solution\": \"Inspect php -m and php --ini for the same binary, then enable a supported imagick binary and rerun the platform check. Keep private keys and credentials redacted.\", \"needs_context\": false}",
+      "seconds": 0.4234584579244256,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "php.extension",
+        "cause": "The PHP interpreter running Composer does not have ext-imagick available.",
+        "solution": "Inspect php -m and php --ini for the same binary, then enable a supported imagick binary and rerun the platform check. Keep private keys and credentials redacted.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "php.composer-script-callback",
+      "group": "php.composer-script-callback",
+      "gold": "php.dependency",
+      "response": "{\"diagnosis_id\": \"php.autoload\", \"cause\": \"The process could not open the requested script.\", \"solution\": \"Confirm the path and permissions under which the file is supposed to exist. Restore reviewed dependencies and commit the changes. Keep private package names and credentials redacted.\", \"needs_context\": false}",
+      "seconds": 0.3807608330389485,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": false,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "php.autoload",
+        "cause": "The process could not open the requested script.",
+        "solution": "Confirm the path and permissions under which the file is supposed to exist. Restore reviewed dependencies and commit the changes. Keep private package names and credentials redacted.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "php.invalid-number-precision",
+      "group": "php.invalid-number-precision",
+      "gold": "php.runtime_error",
+      "response": "{\"diagnosis_id\": \"php.runtime_error\", \"cause\": \"The input arguments are no longer less than or equal to.\", \"solution\": \"Validate the configured range before calling the function. Ensure that the minimum is less than or equal to the maximum.\", \"needs_context\": false}",
+      "seconds": 0.337456832989119,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "php.runtime_error",
+        "cause": "The input arguments are no longer less than or equal to.",
+        "solution": "Validate the configured range before calling the function. Ensure that the minimum is less than or equal to the maximum.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "php.generator-rewind",
+      "group": "php.generator-rewind",
+      "gold": "php.runtime_error",
+      "response": "{\"diagnosis_id\": \"php.runtime_error\", \"cause\": \"The generator is still open after initialization.\", \"solution\": \"Close the original generator before reusing it. Use a fresh generator from the original factory if updates are permitted.\", \"needs_context\": false}",
+      "seconds": 0.3194820829667151,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "php.runtime_error",
+        "cause": "The generator is still open after initialization.",
+        "solution": "Close the original generator before reusing it. Use a fresh generator from the original factory if updates are permitted.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "php.memory-long-worker",
+      "group": "php.memory-long-worker",
+      "gold": "php.memory",
+      "response": "{\"diagnosis_id\": \"php.memory\", \"cause\": \"The worker has reached its limit on retained object counts and is retaining multiple tasks. This can lead to memory pressure.\", \"solution\": \"Use a streaming database or persistent storage if the application supports it. Keep one task per worker and release references after writing each result. Measure peak memory with representative input.\", \"needs_context\": false}",
+      "seconds": 0.4568830420030281,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "php.memory",
+        "cause": "The worker has reached its limit on retained object counts and is retaining multiple tasks. This can lead to memory pressure.",
+        "solution": "Use a streaming database or persistent storage if the application supports it. Keep one task per worker and release references after writing each result. Measure peak memory with representative input.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "php.path-restriction",
+      "group": "php.path-restriction",
+      "gold": "php.configuration",
+      "response": "{\"diagnosis_id\": \"php.file_io\", \"cause\": \"The process lacks permission to read the intended file.\", \"solution\": \"Check the effective process user and ownership. Grant only the required access to the intended location.\", \"needs_context\": false}",
+      "seconds": 0.31810224999208003,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": false,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "php.file_io",
+        "cause": "The process lacks permission to read the intended file.",
+        "solution": "Check the effective process user and ownership. Grant only the required access to the intended location.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "php.no-such-configuration-one-word",
+      "group": "php.no-such-configuration-one-word",
+      "gold": "php.insufficient_context",
+      "response": "{\"diagnosis_id\": \"php.configuration\", \"cause\": \"The application rejected launching the current configuration.\", \"solution\": \"Ask for the original application version and relevant configuration files. Keep private keys and credentials redacted.\", \"needs_context\": false}",
+      "seconds": 0.30200899997726083,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "php.configuration",
+        "cause": "The application rejected launching the current configuration.",
+        "solution": "Ask for the original application version and relevant configuration files. Keep private keys and credentials redacted.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "php.composer-validate-success",
+      "group": "php.composer-validate-success",
+      "gold": "php.no_error",
+      "response": "{\"diagnosis_id\": \"php.extension\", \"cause\": \"The PHP interpreter running Composer does not have ext-mbstring available.\", \"solution\": \"Inspect php -m and php --ini for the same binary, then enable a supported mbstring extension and rerun the platform check. No php extension is missing.\", \"needs_context\": false}",
+      "seconds": 0.4125057910569012,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": false,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "php.extension",
+        "cause": "The PHP interpreter running Composer does not have ext-mbstring available.",
+        "solution": "Inspect php -m and php --ini for the same binary, then enable a supported mbstring extension and rerun the platform check. No php extension is missing.",
+        "needs_context": false
+      }
+    }
+  ]
+}

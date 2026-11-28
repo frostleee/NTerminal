@@ -1,0 +1,45 @@
+{
+  "repository": "mlx-community/Qwen2.5-Coder-0.5B-Instruct-4bit",
+  "revision": "6b16732e5af5cd9bd600186ad59fa618867ef7a4",
+  "upstream": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+  "license": "Apache-2.0",
+  "local_directory": ".llm-artifacts/base",
+  "files": {
+    "model.safetensors": {
+      "sha256": "162e6341bc937d1880cc7f76fbb80831f4fb30684345c59a7b055a5c716d25bd",
+      "bytes": 278064920
+    },
+    "added_tokens.json": {
+      "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+      "bytes": 605
+    },
+    "tokenizer_config.json": {
+      "sha256": "7e88129d9769a0b14b1587a7d5e829fe93ac0e1511636471fdfc0811951418e6",
+      "bytes": 7306
+    },
+    "special_tokens_map.json": {
+      "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+      "bytes": 613
+    },
+    "config.json": {
+      "sha256": "3542f21e28bfe8422fe98249af39a5b7770fa41ca7d60cda1b72906c2c53b998",
+      "bytes": 863
+    },
+    "tokenizer.json": {
+      "sha256": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+      "bytes": 7031673
+    },
+    "README.md": {
+      "sha256": "edf947c2f10021f57b7382a69ab9f844cd174a6e2a13c31b4658933f54172c94",
+      "bytes": 1137
+    },
+    "vocab.json": {
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "bytes": 2776833
+    },
+    "model.safetensors.index.json": {
+      "sha256": "54001cb4c11197119c206dde28e7be08e5872aab6c6d271aed339ec77e84f870",
+      "bytes": 44209
+    }
+  }
+}

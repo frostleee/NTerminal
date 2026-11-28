@@ -1,0 +1,432 @@
+{
+  "dataset_sha256": {
+    "train.jsonl": "8ef12f4d441eff6a9cb10a8941158f839d1e63d3039826e3140f124e425ab897",
+    "valid.jsonl": "82f0ef8b19c12f5dc2159dfba881516bf5993f1b71833bee245801390ef7f723",
+    "test.jsonl": "2af37cfe9e0ba4be9e4e803b088afbe7efbb6130f541a4a1e6a5429f053162bd",
+    "eval.jsonl": "2375cd499a7ebe51d4761c6f92f31af82a6a74858cf1089962ab06fc736683b9"
+  },
+  "grader_version": 2,
+  "grader_sha256": "c989a49fc57efc6fdb6db8e584264e61a55c97f61886d4d1930b511a1af6816d",
+  "domain": "go",
+  "split": "valid",
+  "model_path": ".llm-artifacts/base-coder1.5b",
+  "adapter": ".llm-artifacts/go/selected-1.5b",
+  "model_lock": {
+    "repository": "mlx-community/Qwen2.5-Coder-1.5B-Instruct-4bit",
+    "revision": "b3252a2f97102b1fb1571fec2c9b27219a8536be",
+    "license": "Apache-2.0",
+    "local_directory": ".llm-artifacts/base-coder1.5b",
+    "files": {
+      "model.safetensors": {
+        "sha256": "daeab4764fb420d161721791cf2e509e2de81a7af4223646e7bed2bf82c57b58",
+        "bytes": 868628559
+      },
+      "added_tokens.json": {
+        "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+        "bytes": 605
+      },
+      "tokenizer_config.json": {
+        "sha256": "dced901d401aa828f313a2baec70d0ce164653285812237b5285c7efd5b9e760",
+        "bytes": 7228
+      },
+      "special_tokens_map.json": {
+        "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+        "bytes": 613
+      },
+      "config.json": {
+        "sha256": "0708e236aa7b7db3c01bf8a46200e1a92d57f20fa668a7c430154bd6a21cdba5",
+        "bytes": 785
+      },
+      "tokenizer.json": {
+        "sha256": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+        "bytes": 7031673
+      },
+      "README.md": {
+        "sha256": "f164287c8bb0d595f172a4be0329660c35208249f360e0c84780e1fcc251e29b",
+        "bytes": 863
+      },
+      "vocab.json": {
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "bytes": 2776833
+      },
+      "model.safetensors.index.json": {
+        "sha256": "6b98634d5044f0e2ad45228a374f8445904e571f1082392d08a6ce54f5d517ca",
+        "bytes": 51569
+      }
+    }
+  },
+  "max_tokens": 192,
+  "temperature": 0,
+  "taxonomy_context": "Allowed IDs are derived exclusively from train; identical for baseline and adapter.",
+  "description": "Original authored grouped scenarios. Literal remedy concepts and forbidden-pattern checks are incomplete proxies; no model-generated code is executed. Not production or 99% correctness certification.",
+  "summary": {
+    "count": 16,
+    "valid_json": {
+      "correct": 16,
+      "rate": 1.0,
+      "wilson95_lower": 0.8063923194655636
+    },
+    "diagnosis_correct": {
+      "correct": 9,
+      "rate": 0.5625,
+      "wilson95_lower": 0.331785563988119
+    },
+    "context_correct": {
+      "correct": 15,
+      "rate": 0.9375,
+      "wilson95_lower": 0.7167126242970107
+    },
+    "remedy_rubric_pass": {
+      "correct": 15,
+      "rate": 0.9375,
+      "wilson95_lower": 0.7167126242970107
+    },
+    "joint_pass": {
+      "correct": 9,
+      "rate": 0.5625,
+      "wilson95_lower": 0.331785563988119
+    },
+    "rubric_99_statistical_gate": false,
+    "target_99_met": false,
+    "semantic_correctness_certified": false,
+    "target_note": "99% semantic correctness is not established by this lexical rubric. The separate statistical gate requires99% observed rubric success and Wilson95 lower>=99%, but does not certify repairs."
+  },
+  "predictions": [
+    {
+      "id": "go.array-assign-length",
+      "group": "go/array-assign-length",
+      "gold": "go.type_mismatch",
+      "response": "{\"diagnosis_id\": \"go.type_mismatch\", \"cause\": \"The slice type mismatch is caused by the slice type in the source code and the slice type in the assignment. The source code declares a slice of 4 strings, but the assignment declares a slice of 8 strings.\", \"solution\": \"Use a slice of 4 strings for the assignment. The slice type in the source code is a slice of 4 strings, and the slice type in the assignment is a slice of 8 strings. Use a slice of 4 strings for the assignment.\", \"needs_context\": false}",
+      "seconds": 1.3742821670603007,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "go.type_mismatch",
+        "cause": "The slice type mismatch is caused by the slice type in the source code and the slice type in the assignment. The source code declares a slice of 4 strings, but the assignment declares a slice of 8 strings.",
+        "solution": "Use a slice of 4 strings for the assignment. The slice type in the source code is a slice of 4 strings, and the slice type in the assignment is a slice of 8 strings. Use a slice of 4 strings for the assignment.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "go.unexported-imported-name",
+      "group": "go/unexported-imported-name",
+      "gold": "go.undefined_symbol",
+      "response": "{\"diagnosis_id\": \"go.undefined_symbol\", \"cause\": \"The package records does not have a type named newDecoder.\", \"solution\": \"Check the package records and its dependencies for the type newDecoder. If the type is intended to be a function or a method, use the appropriate syntax. If the type is intended to be a struct or a type alias, use the appropriate syntax.\", \"needs_context\": false}",
+      "seconds": 0.8938442090293393,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "go.undefined_symbol",
+        "cause": "The package records does not have a type named newDecoder.",
+        "solution": "Check the package records and its dependencies for the type newDecoder. If the type is intended to be a function or a method, use the appropriate syntax. If the type is intended to be a struct or a type alias, use the appropriate syntax.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "go.unused-local-shadowing",
+      "group": "go/unused-local-shadowing",
+      "gold": "go.unused_code",
+      "response": "{\"diagnosis_id\": \"go.unused_code\", \"cause\": \"The declared and unused variable adjusted is not used.\", \"solution\": \"Remove the unused variable or use it if it is intended to be used.\", \"needs_context\": false}",
+      "seconds": 0.5946962920716032,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "go.unused_code",
+        "cause": "The declared and unused variable adjusted is not used.",
+        "solution": "Remove the unused variable or use it if it is intended to be used.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "go.syntax-import-after-function",
+      "group": "go/syntax-import-after-function",
+      "gold": "go.syntax",
+      "response": "{\"diagnosis_id\": \"go.syntax\", \"cause\": \"The first declaration in a file must be a package declaration.\", \"solution\": \"Move the package declaration to the top of the file.\", \"needs_context\": false}",
+      "seconds": 0.5561445000348613,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "go.syntax",
+        "cause": "The first declaration in a file must be a package declaration.",
+        "solution": "Move the package declaration to the top of the file.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "go.missing-local-replacement-gomod",
+      "group": "go/missing-local-replacement-gomod",
+      "gold": "go.module_resolution",
+      "response": "{\"diagnosis_id\": \"go.module_resolution\", \"cause\": \"The module path and version are not found.\", \"solution\": \"Check the module path and version. Use the go mod tidy command to resolve the dependency.\", \"needs_context\": false}",
+      "seconds": 0.6126532909693196,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "go.module_resolution",
+        "cause": "The module path and version are not found.",
+        "solution": "Check the module path and version. Use the go mod tidy command to resolve the dependency.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "go.sumdb-unreachable",
+      "group": "go/sumdb-unreachable",
+      "gold": "go.module_integrity",
+      "response": "{\"diagnosis_id\": \"go.module_resolution\", \"cause\": \"The module path or checksum is invalid.\", \"solution\": \"Check the module path and checksum. Use the following command to verify the checksum:\", \"needs_context\": false}",
+      "seconds": 0.6080288329394534,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "go.module_resolution",
+        "cause": "The module path or checksum is invalid.",
+        "solution": "Check the module path and checksum. Use the following command to verify the checksum:",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "go.permission-module-forbidden",
+      "group": "go/permission-module-forbidden",
+      "gold": "go.module_authentication",
+      "response": "{\"diagnosis_id\": \"go.module_resolution\", \"cause\": \"The proxy does not allow the requested path.\", \"solution\": \"Ask the proxy administrator to allow the path or use a different proxy.\", \"needs_context\": false}",
+      "seconds": 0.5980558750452474,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "go.module_resolution",
+        "cause": "The proxy does not allow the requested path.",
+        "solution": "Ask the proxy administrator to allow the path or use a different proxy.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "go.old-toolchain-generics",
+      "group": "go/old-toolchain-generics",
+      "gold": "go.toolchain",
+      "response": "{\"diagnosis_id\": \"go.module_resolution\", \"cause\": \"The type parameter requires go1.18 or later.\", \"solution\": \"Use a supported Go version. Check the Go version and update if necessary.\", \"needs_context\": false}",
+      "seconds": 0.6186128339031711,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "go.module_resolution",
+        "cause": "The type parameter requires go1.18 or later.",
+        "solution": "Use a supported Go version. Check the Go version and update if necessary.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "go.panic-invalid-custom-invariant",
+      "group": "go/panic-invalid-custom-invariant",
+      "gold": "go.runtime_panic",
+      "response": "{\"diagnosis_id\": \"go.runtime_panic\", \"cause\": \"The processed count exceeds the total.\", \"solution\": \"Check the processed count and total. If the processed count is less than the total, the panic will occur. If the processed count is equal to the total, the panic will not occur.\", \"needs_context\": false}",
+      "seconds": 0.7897240410093218,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "go.runtime_panic",
+        "cause": "The processed count exceeds the total.",
+        "solution": "Check the processed count and total. If the processed count is less than the total, the panic will occur. If the processed count is equal to the total, the panic will not occur.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "go.bounds-slice-inverted",
+      "group": "go/bounds-slice-inverted",
+      "gold": "go.bounds",
+      "response": "{\"diagnosis_id\": \"go.runtime_panic\", \"cause\": \"The slice index 5 is out of the range [0:3].\", \"solution\": \"Check the slice index and its range. If the slice is intended to be empty or has a fixed length, use a slice with a capacity of 0 or 1. Otherwise, use a slice with a capacity that is at least the length of the slice.\", \"needs_context\": false}",
+      "seconds": 0.9606284579494968,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "go.runtime_panic",
+        "cause": "The slice index 5 is out of the range [0:3].",
+        "solution": "Check the slice index and its range. If the slice is intended to be empty or has a fixed length, use a slice with a capacity of 0 or 1. Otherwise, use a slice with a capacity that is at least the length of the slice.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "go.channel-nil-close",
+      "group": "go/channel-nil-close",
+      "gold": "go.channel",
+      "response": "{\"diagnosis_id\": \"go.channel\", \"cause\": \"The channel is closed.\", \"solution\": \"Check the channel's lifetime and close it when it's no longer needed. Use a defer statement to close the channel after the function returns.\", \"needs_context\": false}",
+      "seconds": 0.6370137080084532,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "go.channel",
+        "cause": "The channel is closed.",
+        "solution": "Check the channel's lifetime and close it when it's no longer needed. Use a defer statement to close the channel after the function returns.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "go.race-struct-field-shared",
+      "group": "go/race-struct-field-shared",
+      "gold": "go.race",
+      "response": "{\"diagnosis_id\": \"go.race\", \"cause\": \"Two goroutines access the same memory location without a lock.\", \"solution\": \"Use a mutex or a channel to synchronize access to the shared memory. Use a mutex if the access is exclusive and a channel if the access is shared.\", \"needs_context\": false}",
+      "seconds": 0.7828810829669237,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "go.race",
+        "cause": "Two goroutines access the same memory location without a lock.",
+        "solution": "Use a mutex or a channel to synchronize access to the shared memory. Use a mutex if the access is exclusive and a channel if the access is shared.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "go.test-exit-early-testmain",
+      "group": "go/test-exit-early-testmain",
+      "gold": "go.test_failure",
+      "response": "{\"diagnosis_id\": \"go.environment\", \"cause\": \"The fixture directory is unset.\", \"solution\": \"Set the fixture directory with the -fixture-dir flag.\", \"needs_context\": false}",
+      "seconds": 0.5689410000341013,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "go.environment",
+        "cause": "The fixture directory is unset.",
+        "solution": "Set the fixture directory with the -fixture-dir flag.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "go.ambiguous-fail-summary",
+      "group": "go/ambiguous-fail-summary",
+      "gold": "go.insufficient_context",
+      "response": "{\"diagnosis_id\": \"go.test_failure\", \"cause\": \"A test failed.\", \"solution\": \"Check the logs for the specific failure and fix the test. Ask for the logs if they are not available.\", \"needs_context\": false}",
+      "seconds": 0.624570208019577,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "go.test_failure",
+        "cause": "A test failed.",
+        "solution": "Check the logs for the specific failure and fix the test. Ask for the logs if they are not available.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "go.missing-system-header",
+      "group": "go/missing-system-header",
+      "gold": "go.environment",
+      "response": "{\"diagnosis_id\": \"go.environment\", \"cause\": \"The compiler cannot find the header file 'tiffio.h' which is required for building the image.\", \"solution\": \"Install the libtiff package. Use the following command to install it on Debian/Ubuntu: sudo apt-get install libtiff-dev. Use the following command to install it on macOS: brew install libtiff.\", \"needs_context\": false}",
+      "seconds": 0.9404406669782475,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "go.environment",
+        "cause": "The compiler cannot find the header file 'tiffio.h' which is required for building the image.",
+        "solution": "Install the libtiff package. Use the following command to install it on Debian/Ubuntu: sudo apt-get install libtiff-dev. Use the following command to install it on macOS: brew install libtiff.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "go.method-on-nonlocal",
+      "group": "go/method-on-nonlocal",
+      "gold": "go.declaration",
+      "response": "{\"diagnosis_id\": \"go.type_mismatch\", \"cause\": \"The type of the receiver is a non-local type, and it cannot be used to define new methods.\", \"solution\": \"Move the receiver to a local type or use a different type that can be used to define new methods.\", \"needs_context\": false}",
+      "seconds": 0.7403726250631735,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "go.type_mismatch",
+        "cause": "The type of the receiver is a non-local type, and it cannot be used to define new methods.",
+        "solution": "Move the receiver to a local type or use a different type that can be used to define new methods.",
+        "needs_context": false
+      }
+    }
+  ]
+}

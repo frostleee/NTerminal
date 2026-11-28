@@ -54,7 +54,7 @@ private enum CLIError:Error,LocalizedError {
         guard let color=ColorMode(rawValue:colorText) else { throw CLIError.usage("--color must be auto, always, or never.") }
         switch command {
         case "help", "--help", "-h": print(help); return 0
-        case "--version", "version": print("Neural 0.1.0 · Terminal.app companion · Core ML"); return 0
+        case "--version", "version": print("Neural 0.2.0 · Terminal.app companion · Core ML"); return 0
         case "shell":
             guard env["NT_SESSION"]==nil else { throw ShellSessionError.nestedSession }
             guard isatty(STDIN_FILENO)==1 && isatty(STDOUT_FILENO)==1 else { throw ShellSessionError.requiresTTY }

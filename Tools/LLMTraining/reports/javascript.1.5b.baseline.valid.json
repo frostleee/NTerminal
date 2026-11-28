@@ -1,0 +1,336 @@
+{
+  "dataset_sha256": {
+    "train.jsonl": "959271209a02dcbc4c0ad66ee0b3dfdce3633fc1c46080e769b57f0c979e0ebe",
+    "valid.jsonl": "65007adea0412e5682f3b4024e387bc14d319f0b108517b9b091c4931795d90e",
+    "test.jsonl": "a3e125f8640dfdc85b8a25279b3dafd766134262c949d134733e6125ea09e3f4",
+    "eval.jsonl": "27ede1a6ec32e32554b0c1aa16b71db543b07ffe8a72fca30234a098a80a1618"
+  },
+  "grader_version": 2,
+  "grader_sha256": "c989a49fc57efc6fdb6db8e584264e61a55c97f61886d4d1930b511a1af6816d",
+  "domain": "javascript",
+  "split": "valid",
+  "model_path": ".llm-artifacts/base-coder1.5b",
+  "adapter": null,
+  "model_lock": {
+    "repository": "mlx-community/Qwen2.5-Coder-1.5B-Instruct-4bit",
+    "revision": "b3252a2f97102b1fb1571fec2c9b27219a8536be",
+    "license": "Apache-2.0",
+    "local_directory": ".llm-artifacts/base-coder1.5b",
+    "files": {
+      "model.safetensors": {
+        "sha256": "daeab4764fb420d161721791cf2e509e2de81a7af4223646e7bed2bf82c57b58",
+        "bytes": 868628559
+      },
+      "added_tokens.json": {
+        "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+        "bytes": 605
+      },
+      "tokenizer_config.json": {
+        "sha256": "dced901d401aa828f313a2baec70d0ce164653285812237b5285c7efd5b9e760",
+        "bytes": 7228
+      },
+      "special_tokens_map.json": {
+        "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+        "bytes": 613
+      },
+      "config.json": {
+        "sha256": "0708e236aa7b7db3c01bf8a46200e1a92d57f20fa668a7c430154bd6a21cdba5",
+        "bytes": 785
+      },
+      "tokenizer.json": {
+        "sha256": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+        "bytes": 7031673
+      },
+      "README.md": {
+        "sha256": "f164287c8bb0d595f172a4be0329660c35208249f360e0c84780e1fcc251e29b",
+        "bytes": 863
+      },
+      "vocab.json": {
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "bytes": 2776833
+      },
+      "model.safetensors.index.json": {
+        "sha256": "6b98634d5044f0e2ad45228a374f8445904e571f1082392d08a6ce54f5d517ca",
+        "bytes": 51569
+      }
+    }
+  },
+  "max_tokens": 192,
+  "temperature": 0,
+  "taxonomy_context": "Allowed IDs are derived exclusively from train; identical for baseline and adapter.",
+  "description": "Original authored grouped scenarios. Literal remedy concepts and forbidden-pattern checks are incomplete proxies; no model-generated code is executed. Not production or 99% correctness certification.",
+  "summary": {
+    "count": 15,
+    "valid_json": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "diagnosis_correct": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "context_correct": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "remedy_rubric_pass": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "joint_pass": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "rubric_99_statistical_gate": false,
+    "target_99_met": false,
+    "semantic_correctness_certified": false,
+    "target_note": "99% semantic correctness is not established by this lexical rubric. The separate statistical gate requires99% observed rubric success and Wilson95 lower>=99%, but does not certify repairs."
+  },
+  "predictions": [
+    {
+      "id": "javascript.incomplete-template-hole",
+      "group": "javascript.incomplete-template-hole",
+      "gold": "javascript.syntax_delimiter",
+      "response": "```json\n{\n  \"diagnosis_id\": \"javascript.syntax_await\",\n  \"cause\": \"The template expression is missing a closing brace `}`.\",\n  \"solution\": \"Add a closing brace `}` to the template expression.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7131163750309497,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "javascript.spaced-optional-chain",
+      "group": "javascript.spaced-optional-chain",
+      "gold": "javascript.syntax_operator",
+      "response": "```json\n{\n  \"diagnosis_id\": \"javascript.syntax_delimiter\",\n  \"cause\": \"The dot '.' is used as a syntax delimiter in JavaScript, but it is not allowed in this context.\",\n  \"solution\": \"Replace the dot with a space or another valid syntax delimiter.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.6370622080285102,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "javascript.strict-reserved-binding",
+      "group": "javascript.strict-reserved-binding",
+      "gold": "javascript.syntax_declaration",
+      "response": "```json\n{\n  \"diagnosis_id\": \"javascript.syntax_await\",\n  \"cause\": \"The `await` keyword is not allowed in strict mode.\",\n  \"solution\": \"Remove the `use strict` directive or replace `await` with `Promise.resolve()`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.6794307910604402,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "javascript.await-in-class-field",
+      "group": "javascript.await-in-class-field",
+      "gold": "javascript.syntax_await",
+      "response": "```json\n{\n  \"diagnosis_id\": \"javascript.syntax_await\",\n  \"cause\": \"The `await` keyword is not allowed outside of an async function.\",\n  \"solution\": \"Move the `await` keyword inside an async function.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.5952740829670802,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "javascript.caller-local-is-invisible",
+      "group": "javascript.caller-local-is-invisible",
+      "gold": "javascript.reference_scope",
+      "response": "```json\n{\n  \"diagnosis_id\": \"javascript.non_callable\",\n  \"cause\": \"The function `print` is not callable because it is not defined in the global scope.\",\n  \"solution\": \"Define the `print` function before calling it. Add the following line at the beginning of your script:\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.6786058750003576,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "javascript.switch-uninitialized-case",
+      "group": "javascript.switch-uninitialized-case",
+      "gold": "javascript.temporal_dead_zone",
+      "response": "```json\n{\n  \"diagnosis_id\": \"javascript.nullish_access\",\n  \"cause\": \"The variable 'cache' is accessed before it is initialized in the switch statement.\",\n  \"solution\": \"Initialize 'cache' before the switch statement.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.6032972090179101,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "javascript.missing-nested-record",
+      "group": "javascript.missing-nested-record",
+      "gold": "javascript.nullish_access",
+      "response": "```json\n{\n  \"diagnosis_id\": \"javascript.nullish_access\",\n  \"cause\": \"The `address` property of the `user` object is `null`, and attempting to access the `city` property on a `null` value results in a `TypeError`.\",\n  \"solution\": \"Check if the `address` property is `null` before accessing its `city` property. If it is `null`, handle the case appropriately, such as setting a default value or logging an error message.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 1.0074200000381097,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "javascript.callback-passed-return-value",
+      "group": "javascript.callback-passed-return-value",
+      "gold": "javascript.non_callable",
+      "response": "```json\n{\n  \"diagnosis_id\": \"javascript.non_callable\",\n  \"cause\": \"The function `done` is not defined or is not a function.\",\n  \"solution\": \"Ensure that the `done` function is defined and passed to the `publish` function correctly.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.6475455419858918,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "javascript.array-has-membership",
+      "group": "javascript.array-has-membership",
+      "gold": "javascript.collection_method",
+      "response": "```json\n{\n  \"diagnosis_id\": \"javascript.non_callable\",\n  \"cause\": \"The `has` method is not a function on the `pending` array.\",\n  \"solution\": \"The `has` method is used to check if an element exists in an array. It should be called on the array itself, not on the array's prototype. The correct usage is `pending.has(6);`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.8340114589082077,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "javascript.then-missing-return",
+      "group": "javascript.then-missing-return",
+      "gold": "javascript.async_flow",
+      "response": "```json\n{\n  \"diagnosis_id\": \"javascript.async_flow\",\n  \"cause\": \"The `loadOrder()` function is not awaited, which means the `quote(order)` function will not be executed until after the `loadOrder()` promise resolves. This can lead to undefined values being logged to the console.\",\n  \"solution\": \"Add `await` before `loadOrder()` in the `then` block to ensure the `quote(order)` function is executed after the `loadOrder()` promise resolves.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.9700007500359789,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "javascript.json-object-already-decoded",
+      "group": "javascript.json-object-already-decoded",
+      "gold": "javascript.json_parse",
+      "response": "```json\n{\n  \"diagnosis_id\": \"javascript.json_parse\",\n  \"cause\": \"The JSON.parse function expects a valid JSON string, but the input is not a valid JSON string.\",\n  \"solution\": \"Ensure that the input string is a valid JSON string. If the input is a JavaScript object, convert it to a JSON string using JSON.stringify before parsing.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7785456250421703,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "javascript.number-string-radix",
+      "group": "javascript.number-string-radix",
+      "gold": "javascript.numeric_range",
+      "response": "```json\n{\n  \"diagnosis_id\": \"javascript.numeric_range\",\n  \"cause\": \"The `toString(64)` method is used to convert a number to a string in base 64. However, the radix argument must be between 2 and 36, but 64 is not within this range.\",\n  \"solution\": \"Change the radix argument to a value between 2 and 36. For example, `toString(16)` will convert the number to a hexadecimal string.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 1.043303707963787,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "javascript.deep-acyclic-recursion",
+      "group": "javascript.deep-acyclic-recursion",
+      "gold": "javascript.recursion",
+      "response": "```json\n{\n  \"diagnosis_id\": \"javascript.recursion\",\n  \"cause\": \"The function `walk` calls itself recursively without a base case, leading to a maximum call stack size exceeded error.\",\n  \"solution\": \"Add a base case to the `walk` function to prevent infinite recursion. For example, you can add a condition to check if the current node is the same as the target node.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.8509137920336798,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "javascript.node-location-read",
+      "group": "javascript.node-location-read",
+      "gold": "javascript.browser_global",
+      "response": "```json\n{\n  \"diagnosis_id\": \"javascript.non_callable\",\n  \"cause\": \"The `location` object is not defined in the global scope, which is required for accessing `location.href`.\",\n  \"solution\": \"To resolve this issue, you need to ensure that the `location` object is available in the global scope. This can be done by wrapping the code that accesses `location.href` in a function that is executed after the DOM is fully loaded. For example:\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.9685744160087779,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "javascript.error-type-from-summary",
+      "group": "javascript.error-type-from-summary",
+      "gold": "javascript.insufficient_context",
+      "response": "```json\n{\n  \"diagnosis_id\": \"javascript.non_callable\",\n  \"cause\": \"The CI annotation `syntax check failed` indicates that the syntax of the code is incorrect. No line, column, filename, or parser output was saved, which means the code did not pass the syntax check.\",\n  \"solution\": \"Check the syntax of the code by running the following command in the terminal:\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.8052113750018179,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    }
+  ]
+}

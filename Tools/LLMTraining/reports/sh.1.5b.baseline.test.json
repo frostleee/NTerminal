@@ -1,0 +1,664 @@
+{
+  "dataset_sha256": {
+    "train.jsonl": "38d89044602ba8f50592b4b992c8465a567fe0d9421e4f90d57ed671f77dbf00",
+    "valid.jsonl": "d743dd3ac9668c8239c15aa3a7477482e53b033d7b0001c2afc4191ee26680b9",
+    "test.jsonl": "15376e41fe4bf9f5bb8f5aa1868523029ff7e644ab56d919a1191987ffc5104b",
+    "eval.jsonl": "480dfe1fd1e83f957138606be91d88e6fe290b8c0dddb93b7f7b878da00329ab"
+  },
+  "grader_version": 2,
+  "grader_sha256": "c989a49fc57efc6fdb6db8e584264e61a55c97f61886d4d1930b511a1af6816d",
+  "domain": "sh",
+  "split": "test",
+  "model_path": ".llm-artifacts/base-coder1.5b",
+  "adapter": null,
+  "model_lock": {
+    "repository": "mlx-community/Qwen2.5-Coder-1.5B-Instruct-4bit",
+    "revision": "b3252a2f97102b1fb1571fec2c9b27219a8536be",
+    "license": "Apache-2.0",
+    "local_directory": ".llm-artifacts/base-coder1.5b",
+    "files": {
+      "model.safetensors": {
+        "sha256": "daeab4764fb420d161721791cf2e509e2de81a7af4223646e7bed2bf82c57b58",
+        "bytes": 868628559
+      },
+      "added_tokens.json": {
+        "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+        "bytes": 605
+      },
+      "tokenizer_config.json": {
+        "sha256": "dced901d401aa828f313a2baec70d0ce164653285812237b5285c7efd5b9e760",
+        "bytes": 7228
+      },
+      "special_tokens_map.json": {
+        "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+        "bytes": 613
+      },
+      "config.json": {
+        "sha256": "0708e236aa7b7db3c01bf8a46200e1a92d57f20fa668a7c430154bd6a21cdba5",
+        "bytes": 785
+      },
+      "tokenizer.json": {
+        "sha256": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+        "bytes": 7031673
+      },
+      "README.md": {
+        "sha256": "f164287c8bb0d595f172a4be0329660c35208249f360e0c84780e1fcc251e29b",
+        "bytes": 863
+      },
+      "vocab.json": {
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "bytes": 2776833
+      },
+      "model.safetensors.index.json": {
+        "sha256": "6b98634d5044f0e2ad45228a374f8445904e571f1082392d08a6ce54f5d517ca",
+        "bytes": 51569
+      }
+    }
+  },
+  "max_tokens": 192,
+  "temperature": 0,
+  "taxonomy_context": "Allowed IDs are derived exclusively from train; identical for baseline and adapter.",
+  "description": "Original authored grouped scenarios. Literal remedy concepts and forbidden-pattern checks are incomplete proxies; no model-generated code is executed. Not production or 99% correctness certification.",
+  "summary": {
+    "count": 30,
+    "valid_json": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "diagnosis_correct": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "context_correct": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "remedy_rubric_pass": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "joint_pass": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "rubric_99_statistical_gate": false,
+    "target_99_met": false,
+    "semantic_correctness_certified": false,
+    "target_note": "99% semantic correctness is not established by this lexical rubric. The separate statistical gate requires99% observed rubric success and Wilson95 lower>=99%, but does not certify repairs."
+  },
+  "predictions": [
+    {
+      "id": "sh/function-keyword-order",
+      "group": "sh/function-keyword-order",
+      "gold": "sh.compound_syntax",
+      "response": "```json\n{\n  \"diagnosis_id\": \"sh.compound_syntax\",\n  \"cause\": \"The command `dash -n banner.sh` contains a syntax error in the function definition. The function `show()` is missing a closing brace `}`.\",\n  \"solution\": \"Add the closing brace `}` to the function definition in `banner.sh`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.782102124998346,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "sh/for-list-missing-separator",
+      "group": "sh/for-list-missing-separator",
+      "gold": "sh.compound_syntax",
+      "response": "```json\n{\n  \"diagnosis_id\": \"sh.compound_syntax\",\n  \"cause\": \"The `for` loop syntax is incorrect in the given script.\",\n  \"solution\": \"The `for` loop should be written as `for row in red blue; do`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.6318191669415683,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "sh/ampersand-splits-utility-name",
+      "group": "sh/ampersand-splits-utility-name",
+      "gold": "sh.command_not_found",
+      "response": "```json\n{\n  \"diagnosis_id\": \"sh.command_not_found\",\n  \"cause\": \"The command 'stats' was not found in the system's PATH.\",\n  \"solution\": \"Ensure that the 'stats' command is installed on your system. You can install it using your package manager. For example, on Debian-based systems, you can use `sudo apt-get install stats`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.8060711249709129,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "sh/command-continues-after-cr",
+      "group": "sh/command-continues-after-cr",
+      "gold": "sh.command_not_found",
+      "response": "```json\n{\n  \"diagnosis_id\": \"sh.command_not_found\",\n  \"cause\": \"The command 'sort' is not found in the current shell environment.\",\n  \"solution\": \"Ensure that the 'sort' command is installed on your system. You can install it using your package manager. For example, on Debian-based systems, you can use `sudo apt-get install coreutils`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.8272702919784933,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "sh/unquoted-argument-forwarding",
+      "group": "sh/unquoted-argument-forwarding",
+      "gold": "sh.quote_expansion",
+      "response": "```json\n{\n  \"diagnosis_id\": \"sh.command_not_found\",\n  \"cause\": \"The command 'run_task' is not found in the current environment.\",\n  \"solution\": \"Ensure that the 'run_task' command is installed and available in the system's PATH.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.6280833340715617,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "sh/command-substitution-splits-argument",
+      "group": "sh/command-substitution-splits-argument",
+      "gold": "sh.quote_expansion",
+      "response": "```json\n{\n  \"diagnosis_id\": \"sh.command_not_found\",\n  \"cause\": \"The command 'lookup' was not found in the system's PATH.\",\n  \"solution\": \"Ensure that the 'lookup' command is installed on your system. You can install it using your package manager. For example, on Debian-based systems, you can use `sudo apt-get install lookup`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7894839999498799,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "sh/test-redirection-in-condition",
+      "group": "sh/test-redirection-in-condition",
+      "gold": "sh.test_expression",
+      "response": "```json\n{\n  \"diagnosis_id\": \"sh.command_not_found\",\n  \"cause\": \"The command 'z' was not found in the current shell environment.\",\n  \"solution\": \"Ensure that the file 'z' exists in the directory where the script is located or provide the correct path to the file.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.6972828330472112,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "sh/test-file-operand-uses-logical-not",
+      "group": "sh/test-file-operand-uses-logical-not",
+      "gold": "sh.test_expression",
+      "response": "```json\n{\n  \"diagnosis_id\": \"sh.command_not_found\",\n  \"cause\": \"The command `dash` is not found in the system's PATH.\",\n  \"solution\": \"Ensure that the `dash` command is installed on your system. You can install it using your package manager. For example, on Debian-based systems, you can use `sudo apt-get install dash`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.8292379999766126,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "sh/assignment-value-split",
+      "group": "sh/assignment-value-split",
+      "gold": "sh.assignment",
+      "response": "```json\n{\n  \"diagnosis_id\": \"sh.command_not_found\",\n  \"cause\": \"The command 'Blue' was not found in the current shell environment.\",\n  \"solution\": \"Ensure that the command 'Blue' is installed and available in the system's PATH. You can check the PATH by running `echo $PATH`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7173192090122029,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "sh/assignment-prefix-does-not-persist",
+      "group": "sh/assignment-prefix-does-not-persist",
+      "gold": "sh.assignment",
+      "response": "```json\n{\n  \"diagnosis_id\": \"sh.command_not_found\",\n  \"cause\": \"The command 'dash' is not found in the current environment.\",\n  \"solution\": \"Ensure that the 'dash' command is installed on your system. You can install it using your package manager. For example, on Debian-based systems, you can use `sudo apt-get install dash`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7961771250702441,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "sh/arithmetic-command-not-expansion",
+      "group": "sh/arithmetic-command-not-expansion",
+      "gold": "sh.unsupported_shell_feature",
+      "response": "```json\n{\n  \"diagnosis_id\": \"sh.command_not_found\",\n  \"cause\": \"The command `n++` is not found in the current shell environment.\",\n  \"solution\": \"Ensure that the `n++` command is available in your shell. If it's not, you might need to install a package that provides it, or use a different shell that supports it.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.840019499999471,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "sh/pipe-stderr-extension",
+      "group": "sh/pipe-stderr-extension",
+      "gold": "sh.unsupported_shell_feature",
+      "response": "```json\n{\n  \"diagnosis_id\": \"sh.compound_syntax\",\n  \"cause\": \"The command `tool.sh` contains a syntax error, specifically the use of `&` in a compound command without a pipe (`|`), which is not allowed.\",\n  \"solution\": \"To fix this error, you need to ensure that the `&` is used correctly in a compound command. For example, if you want to run `tool.sh` and redirect its output to `diagnostic.txt`, you should use `tool.sh |& tee diagnostic.txt` instead of `tool.sh | tee diagnostic.txt`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 1.220703041064553,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "sh/redirect-stderr-into-original-stdout",
+      "group": "sh/redirect-stderr-into-original-stdout",
+      "gold": "sh.fd_redirection",
+      "response": "```json\n{\n  \"diagnosis_id\": \"sh.command_not_found\",\n  \"cause\": \"The command 'tool' is not found in the system's PATH.\",\n  \"solution\": \"Ensure that the 'tool' command is installed and available in the system's PATH. You can install it using your package manager, for example, on Debian-based systems, use `sudo apt-get install tool`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.8912323330296203,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "sh/redirect-append-uses-pipe",
+      "group": "sh/redirect-append-uses-pipe",
+      "gold": "sh.fd_redirection",
+      "response": "```json\n{\n  \"diagnosis_id\": \"sh.compound_syntax\",\n  \"cause\": \"The command `printf '%s' ready >status.txt` is using a compound syntax that is not supported in the shell being used.\",\n  \"solution\": \"Change the command to use a single `>` for file redirection. The corrected command should be `printf '%s' ready > status.txt`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.9122071249876171,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "sh/redirect-missing-host-variable",
+      "group": "sh/redirect-missing-host-variable",
+      "gold": "sh.file_redirection",
+      "response": "```json\n{\n  \"diagnosis_id\": \"sh.command_not_found\",\n  \"cause\": \"The command 'dash' is not found in the system's PATH.\",\n  \"solution\": \"Ensure that 'dash' is installed on your system. You can install it using your package manager. For example, on Debian-based systems, you can use `sudo apt-get install dash`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.817347583011724,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "sh/redirect-broken-path-component",
+      "group": "sh/redirect-broken-path-component",
+      "gold": "sh.file_redirection",
+      "response": "```json\n{\n  \"diagnosis_id\": \"sh.file_redirection\",\n  \"cause\": \"The file `cache/results/items` is a regular file, not a directory.\",\n  \"solution\": \"Ensure that the file `cache/results/items` is a directory. If it is not, you may need to create it or adjust the redirection command.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7578231249935925,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "sh/output-read-only-file",
+      "group": "sh/output-read-only-file",
+      "gold": "sh.permission_denied",
+      "response": "```json\n{\n  \"diagnosis_id\": \"sh.permission_denied\",\n  \"cause\": \"The script is trying to create a file in the current directory, but the directory is writable but the file already exists and is owned by the current user with mode 0444.\",\n  \"solution\": \"Change the file mode to 0644 or remove the existing file.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.8085246670525521,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "sh/no-read-for-sh-script",
+      "group": "sh/no-read-for-sh-script",
+      "gold": "sh.permission_denied",
+      "response": "```json\n{\n  \"diagnosis_id\": \"sh.permission_denied\",\n  \"cause\": \"The script `tasks/welcome.sh` is owned by a different user and has a file mode of 0111, which means it is not executable. The current user does not have permission to execute it.\",\n  \"solution\": \"To fix this issue, you need to make the script executable. You can do this by running the following command in the terminal:\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 1.0030130420345813,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "sh/status-negation-hides-original",
+      "group": "sh/status-negation-hides-original",
+      "gold": "sh.exit_status",
+      "response": "```json\n{\n  \"diagnosis_id\": \"sh.command_not_found\",\n  \"cause\": \"The command 'probe' was not found in the system's PATH.\",\n  \"solution\": \"Ensure that the 'probe' command is installed and available in the system's PATH. You can install it using your package manager. For example, on Debian-based systems, you can use `sudo apt-get install probe`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.90428441693075,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "sh/shell-syntax-nonzero-status",
+      "group": "sh/shell-syntax-nonzero-status",
+      "gold": "sh.exit_status",
+      "response": "```json\n{\n  \"diagnosis_id\": \"sh.command_not_found\",\n  \"cause\": \"The command 'parsercheck' is not found in the system's PATH.\",\n  \"solution\": \"Ensure that 'parsercheck' is installed and available in the system's PATH. You can install it using your package manager. For example, on Debian-based systems, you can use `sudo apt-get install parsercheck`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.8516586660407484,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "sh/trap-multiple-commands-action",
+      "group": "sh/trap-multiple-commands-action",
+      "gold": "sh.trap",
+      "response": "```json\n{\n  \"diagnosis_id\": \"sh.command_not_found\",\n  \"cause\": \"The command 'trap' is not found in the current shell environment.\",\n  \"solution\": \"Ensure that the 'trap' command is available in your shell. You can check this by running `sh -c 'trap'` in your terminal. If it's not found, you may need to install the necessary package for your shell.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.8528826249530539,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "sh/trap-empty-versus-default",
+      "group": "sh/trap-empty-versus-default",
+      "gold": "sh.trap",
+      "response": "```json\n{\n  \"diagnosis_id\": \"sh.trap\",\n  \"cause\": \"The script contains a trap statement that does not specify a command to execute when the TERM signal is received. The script should include a command to handle the TERM signal, such as 'exit 0' or 'trap \"exit 0\" TERM'.\",\n  \"solution\": \"Add a command to handle the TERM signal in the script. For example:\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.9183005000231788,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "sh/here-closing-quote-delimiter",
+      "group": "sh/here-closing-quote-delimiter",
+      "gold": "sh.here_document",
+      "response": "```json\n{\n  \"diagnosis_id\": \"sh.compound_syntax\",\n  \"cause\": \"The command `dash -n notice.sh` contains a syntax error due to the incorrect use of the `cat <<'NOTE'` syntax. The `cat` command is followed by a here-document (`<<'NOTE'`), but the closing `NOTE` is missing. The correct syntax should be `cat <<'NOTE'` followed by the content of the here-document, and then `NOTE` again.\",\n  \"solution\": \"Add the missing `NOTE` at the end of the here-document. The corrected command should be `dash -n notice.sh <<'NOTE' cat <<'NOTE'` followed by the content of the here-document, and then `NOTE'` again. For example:\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 1.3973069170024246,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "sh/here-delimiter-case-mismatch",
+      "group": "sh/here-delimiter-case-mismatch",
+      "gold": "sh.here_document",
+      "response": "```json\n{\n  \"diagnosis_id\": \"sh.compound_syntax\",\n  \"cause\": \"The command `dash -n usage.sh` contains a syntax error due to the incorrect placement of the `fi` statement.\",\n  \"solution\": \"The `fi` statement should be placed after the `cat <<USAGE` command. The corrected command should be:\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7499162920285016,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "sh/path-relative-search-moved",
+      "group": "sh/path-relative-search-moved",
+      "gold": "sh.path_context",
+      "response": "```json\n{\n  \"diagnosis_id\": \"sh.command_not_found\",\n  \"cause\": \"The command 'annotate' is not found in the current directory's PATH.\",\n  \"solution\": \"Ensure that the 'annotate' command is installed in the bin directory of your PATH. You can install it using a package manager like 'apt-get' (for Debian-based systems) or 'yum' (for Red Hat-based systems).\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.8858916249591857,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "sh/cd-failure-uses-previous-directory",
+      "group": "sh/cd-failure-uses-previous-directory",
+      "gold": "sh.path_context",
+      "response": "```json\n{\n  \"diagnosis_id\": \"sh.command_not_found\",\n  \"cause\": \"The command 'cd' is not found in the current shell environment.\",\n  \"solution\": \"Ensure that the 'cd' command is available in your shell. You can check this by running `which cd` in your terminal. If it's not found, you may need to install the 'coreutils' package, which includes the 'cd' command.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.9070261660963297,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "sh/option-transmitted-to-wrong-shell",
+      "group": "sh/option-transmitted-to-wrong-shell",
+      "gold": "sh.invocation",
+      "response": "```json\n{\n  \"diagnosis_id\": \"sh.command_not_found\",\n  \"cause\": \"The command 'dash' is not found in the current shell environment.\",\n  \"solution\": \"Ensure that the 'dash' command is installed on your system. You can install it using your package manager. For example, on Debian-based systems, you can use `sudo apt-get install dash`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7983270839322358,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "sh/sh-stdin-positional-mode",
+      "group": "sh/sh-stdin-positional-mode",
+      "gold": "sh.invocation",
+      "response": "```json\n{\n  \"diagnosis_id\": \"sh.command_not_found\",\n  \"cause\": \"The command `sh` is not found in the current environment.\",\n  \"solution\": \"Ensure that the shell is installed and available in your system's PATH. You can install it using your package manager. For example, on Debian-based systems, you can use `sudo apt-get install bash`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7978665000991896,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "sh/sh-implementation-unspecified",
+      "group": "sh/sh-implementation-unspecified",
+      "gold": "sh.insufficient_context",
+      "response": "```json\n{\n  \"diagnosis_id\": \"sh.command_not_found\",\n  \"cause\": \"The command 'set -o pipefail' is not found in the shell.\",\n  \"solution\": \"Ensure that the shell is correctly installed and configured. You can check the shell version with 'sh --version' and verify that the 'set -o pipefail' option is supported.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7772631250554696,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "sh/status-137-without-host-evidence",
+      "group": "sh/status-137-without-host-evidence",
+      "gold": "sh.insufficient_context",
+      "response": "```json\n{\n  \"diagnosis_id\": \"sh.command_not_found\",\n  \"cause\": \"The command 'launch.sh' was not found in the current shell environment.\",\n  \"solution\": \"Ensure that the script 'launch.sh' is located in the directory from which you are running the command or provide the full path to the script.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7199406659929082,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    }
+  ]
+}

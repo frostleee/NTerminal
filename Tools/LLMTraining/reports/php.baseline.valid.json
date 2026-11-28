@@ -1,0 +1,381 @@
+{
+  "domain": "php",
+  "split": "valid",
+  "model_path": ".llm-artifacts/base",
+  "adapter": null,
+  "model_lock": {
+    "repository": "mlx-community/Qwen2.5-Coder-0.5B-Instruct-4bit",
+    "revision": "6b16732e5af5cd9bd600186ad59fa618867ef7a4",
+    "upstream": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+    "license": "Apache-2.0",
+    "local_directory": ".llm-artifacts/base",
+    "files": {
+      "model.safetensors": {
+        "sha256": "162e6341bc937d1880cc7f76fbb80831f4fb30684345c59a7b055a5c716d25bd",
+        "bytes": 278064920
+      },
+      "added_tokens.json": {
+        "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+        "bytes": 605
+      },
+      "tokenizer_config.json": {
+        "sha256": "7e88129d9769a0b14b1587a7d5e829fe93ac0e1511636471fdfc0811951418e6",
+        "bytes": 7306
+      },
+      "special_tokens_map.json": {
+        "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+        "bytes": 613
+      },
+      "config.json": {
+        "sha256": "3542f21e28bfe8422fe98249af39a5b7770fa41ca7d60cda1b72906c2c53b998",
+        "bytes": 863
+      },
+      "tokenizer.json": {
+        "sha256": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+        "bytes": 7031673
+      },
+      "README.md": {
+        "sha256": "edf947c2f10021f57b7382a69ab9f844cd174a6e2a13c31b4658933f54172c94",
+        "bytes": 1137
+      },
+      "vocab.json": {
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "bytes": 2776833
+      },
+      "model.safetensors.index.json": {
+        "sha256": "54001cb4c11197119c206dde28e7be08e5872aab6c6d271aed339ec77e84f870",
+        "bytes": 44209
+      }
+    }
+  },
+  "max_tokens": 192,
+  "temperature": 0,
+  "description": "Original authored grouped scenarios. Literal remedy concepts and forbidden-pattern checks are incomplete proxies; no model-generated code is executed. Not production or 99% correctness certification.",
+  "summary": {
+    "count": 16,
+    "valid_json": {
+      "correct": 11,
+      "rate": 0.6875,
+      "wilson95_lower": 0.44404355834740666
+    },
+    "diagnosis_correct": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "context_correct": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "remedy_rubric_pass": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "joint_pass": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "target_99_met": false,
+    "target_note": "Requires both 99% observed joint rubric success and a 95% Wilson lower bound >=99%; rubric success is not an independent proof of semantic correctness."
+  },
+  "predictions": [
+    {
+      "id": "php.union-argument",
+      "group": "php.union-argument",
+      "gold": "php.type_error",
+      "response": "{\n  \"diagnosis_id\": \"TypeError\",\n  \"cause\": \"Argument #1 ($amount) must be of type int or float, string given\",\n  \"solution\": \"Ensure that the amount provided is a valid integer or float.\",\n  \"needs_context\": true\n}",
+      "seconds": 0.7896481250645593,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "TypeError",
+        "cause": "Argument #1 ($amount) must be of type int or float, string given",
+        "solution": "Ensure that the amount provided is a valid integer or float.",
+        "needs_context": true
+      }
+    },
+    {
+      "id": "php.duplicate-named-argument",
+      "group": "php.duplicate-named-argument",
+      "gold": "php.type_error",
+      "response": "{\n  \"diagnosis_id\": \"php\",\n  \"cause\": \"The error occurs when the `retries` parameter is overwritten by a previous argument.\",\n  \"solution\": \"To resolve this issue, you need to ensure that the `retries` parameter is not overwritten by a previous argument. You can either remove the previous argument or set it to a default value.\",\n  \"needs_context\": true\n}",
+      "seconds": 0.37756512500345707,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "php",
+        "cause": "The error occurs when the `retries` parameter is overwritten by a previous argument.",
+        "solution": "To resolve this issue, you need to ensure that the `retries` parameter is not overwritten by a previous argument. You can either remove the previous argument or set it to a default value.",
+        "needs_context": true
+      }
+    },
+    {
+      "id": "php.invalid-visibility-order",
+      "group": "php.invalid-visibility-order",
+      "gold": "php.parse_error",
+      "response": "{\n  \"diagnosis_id\": \"SyntaxError\",\n  \"cause\": \"Syntax error detected in src/Entry.php on line 14.\",\n  \"solution\": \"Check the syntax of the PHP file and correct the syntax errors.\",\n  \"needs_context\": true\n}",
+      "seconds": 0.28971762501168996,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "SyntaxError",
+        "cause": "Syntax error detected in src/Entry.php on line 14.",
+        "solution": "Check the syntax of the PHP file and correct the syntax errors.",
+        "needs_context": true
+      }
+    },
+    {
+      "id": "php.unterminated-heredoc",
+      "group": "php.unterminated-heredoc",
+      "gold": "php.parse_error",
+      "response": "{\n  \"diagnosis_id\": \"SyntaxError\",\n  \"cause\": \"Syntax error detected in src/Template.php on line 47.\",\n  \"solution\": \"Check the syntax of the line 47 in src/Template.php and correct it.\",\n  \"needs_context\": true\n}",
+      "seconds": 0.2827456669183448,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "SyntaxError",
+        "cause": "Syntax error detected in src/Template.php on line 47.",
+        "solution": "Check the syntax of the line 47 in src/Template.php and correct it.",
+        "needs_context": true
+      }
+    },
+    {
+      "id": "php.trait-missing",
+      "group": "php.trait-missing",
+      "gold": "php.undefined_symbol",
+      "response": "{\n  \"diagnosis_id\": \"PHP Fatal Error\",\n  \"cause\": \"Trait 'App\\Support\\NormalizesKeys' not found in app/Model.php on line 9\",\n  \"solution\": \"Install the App\\Support\\NormalizesKeys trait by running: composer require App\\Support\\NormalizesKeys\",\n  \"needs_context\": true\n}",
+      "seconds": 0.3300959999905899,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "php.static-method-nonstatic",
+      "group": "php.static-method-nonstatic",
+      "gold": "php.type_error",
+      "response": "{\n  \"diagnosis_id\": \"PHP Fatal Error\",\n  \"cause\": \"Formatter::render() cannot be called statically\",\n  \"solution\": \"Ensure Formatter class is instantiated before calling render() method\",\n  \"needs_context\": true\n}",
+      "seconds": 0.24678349995519966,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "PHP Fatal Error",
+        "cause": "Formatter::render() cannot be called statically",
+        "solution": "Ensure Formatter class is instantiated before calling render() method",
+        "needs_context": true
+      }
+    },
+    {
+      "id": "php.autoload-stale-release",
+      "group": "php.autoload-stale-release",
+      "gold": "php.autoload",
+      "response": "```json\n{\n  \"diagnosis_id\": \"php bin/jobs.php\",\n  \"cause\": \"Failed to open stream: No such file or directory\",\n  \"solution\": \"Ensure that the `Job.php` file exists in the specified directory and is accessible by PHP.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.3025892910081893,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "php.php-extension-disabled-function",
+      "group": "php.php-extension-disabled-function",
+      "gold": "php.configuration",
+      "response": "```json\n{\n  \"diagnosis_id\": \"php\",\n  \"cause\": \"The function `proc_open()` is not defined in PHP.\",\n  \"solution\": \"Install the PHP Development Kit (PHP) or use a different PHP version that includes `proc_open()`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.2922688330290839,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "php.composer-extension-version",
+      "group": "php.composer-extension-version",
+      "gold": "php.extension",
+      "response": "{\n  \"diagnosis_id\": \"ext-imagick 3.6.0 acme/preview requires ext-imagick (^3.7) failed\",\n  \"cause\": \"The package ext-imagick is required by acme/preview, but it is not installed or locked in your project.\",\n  \"solution\": \"Install ext-imagick using Composer with the following command:\\n\\ncomposer require ext-imagick:^3.7\\n\\nThis will install the latest version of ext-imagick that is compatible with acme/preview.\",\n  \"needs_context\": true\n}",
+      "seconds": 0.5481429160572588,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "ext-imagick 3.6.0 acme/preview requires ext-imagick (^3.7) failed",
+        "cause": "The package ext-imagick is required by acme/preview, but it is not installed or locked in your project.",
+        "solution": "Install ext-imagick using Composer with the following command:\n\ncomposer require ext-imagick:^3.7\n\nThis will install the latest version of ext-imagick that is compatible with acme/preview.",
+        "needs_context": true
+      }
+    },
+    {
+      "id": "php.composer-script-callback",
+      "group": "php.composer-script-callback",
+      "gold": "php.dependency",
+      "response": "{\n  \"diagnosis_id\": \"composer-install\",\n  \"cause\": \"Error opening input file: bin/setup.php\",\n  \"solution\": \"Ensure that the file exists and is accessible from the command line.\",\n  \"needs_context\": true\n}",
+      "seconds": 0.24217545799911022,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "composer-install",
+        "cause": "Error opening input file: bin/setup.php",
+        "solution": "Ensure that the file exists and is accessible from the command line.",
+        "needs_context": true
+      }
+    },
+    {
+      "id": "php.invalid-number-precision",
+      "group": "php.invalid-number-precision",
+      "gold": "php.runtime_error",
+      "response": "{\n  \"diagnosis_id\": \"PHP Error\",\n  \"cause\": \"Argument #1 ($min) must be less than or equal to argument #2 ($max)\",\n  \"solution\": \"Ensure that the arguments passed to `random_int()` are within the valid range.\",\n  \"needs_context\": true\n}",
+      "seconds": 0.2878687500488013,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "PHP Error",
+        "cause": "Argument #1 ($min) must be less than or equal to argument #2 ($max)",
+        "solution": "Ensure that the arguments passed to `random_int()` are within the valid range.",
+        "needs_context": true
+      }
+    },
+    {
+      "id": "php.generator-rewind",
+      "group": "php.generator-rewind",
+      "gold": "php.runtime_error",
+      "response": "{\n  \"diagnosis_id\": \"PHP Generator Already Rewound\",\n  \"cause\": \"The generator has already been run.\",\n  \"solution\": \"Ensure that the generator is not being used again.\",\n  \"needs_context\": true\n}",
+      "seconds": 0.22308404103387147,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "PHP Generator Already Rewound",
+        "cause": "The generator has already been run.",
+        "solution": "Ensure that the generator is not being used again.",
+        "needs_context": true
+      }
+    },
+    {
+      "id": "php.memory-long-worker",
+      "group": "php.memory-long-worker",
+      "gold": "php.memory",
+      "response": "{\n  \"diagnosis_id\": \"PHP Fatal error\",\n  \"cause\": \"Memory limit exceeded\",\n  \"solution\": \"Increase PHP memory limit by setting an environment variable like `php.ini` or using a larger script.\",\n  \"needs_context\": true\n}",
+      "seconds": 0.2602163749979809,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "PHP Fatal error",
+        "cause": "Memory limit exceeded",
+        "solution": "Increase PHP memory limit by setting an environment variable like `php.ini` or using a larger script.",
+        "needs_context": true
+      }
+    },
+    {
+      "id": "php.path-restriction",
+      "group": "php.path-restriction",
+      "gold": "php.configuration",
+      "response": "{\n  \"diagnosis_id\": \"php tools/read.php\",\n  \"cause\": \"Permission denied\",\n  \"solution\": \"Change the directory permissions to allow PHP to read from the specified file.\",\n  \"needs_context\": true\n}",
+      "seconds": 0.24098479095846415,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "php tools/read.php",
+        "cause": "Permission denied",
+        "solution": "Change the directory permissions to allow PHP to read from the specified file.",
+        "needs_context": true
+      }
+    },
+    {
+      "id": "php.no-such-configuration-one-word",
+      "group": "php.no-such-configuration-one-word",
+      "gold": "php.insufficient_context",
+      "response": "```json\n{\n  \"diagnosis_id\": \"Configuration error\",\n  \"cause\": \"PHP configuration file is missing or corrupted.\",\n  \"solution\": \"Ensure that the PHP configuration file (usually `php.ini`) is present and correctly set up.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.26644937496166676,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "php.composer-validate-success",
+      "group": "php.composer-validate-success",
+      "gold": "php.no_error",
+      "response": "```json\n{\n  \"diagnosis_id\": \"composer\",\n  \"cause\": \"composer check-platform-reqs failed\",\n  \"solution\": \"Ensure that your PHP version is compatible with Composer's requirements. You can check the compatibility by running `composer show` and looking for the PHP version listed.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.31482233304996043,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    }
+  ]
+}

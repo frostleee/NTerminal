@@ -1,0 +1,432 @@
+{
+  "dataset_sha256": {
+    "train.jsonl": "81f0cdc4b87555a6934c1d55bf9c1e36cabd216e7a389452140e4477f8620ea4",
+    "valid.jsonl": "2de02cfd7e892a12d8f41a60e3d40b3902adf87e953706dcf399a50a73e68181",
+    "test.jsonl": "c5aeb0a50b6d07df67fe51bf10feaee1b493ac958a7be6f401a72305cbab73b3",
+    "eval.jsonl": "4a257331cb8db91e508341886e955314e426bc28fab150b6cdd2e0f5b36f0d8f"
+  },
+  "grader_version": 2,
+  "grader_sha256": "c989a49fc57efc6fdb6db8e584264e61a55c97f61886d4d1930b511a1af6816d",
+  "domain": "php",
+  "split": "valid",
+  "model_path": ".llm-artifacts/base-coder1.5b",
+  "adapter": ".llm-artifacts/php/selected-1.5b",
+  "model_lock": {
+    "repository": "mlx-community/Qwen2.5-Coder-1.5B-Instruct-4bit",
+    "revision": "b3252a2f97102b1fb1571fec2c9b27219a8536be",
+    "license": "Apache-2.0",
+    "local_directory": ".llm-artifacts/base-coder1.5b",
+    "files": {
+      "model.safetensors": {
+        "sha256": "daeab4764fb420d161721791cf2e509e2de81a7af4223646e7bed2bf82c57b58",
+        "bytes": 868628559
+      },
+      "added_tokens.json": {
+        "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+        "bytes": 605
+      },
+      "tokenizer_config.json": {
+        "sha256": "dced901d401aa828f313a2baec70d0ce164653285812237b5285c7efd5b9e760",
+        "bytes": 7228
+      },
+      "special_tokens_map.json": {
+        "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+        "bytes": 613
+      },
+      "config.json": {
+        "sha256": "0708e236aa7b7db3c01bf8a46200e1a92d57f20fa668a7c430154bd6a21cdba5",
+        "bytes": 785
+      },
+      "tokenizer.json": {
+        "sha256": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+        "bytes": 7031673
+      },
+      "README.md": {
+        "sha256": "f164287c8bb0d595f172a4be0329660c35208249f360e0c84780e1fcc251e29b",
+        "bytes": 863
+      },
+      "vocab.json": {
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "bytes": 2776833
+      },
+      "model.safetensors.index.json": {
+        "sha256": "6b98634d5044f0e2ad45228a374f8445904e571f1082392d08a6ce54f5d517ca",
+        "bytes": 51569
+      }
+    }
+  },
+  "max_tokens": 192,
+  "temperature": 0,
+  "taxonomy_context": "Allowed IDs are derived exclusively from train; identical for baseline and adapter.",
+  "description": "Original authored grouped scenarios. Literal remedy concepts and forbidden-pattern checks are incomplete proxies; no model-generated code is executed. Not production or 99% correctness certification.",
+  "summary": {
+    "count": 16,
+    "valid_json": {
+      "correct": 16,
+      "rate": 1.0,
+      "wilson95_lower": 0.8063923194655636
+    },
+    "diagnosis_correct": {
+      "correct": 7,
+      "rate": 0.4375,
+      "wilson95_lower": 0.2309865240549235
+    },
+    "context_correct": {
+      "correct": 15,
+      "rate": 0.9375,
+      "wilson95_lower": 0.7167126242970107
+    },
+    "remedy_rubric_pass": {
+      "correct": 15,
+      "rate": 0.9375,
+      "wilson95_lower": 0.7167126242970107
+    },
+    "joint_pass": {
+      "correct": 7,
+      "rate": 0.4375,
+      "wilson95_lower": 0.2309865240549235
+    },
+    "rubric_99_statistical_gate": false,
+    "target_99_met": false,
+    "semantic_correctness_certified": false,
+    "target_note": "99% semantic correctness is not established by this lexical rubric. The separate statistical gate requires99% observed rubric success and Wilson95 lower>=99%, but does not certify repairs."
+  },
+  "predictions": [
+    {
+      "id": "php.union-argument",
+      "group": "php.union-argument",
+      "gold": "php.type_error",
+      "response": "{\"diagnosis_id\": \"php.type_error\", \"cause\": \"The function formatAmount() requires an integer or float as the first argument.\", \"solution\": \"Inspect the caller and the intended input. Convert the string to a numeric type before calling formatAmount().\", \"needs_context\": false}",
+      "seconds": 1.0071395839331672,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "php.type_error",
+        "cause": "The function formatAmount() requires an integer or float as the first argument.",
+        "solution": "Inspect the caller and the intended input. Convert the string to a numeric type before calling formatAmount().",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "php.duplicate-named-argument",
+      "group": "php.duplicate-named-argument",
+      "gold": "php.type_error",
+      "response": "{\"diagnosis_id\": \"php.type_error\", \"cause\": \"The named parameter $retries overwrites the previous argument.\", \"solution\": \"Choose a different parameter name or remove the previous argument if it is not intended.\", \"needs_context\": false}",
+      "seconds": 0.5902704580221325,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "php.type_error",
+        "cause": "The named parameter $retries overwrites the previous argument.",
+        "solution": "Choose a different parameter name or remove the previous argument if it is not intended.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "php.invalid-visibility-order",
+      "group": "php.invalid-visibility-order",
+      "gold": "php.parse_error",
+      "response": "{\"diagnosis_id\": \"php.parse_error\", \"cause\": \"The parser reached the end of the file before a valid statement or declaration was found.\", \"solution\": \"Check the declaration at line 14 and the surrounding code. A missing semicolon or a missing function or class name can cause this error.\", \"needs_context\": false}",
+      "seconds": 0.7384618329815567,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "php.parse_error",
+        "cause": "The parser reached the end of the file before a valid statement or declaration was found.",
+        "solution": "Check the declaration at line 14 and the surrounding code. A missing semicolon or a missing function or class name can cause this error.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "php.unterminated-heredoc",
+      "group": "php.unterminated-heredoc",
+      "gold": "php.parse_error",
+      "response": "{\"diagnosis_id\": \"php.parse_error\", \"cause\": \"The parser reached the end of the file before a variable or heredoc end or a block open.\", \"solution\": \"Check the template file and the surrounding code for the intended block or variable. Use a block or heredoc if the intended output is multiline.\", \"needs_context\": false}",
+      "seconds": 0.8001820410136133,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "php.parse_error",
+        "cause": "The parser reached the end of the file before a variable or heredoc end or a block open.",
+        "solution": "Check the template file and the surrounding code for the intended block or variable. Use a block or heredoc if the intended output is multiline.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "php.trait-missing",
+      "group": "php.trait-missing",
+      "gold": "php.undefined_symbol",
+      "response": "{\"diagnosis_id\": \"php.autoload\", \"cause\": \"The requested trait is missing.\", \"solution\": \"Check the available traits and the namespace, then use the correct import or require statement.\", \"needs_context\": false}",
+      "seconds": 0.5578396249329671,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "php.autoload",
+        "cause": "The requested trait is missing.",
+        "solution": "Check the available traits and the namespace, then use the correct import or require statement.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "php.static-method-nonstatic",
+      "group": "php.static-method-nonstatic",
+      "gold": "php.type_error",
+      "response": "{\"diagnosis_id\": \"php.runtime_error\", \"cause\": \"Formatter::render() is a static method and cannot be called statically.\", \"solution\": \"Use the static method on the Formatter class, not on the class itself.\", \"needs_context\": false}",
+      "seconds": 0.6280282499501482,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "php.runtime_error",
+        "cause": "Formatter::render() is a static method and cannot be called statically.",
+        "solution": "Use the static method on the Formatter class, not on the class itself.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "php.autoload-stale-release",
+      "group": "php.autoload-stale-release",
+      "gold": "php.autoload",
+      "response": "{\"diagnosis_id\": \"php.file_io\", \"cause\": \"The PHP process cannot open the Job.php file.\", \"solution\": \"Check the file path and directory permissions. Use the correct file name and directory structure. Use the correct file path and directory permissions. Use the correct file name and directory structure.\", \"needs_context\": false}",
+      "seconds": 0.7665217500180006,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "php.file_io",
+        "cause": "The PHP process cannot open the Job.php file.",
+        "solution": "Check the file path and directory permissions. Use the correct file name and directory structure. Use the correct file path and directory permissions. Use the correct file name and directory structure.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "php.php-extension-disabled-function",
+      "group": "php.php-extension-disabled-function",
+      "gold": "php.configuration",
+      "response": "{\"diagnosis_id\": \"php.undefined_symbol\", \"cause\": \"The PHP interpreter cannot resolve the function name proc_open.\", \"solution\": \"Check the ini file and remove or comment out the disable_functions directive if it contains proc_open.\", \"needs_context\": false}",
+      "seconds": 0.6110878749750555,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "php.undefined_symbol",
+        "cause": "The PHP interpreter cannot resolve the function name proc_open.",
+        "solution": "Check the ini file and remove or comment out the disable_functions directive if it contains proc_open.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "php.composer-extension-version",
+      "group": "php.composer-extension-version",
+      "gold": "php.extension",
+      "response": "{\"diagnosis_id\": \"php.extension\", \"cause\": \"The platform requires imagick version ^3.7 but the installed version is 3.6.0.\", \"solution\": \"Check the installed imagick version and update it if necessary. Use the following command to check the installed version and update it if needed:\", \"needs_context\": false}",
+      "seconds": 0.780878791003488,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "php.extension",
+        "cause": "The platform requires imagick version ^3.7 but the installed version is 3.6.0.",
+        "solution": "Check the installed imagick version and update it if necessary. Use the following command to check the installed version and update it if needed:",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "php.composer-script-callback",
+      "group": "php.composer-script-callback",
+      "gold": "php.dependency",
+      "response": "{\"diagnosis_id\": \"php.file_io\", \"cause\": \"Composer could not open the setup.php file.\", \"solution\": \"Check the file path and permissions. Use the correct file name and directory. Use the correct file encoding. Use the correct file permissions.\", \"needs_context\": false}",
+      "seconds": 0.652939666993916,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "php.file_io",
+        "cause": "Composer could not open the setup.php file.",
+        "solution": "Check the file path and permissions. Use the correct file name and directory. Use the correct file encoding. Use the correct file permissions.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "php.invalid-number-precision",
+      "group": "php.invalid-number-precision",
+      "gold": "php.runtime_error",
+      "response": "{\"diagnosis_id\": \"php.type_error\", \"cause\": \"The function random_int() requires the first argument to be less than or equal to the second.\", \"solution\": \"Check the range of the arguments passed to random_int(). Use a valid range and retry.\", \"needs_context\": false}",
+      "seconds": 0.6997019579866901,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "php.type_error",
+        "cause": "The function random_int() requires the first argument to be less than or equal to the second.",
+        "solution": "Check the range of the arguments passed to random_int(). Use a valid range and retry.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "php.generator-rewind",
+      "group": "php.generator-rewind",
+      "gold": "php.runtime_error",
+      "response": "{\"diagnosis_id\": \"php.runtime_error\", \"cause\": \"The generator has already been advanced.\", \"solution\": \"Check the caller and rewind the generator if necessary.\", \"needs_context\": false}",
+      "seconds": 0.5193075001006946,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "php.runtime_error",
+        "cause": "The generator has already been advanced.",
+        "solution": "Check the caller and rewind the generator if necessary.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "php.memory-long-worker",
+      "group": "php.memory-long-worker",
+      "gold": "php.memory",
+      "response": "{\"diagnosis_id\": \"php.memory\", \"cause\": \"The PHP process runs out of memory.\", \"solution\": \"Increase the PHP memory limit. Use the ini_set() function or the php --ini option to set the memory_limit before the application starts.\", \"needs_context\": false}",
+      "seconds": 0.6843426660634577,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "php.memory",
+        "cause": "The PHP process runs out of memory.",
+        "solution": "Increase the PHP memory limit. Use the ini_set() function or the php --ini option to set the memory_limit before the application starts.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "php.path-restriction",
+      "group": "php.path-restriction",
+      "gold": "php.configuration",
+      "response": "{\"diagnosis_id\": \"php.file_io\", \"cause\": \"The open_basedir restriction prevents the application from opening files outside the configured directories.\", \"solution\": \"Check the open_basedir setting and allow the intended directory. Use the php -m open_basedir --ini to view the current setting and the php --ini open_basedir --ini to set the intended directory.\", \"needs_context\": false}",
+      "seconds": 0.8539189579896629,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "php.file_io",
+        "cause": "The open_basedir restriction prevents the application from opening files outside the configured directories.",
+        "solution": "Check the open_basedir setting and allow the intended directory. Use the php -m open_basedir --ini to view the current setting and the php --ini open_basedir --ini to set the intended directory.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "php.no-such-configuration-one-word",
+      "group": "php.no-such-configuration-one-word",
+      "gold": "php.insufficient_context",
+      "response": "{\"diagnosis_id\": \"php.configuration\", \"cause\": \"The PHP process could not be started because the ini file is missing.\", \"solution\": \"Check the ini file and the PHP process directory. Create a new ini file if one is missing.\", \"needs_context\": false}",
+      "seconds": 0.6318843750050291,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "php.configuration",
+        "cause": "The PHP process could not be started because the ini file is missing.",
+        "solution": "Check the ini file and the PHP process directory. Create a new ini file if one is missing.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "php.composer-validate-success",
+      "group": "php.composer-validate-success",
+      "gold": "php.no_error",
+      "response": "{\"diagnosis_id\": \"php.configuration\", \"cause\": \"Composer checked the platform requirements and found PHP version 8.4.3 and mbstring enabled.\", \"solution\": \"No correction is indicated by this output.\", \"needs_context\": false}",
+      "seconds": 0.578207042068243,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "php.configuration",
+        "cause": "Composer checked the platform requirements and found PHP version 8.4.3 and mbstring enabled.",
+        "solution": "No correction is indicated by this output.",
+        "needs_context": false
+      }
+    }
+  ]
+}

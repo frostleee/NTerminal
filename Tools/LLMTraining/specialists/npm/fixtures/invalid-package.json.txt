@@ -1,0 +1,4 @@
+{
+  "name": "npm-training-fixture",
+  "version": "1.0.0",
+}

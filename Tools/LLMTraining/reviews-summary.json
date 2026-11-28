@@ -1,0 +1,67 @@
+{
+  "description": "Conservative same-author, unblinded, model-assisted qualitative reading of all214adapted test answers. Not independently validated accuracy. No generated suggestions executed. Actionable advice may still have a wrong catalog ID, so this is not joint goal success.",
+  "domains": {
+    "php": {
+      "actionable": 2,
+      "partial": 15,
+      "wrong_inapplicable_or_unsafe": 15,
+      "count": 32,
+      "review": "specialists/php/MODEL_REVIEW.md",
+      "sha256": "68d2f9e4ad76cc30fff2bef657486905cce1c75a78c50904344670c76c446e73"
+    },
+    "go": {
+      "actionable": 4,
+      "partial": 9,
+      "wrong_inapplicable_or_unsafe": 19,
+      "count": 32,
+      "review": "specialists/go/MODEL_REVIEW.md",
+      "sha256": "36dc48055940b2511ab2dc0003dd741b9eb3a07f01f41dc469dd48301a4da983"
+    },
+    "bash": {
+      "actionable": 2,
+      "partial": 5,
+      "wrong_inapplicable_or_unsafe": 23,
+      "count": 30,
+      "review": "specialists/bash/MODEL_REVIEW.md",
+      "sha256": "056e30d508730b02011b0a25d2d0ad3e5c147166a3dc5006be3148b8e091e62c"
+    },
+    "sh": {
+      "actionable": 0,
+      "partial": 3,
+      "wrong_inapplicable_or_unsafe": 27,
+      "count": 30,
+      "review": "specialists/sh/MODEL_REVIEW.md",
+      "sha256": "38a3734678e35b3212b28598004ff78bf0bccb2533dcbc0b7dcf47460b6074ea"
+    },
+    "npm": {
+      "actionable": 2,
+      "partial": 15,
+      "wrong_inapplicable_or_unsafe": 13,
+      "count": 30,
+      "review": "specialists/npm/MODEL_REVIEW.md",
+      "sha256": "c37ec79f97682dc6e33b327bb73ec48801ce1070d2d649cb801e493698502a8f"
+    },
+    "node": {
+      "actionable": 4,
+      "partial": 7,
+      "wrong_inapplicable_or_unsafe": 19,
+      "count": 30,
+      "review": "specialists/node/MODEL_REVIEW.md",
+      "sha256": "5880b08f9997884781e4e8dc7d618f58c266ffe29eb7a129b0cf77a220328475"
+    },
+    "javascript": {
+      "actionable": 2,
+      "partial": 10,
+      "wrong_inapplicable_or_unsafe": 18,
+      "count": 30,
+      "review": "specialists/javascript/MODEL_REVIEW.md",
+      "sha256": "518dd5fd747b236d089903ae06467549d5397672d3b65754a196e5fa06e1aaa8"
+    }
+  },
+  "totals": {
+    "actionable": 16,
+    "partial": 64,
+    "wrong_inapplicable_or_unsafe": 134,
+    "count": 214
+  }
+}

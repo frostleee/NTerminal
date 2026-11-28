@@ -1,0 +1,352 @@
+{
+  "dataset_sha256": {
+    "train.jsonl": "81f0cdc4b87555a6934c1d55bf9c1e36cabd216e7a389452140e4477f8620ea4",
+    "valid.jsonl": "2de02cfd7e892a12d8f41a60e3d40b3902adf87e953706dcf399a50a73e68181",
+    "test.jsonl": "c5aeb0a50b6d07df67fe51bf10feaee1b493ac958a7be6f401a72305cbab73b3",
+    "eval.jsonl": "4a257331cb8db91e508341886e955314e426bc28fab150b6cdd2e0f5b36f0d8f"
+  },
+  "grader_version": 2,
+  "grader_sha256": "c989a49fc57efc6fdb6db8e584264e61a55c97f61886d4d1930b511a1af6816d",
+  "domain": "php",
+  "split": "valid",
+  "model_path": ".llm-artifacts/base-coder1.5b",
+  "adapter": null,
+  "model_lock": {
+    "repository": "mlx-community/Qwen2.5-Coder-1.5B-Instruct-4bit",
+    "revision": "b3252a2f97102b1fb1571fec2c9b27219a8536be",
+    "license": "Apache-2.0",
+    "local_directory": ".llm-artifacts/base-coder1.5b",
+    "files": {
+      "model.safetensors": {
+        "sha256": "daeab4764fb420d161721791cf2e509e2de81a7af4223646e7bed2bf82c57b58",
+        "bytes": 868628559
+      },
+      "added_tokens.json": {
+        "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+        "bytes": 605
+      },
+      "tokenizer_config.json": {
+        "sha256": "dced901d401aa828f313a2baec70d0ce164653285812237b5285c7efd5b9e760",
+        "bytes": 7228
+      },
+      "special_tokens_map.json": {
+        "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+        "bytes": 613
+      },
+      "config.json": {
+        "sha256": "0708e236aa7b7db3c01bf8a46200e1a92d57f20fa668a7c430154bd6a21cdba5",
+        "bytes": 785
+      },
+      "tokenizer.json": {
+        "sha256": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+        "bytes": 7031673
+      },
+      "README.md": {
+        "sha256": "f164287c8bb0d595f172a4be0329660c35208249f360e0c84780e1fcc251e29b",
+        "bytes": 863
+      },
+      "vocab.json": {
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "bytes": 2776833
+      },
+      "model.safetensors.index.json": {
+        "sha256": "6b98634d5044f0e2ad45228a374f8445904e571f1082392d08a6ce54f5d517ca",
+        "bytes": 51569
+      }
+    }
+  },
+  "max_tokens": 192,
+  "temperature": 0,
+  "taxonomy_context": "Allowed IDs are derived exclusively from train; identical for baseline and adapter.",
+  "description": "Original authored grouped scenarios. Literal remedy concepts and forbidden-pattern checks are incomplete proxies; no model-generated code is executed. Not production or 99% correctness certification.",
+  "summary": {
+    "count": 16,
+    "valid_json": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "diagnosis_correct": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "context_correct": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "remedy_rubric_pass": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "joint_pass": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "rubric_99_statistical_gate": false,
+    "target_99_met": false,
+    "semantic_correctness_certified": false,
+    "target_note": "99% semantic correctness is not established by this lexical rubric. The separate statistical gate requires99% observed rubric success and Wilson95 lower>=99%, but does not certify repairs."
+  },
+  "predictions": [
+    {
+      "id": "php.union-argument",
+      "group": "php.union-argument",
+      "gold": "php.type_error",
+      "response": "```json\n{\n  \"diagnosis_id\": \"php.parse_error\",\n  \"cause\": \"The function `formatAmount()` expects an integer or float as the first argument, but a string was provided.\",\n  \"solution\": \"Ensure that the `amount` parameter passed to `formatAmount()` is an integer or float. If it's a string, convert it to a number using `floatval()` or `intval()` before passing it to the function.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 1.7674731250153854,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "php.duplicate-named-argument",
+      "group": "php.duplicate-named-argument",
+      "gold": "php.type_error",
+      "response": "```json\n{\n  \"diagnosis_id\": \"php.parse_error\",\n  \"cause\": \"The PHP script contains a syntax error, specifically a named parameter overwriting a previous argument.\",\n  \"solution\": \"Check the PHP script for syntax errors. Ensure that the named parameter `$retries` is used correctly and does not overwrite any previous arguments.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7294678330654278,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "php.invalid-visibility-order",
+      "group": "php.invalid-visibility-order",
+      "gold": "php.parse_error",
+      "response": "```json\n{\n  \"diagnosis_id\": \"php.parse_error\",\n  \"cause\": \"The PHP script contains a syntax error, specifically a `public` keyword used outside of a class or method.\",\n  \"solution\": \"Check line 14 of `src/Entry.php` to see if the `public` keyword is used incorrectly. Ensure it is inside a class or method.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7638453330146149,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "php.unterminated-heredoc",
+      "group": "php.unterminated-heredoc",
+      "gold": "php.parse_error",
+      "response": "```json\n{\n  \"diagnosis_id\": \"php.parse_error\",\n  \"cause\": \"The PHP script encountered a syntax error, specifically a `unexpected end of file` error, which indicates that the script ended unexpectedly before it could finish parsing the file. This typically happens when there is a missing closing brace `}` or a missing semicolon `;` at the end of a line.\",\n  \"solution\": \"Check the file `src/Template.php` at line 47 for any missing closing brace or semicolon. Ensure that all blocks of code are properly closed and that there are no syntax errors in the file.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 1.110524708055891,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "php.trait-missing",
+      "group": "php.trait-missing",
+      "gold": "php.undefined_symbol",
+      "response": "```json\n{\n  \"diagnosis_id\": \"php.type_error\",\n  \"cause\": \"The trait `App\\Support\\NormalizesKeys` is not found in the file `app/Model.php` on line 9.\",\n  \"solution\": \"Ensure that the trait `App\\Support\\NormalizesKeys` is correctly defined and included in the `app/Model.php` file. You can do this by adding the trait declaration at the top of the file and ensuring that the trait file is included using `require_once` or `include_once`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 1.0272434169892222,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "php.static-method-nonstatic",
+      "group": "php.static-method-nonstatic",
+      "gold": "php.type_error",
+      "response": "```json\n{\n  \"diagnosis_id\": \"php.parse_error\",\n  \"cause\": \"The method `Formatter::render()` is non-static and cannot be called statically.\",\n  \"solution\": \"You need to create an instance of the `Formatter` class and call the `render()` method on that instance. Here's how you can do it:\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7042950000613928,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "php.autoload-stale-release",
+      "group": "php.autoload-stale-release",
+      "gold": "php.autoload",
+      "response": "```json\n{\n  \"diagnosis_id\": \"php.file_io\",\n  \"cause\": \"The file `Job.php` is not found in the specified directory.\",\n  \"solution\": \"Check the file path in the `require` statement in `bin/jobs.php`. Ensure that the file exists in the correct directory.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.6799777500564232,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "php.php-extension-disabled-function",
+      "group": "php.php-extension-disabled-function",
+      "gold": "php.configuration",
+      "response": "```json\n{\n  \"diagnosis_id\": \"php.no_error\",\n  \"cause\": \"The function `proc_open()` is not defined in the current PHP environment.\",\n  \"solution\": \"To resolve this issue, you need to enable the `proc_open()` function in your PHP configuration. You can do this by adding the following line to your `php.ini` file: `enable_functions = proc_open`. After making the change, restart your web server for the changes to take effect.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.9048302080482244,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "php.composer-extension-version",
+      "group": "php.composer-extension-version",
+      "gold": "php.extension",
+      "response": "```json\n{\n  \"diagnosis_id\": \"php.dependency\",\n  \"cause\": \"The `ext-imagick` extension version 3.6.0 requires `ext-imagick (^3.7)` but the installed version is 3.6.0.\",\n  \"solution\": \"Update the `ext-imagick` extension to version 3.7 or higher.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7936259590787813,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "php.composer-script-callback",
+      "group": "php.composer-script-callback",
+      "gold": "php.dependency",
+      "response": "```json\n{\n  \"diagnosis_id\": \"php.file_io\",\n  \"cause\": \"The file 'bin/setup.php' could not be opened for reading.\",\n  \"solution\": \"Check if the file exists at the specified path and ensure it has the correct permissions.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.6081473750527948,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "php.invalid-number-precision",
+      "group": "php.invalid-number-precision",
+      "gold": "php.runtime_error",
+      "response": "```json\n{\n  \"diagnosis_id\": \"php.parse_error\",\n  \"cause\": \"The `random_int()` function in PHP requires that the first argument (`$min`) must be less than or equal to the second argument (`$max`). The provided arguments are 1 and 10, which do not meet this condition.\",\n  \"solution\": \"Change the arguments of the `random_int()` function to ensure that `$min` is less than or equal to `$max`. For example, change `random_int(1, 10)` to `random_int(1, 9)`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 1.1206334159942344,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "php.generator-rewind",
+      "group": "php.generator-rewind",
+      "gold": "php.runtime_error",
+      "response": "```json\n{\n  \"diagnosis_id\": \"php.parse_error\",\n  \"cause\": \"The PHP script attempted to rewind a generator that was already run, which is not allowed.\",\n  \"solution\": \"Ensure that the generator is not being run more than once. If the generator is part of a loop, make sure it is only run once per loop iteration.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7311392910778522,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "php.memory-long-worker",
+      "group": "php.memory-long-worker",
+      "gold": "php.memory",
+      "response": "```json\n{\n  \"diagnosis_id\": \"php.memory\",\n  \"cause\": \"The PHP script is running out of memory while processing the `bin/drain.php` file.\",\n  \"solution\": \"Increase the memory limit for PHP. Edit the `php.ini` file and set the `memory_limit` directive to a higher value, such as `128M` or `256M`. Restart the web server after making the change.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.984106166055426,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "php.path-restriction",
+      "group": "php.path-restriction",
+      "gold": "php.configuration",
+      "response": "```json\n{\n  \"diagnosis_id\": \"php.file_io\",\n  \"cause\": \"The open_basedir restriction in effect prevents the script from opening the file.\",\n  \"solution\": \"Modify the open_basedir setting in the PHP configuration file (php.ini) to include the directory where the file is located. For example, if the file is located at `/srv/report.csv`, add the following line to the open_basedir setting: `open_basedir = /srv:/var/www/html:/tmp:/usr/local/lib/php/7.4.37/;`,\n  \"needs_context\": true\n}\n```",
+      "seconds": 1.0553922079270706,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "php.no-such-configuration-one-word",
+      "group": "php.no-such-configuration-one-word",
+      "gold": "php.insufficient_context",
+      "response": "```json\n{\n  \"diagnosis_id\": \"php.configuration\",\n  \"cause\": \"The PHP configuration file is missing or has incorrect settings.\",\n  \"solution\": \"Check the PHP configuration file (usually `php.ini`) for any missing or incorrect settings. Ensure that the file is correctly located and accessible.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.6517461659386754,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "php.composer-validate-success",
+      "group": "php.composer-validate-success",
+      "gold": "php.no_error",
+      "response": "```json\n{\n  \"diagnosis_id\": \"php.autoload\",\n  \"cause\": \"The command `composer check-platform-reqs` failed with exit status 0, indicating that the platform requirements for Composer are satisfied, but the output does not provide any specific errors or warnings related to autoload.\",\n  \"solution\": \"Ensure that your PHP installation is correctly configured and that the `mbstring` extension is enabled. You can check the PHP version and the status of the `mbstring` extension by running the following commands in your terminal:\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 1.0455162919824943,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    }
+  ]
+}

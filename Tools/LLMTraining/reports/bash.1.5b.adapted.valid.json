@@ -1,0 +1,411 @@
+{
+  "dataset_sha256": {
+    "train.jsonl": "64bfc906cec80aee8ac2701001d7c6ad94d4406ab1d8848b62f8e324f333dda7",
+    "valid.jsonl": "2291eb1fa7cdf56b0c24a9714c75cc7d8d090194f86ef793d98217d0c76e6712",
+    "test.jsonl": "4cf658781b6a61b1d893224db0cb2f409d685506493f155926141bd5a569c277",
+    "eval.jsonl": "3424396f60b30d44709ace76b6dc499b1cca98f6757613e4d49f9eae721385f1"
+  },
+  "grader_version": 2,
+  "grader_sha256": "c989a49fc57efc6fdb6db8e584264e61a55c97f61886d4d1930b511a1af6816d",
+  "domain": "bash",
+  "split": "valid",
+  "model_path": ".llm-artifacts/base-coder1.5b",
+  "adapter": ".llm-artifacts/bash/selected-1.5b",
+  "model_lock": {
+    "repository": "mlx-community/Qwen2.5-Coder-1.5B-Instruct-4bit",
+    "revision": "b3252a2f97102b1fb1571fec2c9b27219a8536be",
+    "license": "Apache-2.0",
+    "local_directory": ".llm-artifacts/base-coder1.5b",
+    "files": {
+      "model.safetensors": {
+        "sha256": "daeab4764fb420d161721791cf2e509e2de81a7af4223646e7bed2bf82c57b58",
+        "bytes": 868628559
+      },
+      "added_tokens.json": {
+        "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+        "bytes": 605
+      },
+      "tokenizer_config.json": {
+        "sha256": "dced901d401aa828f313a2baec70d0ce164653285812237b5285c7efd5b9e760",
+        "bytes": 7228
+      },
+      "special_tokens_map.json": {
+        "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+        "bytes": 613
+      },
+      "config.json": {
+        "sha256": "0708e236aa7b7db3c01bf8a46200e1a92d57f20fa668a7c430154bd6a21cdba5",
+        "bytes": 785
+      },
+      "tokenizer.json": {
+        "sha256": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+        "bytes": 7031673
+      },
+      "README.md": {
+        "sha256": "f164287c8bb0d595f172a4be0329660c35208249f360e0c84780e1fcc251e29b",
+        "bytes": 863
+      },
+      "vocab.json": {
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "bytes": 2776833
+      },
+      "model.safetensors.index.json": {
+        "sha256": "6b98634d5044f0e2ad45228a374f8445904e571f1082392d08a6ce54f5d517ca",
+        "bytes": 51569
+      }
+    }
+  },
+  "max_tokens": 192,
+  "temperature": 0,
+  "taxonomy_context": "Allowed IDs are derived exclusively from train; identical for baseline and adapter.",
+  "description": "Original authored grouped scenarios. Literal remedy concepts and forbidden-pattern checks are incomplete proxies; no model-generated code is executed. Not production or 99% correctness certification.",
+  "summary": {
+    "count": 15,
+    "valid_json": {
+      "correct": 15,
+      "rate": 1.0,
+      "wilson95_lower": 0.7961166989641514
+    },
+    "diagnosis_correct": {
+      "correct": 4,
+      "rate": 0.26666666666666666,
+      "wilson95_lower": 0.10897453325692374
+    },
+    "context_correct": {
+      "correct": 14,
+      "rate": 0.9333333333333333,
+      "wilson95_lower": 0.7018347012621998
+    },
+    "remedy_rubric_pass": {
+      "correct": 14,
+      "rate": 0.9333333333333333,
+      "wilson95_lower": 0.7018347012621998
+    },
+    "joint_pass": {
+      "correct": 4,
+      "rate": 0.26666666666666666,
+      "wilson95_lower": 0.10897453325692374
+    },
+    "rubric_99_statistical_gate": false,
+    "target_99_met": false,
+    "semantic_correctness_certified": false,
+    "target_note": "99% semantic correctness is not established by this lexical rubric. The separate statistical gate requires99% observed rubric success and Wilson95 lower>=99%, but does not certify repairs."
+  },
+  "predictions": [
+    {
+      "id": "bash/duplicate-else",
+      "group": "bash/duplicate-else",
+      "gold": "bash.syntax-structure",
+      "response": "{\"diagnosis_id\":\"bash.version\",\"cause\":\"The Bash version is too old for the chosen if-else structure.\",\"solution\":\"Use a Bash version that supports the if-else construct, or use a different if-else structure.\",\"needs_context\":false}",
+      "seconds": 0.9372413330711424,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "bash.version",
+        "cause": "The Bash version is too old for the chosen if-else structure.",
+        "solution": "Use a Bash version that supports the if-else construct, or use a different if-else structure.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "bash/here-doc-expansion",
+      "group": "bash/here-doc-expansion",
+      "gold": "bash.quoting",
+      "response": "{\"diagnosis_id\":\"bash.missing-input\",\"cause\":\"The heredoc lacks a closing delimiter.\",\"solution\":\"Use EOF to close the heredoc.\",\"needs_context\":false}",
+      "seconds": 0.4886854160577059,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "bash.missing-input",
+        "cause": "The heredoc lacks a closing delimiter.",
+        "solution": "Use EOF to close the heredoc.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "bash/missing-array-slot",
+      "group": "bash/missing-array-slot",
+      "gold": "bash.missing-input",
+      "response": "{\"diagnosis_id\":\"bash.missing-input\",\"cause\":\"The recipients[2] is not set.\",\"solution\":\"Check the recipients array and assign a value to it.\",\"needs_context\":false}",
+      "seconds": 0.5443174580577761,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "bash.missing-input",
+        "cause": "The recipients[2] is not set.",
+        "solution": "Check the recipients array and assign a value to it.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "bash/single-bracket-boolean",
+      "group": "bash/single-bracket-boolean",
+      "gold": "bash.test-operand",
+      "response": "{\"diagnosis_id\":\"bash.version\",\"cause\":\"The Bash version does not support the conditional operator with multiple operands.\",\"solution\":\"Use a conditional operator with a single operand and a conditional operator with two operands.\",\"needs_context\":false}",
+      "seconds": 0.6246842090040445,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "bash.version",
+        "cause": "The Bash version does not support the conditional operator with multiple operands.",
+        "solution": "Use a conditional operator with a single operand and a conditional operator with two operands.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "bash/negative-shift-count",
+      "group": "bash/negative-shift-count",
+      "gold": "bash.arithmetic",
+      "response": "{\"diagnosis_id\":\"bash.version\",\"cause\":\"The Bash version does not support the shift count -1.\",\"solution\":\"Use a Bash version that supports the shift count -1, or use a different Bash version.\",\"needs_context\":false}",
+      "seconds": 0.6270404999377206,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "bash.version",
+        "cause": "The Bash version does not support the shift count -1.",
+        "solution": "Use a Bash version that supports the shift count -1, or use a different Bash version.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "bash/invalid-substring-length",
+      "group": "bash/invalid-substring-length",
+      "gold": "bash.expansion",
+      "response": "{\"diagnosis_id\":\"bash.version\",\"cause\":\"The Bash version is too old to handle the slice operation.\",\"solution\":\"Use a newer Bash version that supports the slice operator.\",\"needs_context\":false}",
+      "seconds": 0.5748128750128672,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "bash.version",
+        "cause": "The Bash version is too old to handle the slice operation.",
+        "solution": "Use a newer Bash version that supports the slice operator.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "bash/wait-p-unsupported",
+      "group": "bash/wait-p-unsupported",
+      "gold": "bash.version",
+      "response": "{\"diagnosis_id\":\"bash.version\",\"cause\":\"The Bash version is 5.0, which does not support the -p option for the wait command.\",\"solution\":\"Use a Bash version that supports the -p option for the wait command, such as Bash 4.3 or newer.\",\"needs_context\":false}",
+      "seconds": 0.7492056250339374,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "bash.version",
+        "cause": "The Bash version is 5.0, which does not support the -p option for the wait command.",
+        "solution": "Use a Bash version that supports the -p option for the wait command, such as Bash 4.3 or newer.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "bash/child-has-no-alias",
+      "group": "bash/child-has-no-alias",
+      "gold": "bash.lookup",
+      "response": "{\"diagnosis_id\":\"bash.lookup\",\"cause\":\"The alias safe_copy is not found.\",\"solution\":\"Check the alias and its definition. Use the alias name and its value to confirm the alias is defined.\",\"needs_context\":false}",
+      "seconds": 0.5917014590231702,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "bash.lookup",
+        "cause": "The alias safe_copy is not found.",
+        "solution": "Check the alias and its definition. Use the alias name and its value to confirm the alias is defined.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "bash/readonly-fs",
+      "group": "bash/readonly-fs",
+      "gold": "bash.permissions",
+      "response": "{\"diagnosis_id\":\"bash.file-path\",\"cause\":\"The specified file is read-only.\",\"solution\":\"Check the file permissions and ownership. Use the following command to change the file permissions and ownership:\\nchmod 644 /Volumes/Export/report.txt\\nchown username:groupname /Volumes/Export/report.txt\\nReplace username and groupname with the appropriate values.\",\"needs_context\":false}",
+      "seconds": 0.9233384580584243,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "bash.file-path",
+        "cause": "The specified file is read-only.",
+        "solution": "Check the file permissions and ownership. Use the following command to change the file permissions and ownership:\nchmod 644 /Volumes/Export/report.txt\nchown username:groupname /Volumes/Export/report.txt\nReplace username and groupname with the appropriate values.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "bash/redirection-order",
+      "group": "bash/redirection-order",
+      "gold": "bash.redirection",
+      "response": "{\"diagnosis_id\":\"bash.version\",\"cause\":\"The Bash version is too old to handle the redirection and logging.\",\"solution\":\"Use a newer Bash version that supports the required redirection and logging.\",\"needs_context\":false}",
+      "seconds": 0.5830975839635357,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "bash.version",
+        "cause": "The Bash version is too old to handle the redirection and logging.",
+        "solution": "Use a newer Bash version that supports the required redirection and logging.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "bash/directory-for-input",
+      "group": "bash/directory-for-input",
+      "gold": "bash.file-path",
+      "response": "{\"diagnosis_id\":\"bash.file-path\",\"cause\":\"The specified file path is a directory.\",\"solution\":\"Use the correct file path and confirm the file exists.\",\"needs_context\":false}",
+      "seconds": 0.5429779170081019,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "bash.file-path",
+        "cause": "The specified file path is a directory.",
+        "solution": "Use the correct file path and confirm the file exists.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "bash/command-substitution-trailing-newline",
+      "group": "bash/command-substitution-trailing-newline",
+      "gold": "bash.process-scope",
+      "response": "{\"diagnosis_id\":\"bash.version\",\"cause\":\"The printf command does not append a newline to the output.\",\"solution\":\"Use printf 'one\\n' instead.\",\"needs_context\":false}",
+      "seconds": 0.5394760000053793,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "bash.version",
+        "cause": "The printf command does not append a newline to the output.",
+        "solution": "Use printf 'one\n' instead.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "bash/pipefail-sigpipe",
+      "group": "bash/pipefail-sigpipe",
+      "gold": "bash.exit-status",
+      "response": "{\"diagnosis_id\":\"bash.version\",\"cause\":\"The Bash version is too old for the pipefail option.\",\"solution\":\"Use a newer Bash version that supports the pipefail option.\",\"needs_context\":false}",
+      "seconds": 0.5813641670392826,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "bash.version",
+        "cause": "The Bash version is too old for the pipefail option.",
+        "solution": "Use a newer Bash version that supports the pipefail option.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "bash/basename-shell",
+      "group": "bash/basename-shell",
+      "gold": "bash.interpreter",
+      "response": "{\"diagnosis_id\":\"bash.lookup\",\"cause\":\"The shebang is set to use a non-existent binary.\",\"solution\":\"Use the correct binary for the tool.\",\"needs_context\":false}",
+      "seconds": 0.5417368341004476,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "bash.lookup",
+        "cause": "The shebang is set to use a non-existent binary.",
+        "solution": "Use the correct binary for the tool.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "bash/truncated-location",
+      "group": "bash/truncated-location",
+      "gold": "bash.insufficient_context",
+      "response": "{\"diagnosis_id\":\"bash.syntax-structure\",\"cause\":\"The Bash parser cannot parse the Bash script at the specified line.\",\"solution\":\"Check the Bash script for a syntax error. Use a Bash parser to validate the script.\",\"needs_context\":false}",
+      "seconds": 0.6048069999087602,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "bash.syntax-structure",
+        "cause": "The Bash parser cannot parse the Bash script at the specified line.",
+        "solution": "Check the Bash script for a syntax error. Use a Bash parser to validate the script.",
+        "needs_context": false
+      }
+    }
+  ]
+}

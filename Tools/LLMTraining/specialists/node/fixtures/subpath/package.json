@@ -1,0 +1,8 @@
+{
+  "name": "letter-grid",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./theme": "./lib/theme.js"
+  }
+}

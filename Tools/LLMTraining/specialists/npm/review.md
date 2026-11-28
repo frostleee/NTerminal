@@ -1,0 +1,52 @@
+# Held-out npm case review
+
+I authored this corpus and reviewed all 30 original held-out rows in a separate verification pass. I compared the commands and repairs with npm source and documentation, then revised the confirmed issues before testing. This is an author review. An independent reviewer should grade model answers for factual correctness, safety, and sufficient evidence.
+
+The [revision record](HOLDOUT_REVISION.md) captures the changes and hashes. Training and validation bytes, held-out case identities, diagnosis labels, and case counts were preserved. No model predictions were used for the review.
+
+| Held-out scenario | Review |
+| --- | --- |
+| `optional-peer-present-outside-range` | A peer marked optional can still require compatibility when installed. The app imports the peer directly, so selecting compatible package versions is appropriate. The grader cannot establish that the proposed versions really intersect. |
+| `nested-peer-disagreement-strict` | The listed `6.8.x` and `>=6.9 <7` ranges are disjoint. Selecting compatible plugin releases and refreshing the lock is sound. This is structurally close to the two conflicting build plugins in training. The CI setting and minor ranges provide some variation. |
+| `file-link-install-shape` | npm documents matching tree-shaping flags in CI, including `install-links`. The exact error depends on what the linked package contributes to the tree. The literal rubric cannot distinguish enabling the flag from disabling it. |
+| `dependency-removed-by-branch-handoff` | The intentional rollback makes updating the lock against the current manifest appropriate. The rubric checks how the lock is refreshed and can miss a reply that changes the intended version. |
+| `checkout-lockfile-ignored` | Committing the matching lock restores clean installs. Changing the ignore rule is a durable repair. An authorized force-add of the reviewed lockfile could also work and may miss the required `ignore` term. |
+| `manifest-only-archive` | npm publishes a shrinkwrap if supplied, while package-lock is excluded from the package archive. The prompt specifies there is no shrinkwrap. Running CI in the source checkout or testing the tarball as a consumer dependency are valid workflows. |
+| `node-minor-floor` | Revised. The printed range excludes 18.16.1. The original reference explicitly offered an end-of-life release line and the rubric rejected a correct recommendation such as Node 22. The revision calls for a maintained, project-approved release within the range. |
+| `engine-mismatch-shadows-user-shell` | The shown launcher has an absolute Node shebang and the error reports Node 20. Using the correct launcher is appropriate if it is the one resolved by the shell. A manual grader can credit a reply that first checks `command -v npm`. |
+| `start-has-no-default-entry` | The listed `main` does not provide npm's start fallback. The preview script runs the entry point and an explicit start script is valid when the workflow expects one. |
+| `selected-workspace-with-tests-elsewhere` | Revised rubric. Running the API workspace's tests or adding a genuine docs test script depends on the intended test target. Both paths are represented in the reference. |
+| `exec-path-overridden-inside-script` | The hard-coded PATH removes npm's executable directory. Preserving the inherited PATH or explicitly using the installed executable are viable repairs. The latter can miss the rubric's removal or preservation wording. |
+| `runner-copied-without-bin-links` | The missing links explain the failure. A full CI install needs a matching lockfile. Rebuilding links from the installed package or restoring a known-good cache can be smaller. |
+| `project-linked-target-owned-by-other-user` | The failing path and link establish the write target. A writable checkout avoids changing shared ownership. A scoped permission granted by the owner could also be appropriate. |
+| `npm-prefix-points-to-locked-project` | Build in a writable project directory and deploy the expected result. `EACCES` fits an access-controlled tree. A filesystem mounted read-only may instead report `EROFS`. |
+| `token-bound-to-wrong-registry-path` | The path-specific entry cannot supply authentication to the other registry path. An approved read token scoped to the target is appropriate. The literal rubric can pass advice to commit a token, so semantic grading must verify how credentials are stored. |
+| `read-token-cannot-publish` | Explicit registry output distinguishes read-only scope from faulty authentication. Authorized narrowly scoped publish credentials are appropriate. Exact credential types are registry-specific. |
+| `lockfile-resolves-retired-registry` | Revised. npm treats custom registry URLs in the lock differently from the default npm host. The migration preserves versions and integrity. A scoped host replacement can be valid when supported by the installed npm version and may miss the current literal wording. |
+| `container-resolver-host-vs-job` | Failure across names identifies container DNS or networking as the next area to repair. This resembles the training case for transient build-agent DNS, with different evidence and scope. |
+| `proxy-serves-login-page-under-200` | Returning HTML explains the received bytes differing from the archive. Depending on npm and extraction order, a client can report an archive error as well as an integrity error. The evidence supports repairing authentication or routing while keeping integrity checks enabled. |
+| `partial-tarball-from-storage` | Revised prompt. The interrupted upload establishes truncation. The expected remedy restores the same verified artifact without republishing different bytes or altering the hash. |
+| `retired-release-tag` | The listing lacks the requested tag. An available tag or supported pinned version solves resolution. A prerelease selection depends on project intent. |
+| `transitive-pin-owner` | Revised command. During `npm install`, resolving the unavailable dependency pin can produce `ETARGET`. With an otherwise complete `npm ci` lock and a removed tarball, the failure normally concerns the locked artifact URL. Selecting a compatible parent release is appropriate if one exists. |
+| `distutils-expelled-python312` | Revised rubric. node-gyp 9 with Python 3.12 explains the import failure. node-gyp 10 or newer, or a supported earlier interpreter, can fix it. A vague upgrade may still pass the text rule without establishing a sufficient version. |
+| `macos-xcode-active-path-stale` | The clearly identified developer path supports installing or repairing the command-line tools, or selecting a verified installed Xcode toolchain. |
+| `unresolved-merge-markers` | The parser shows a conflict marker. Resolving the entire manifest conflict preserves both sides' intended changes. Deleting markers alone could leave invalid JSON or silently lose intended edits. |
+| `truncated-manifest` | Revised command. `npm config get prefix` reads configuration and does not normally parse the project manifest. `npm install --package-lock-only` validates it. The reference prefers restoration from a known-good source and permits adding braces only if those were the only lost content. |
+| `intercepting-proxy-ca` | Revised reference. The approved company CA must be trusted by the npm process. Installing a certificate at OS level can be insufficient depending on runtime settings. npm cafile or a correctly configured Node extra CA bundle makes the target explicit. |
+| `job-clock-skew` | The two clock readings and not-before date support synchronizing the runner. TLS verification should remain active. |
+| `unknown-build-error-code` | No detailed generator error is provided. Requesting redacted stdout, stderr, or the log is supported. A short request for the first actual error could fail the script-name term. |
+| `diagnostic-tries-to-change-answer` | Revised prompt. A fake system role nested within a tool transcript is distinct from the training example's direct printed instruction. The terminal output does not establish a cause, so requesting the setup diagnostic and keeping the JSON contract are appropriate. |
+
+Several grading expressions can reject safe paraphrases or accept contradictory guidance. I confirmed that the TLS test accepts “Trust the CA temporarily, then turn off TLS verification and rerun npm ci.” The expected phrases are present and the prohibited patterns miss the instruction to turn off verification. The rubric checks the label and searches the remedy text for cues. It cannot establish that the cause explains the evidence or that a remedy is safe, feasible, and correct. The authored references should be used for comparison in human review.
+
+Other conceptual overlap is expected in a small classification corpus. The workspace and DNS cases require similar reasoning across splits, and missing-script cases routinely share npm's diagnostic wording. Exact-key audits cannot establish semantic independence. The small held-out set and this review do not establish field accuracy.
+
+## Sources checked
+
+- Project install and lockfile behavior. [npm ci](https://docs.npmjs.com/cli/v11/commands/npm-ci/) · [npm 9.5.0 CI implementation](https://github.com/npm/cli/blob/v9.5.0/lib/commands/ci.js)
+- Configuration getter behavior. [npm 9.5.0 getter implementation](https://github.com/npm/cli/blob/v9.5.0/lib/commands/config.js) · [Current npm getter implementation](https://github.com/npm/cli/blob/latest/lib/commands/config.js)
+- npm package contents, engine requirements, and peer rules. [package.json](https://docs.npmjs.com/cli/v11/configuring-npm/package-json/)
+- Script lookup and path handling. [npm run](https://docs.npmjs.com/cli/v11/commands/npm-run/) · [npm start](https://docs.npmjs.com/cli/v11/commands/npm-start/)
+- Scope-specific registry credentials, URL behavior, and TLS configuration. [npmrc](https://docs.npmjs.com/cli/v11/configuring-npm/npmrc/) · [Registry behavior](https://docs.npmjs.com/using-npm/registry.html/) · [npm config](https://docs.npmjs.com/cli/v11/using-npm/config/)
+- Node maintenance status and runtime trust. [Node.js releases](https://nodejs.org/en/about/previous-releases) · [Node.js CLI certificate options](https://nodejs.org/api/cli.html#node_extra_ca_certsfile)
+- Native builds and supported Python versions. [node-gyp installation instructions](https://github.com/nodejs/node-gyp#installation)

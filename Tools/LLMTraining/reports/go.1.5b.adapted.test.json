@@ -1,0 +1,847 @@
+{
+  "dataset_sha256": {
+    "train.jsonl": "8ef12f4d441eff6a9cb10a8941158f839d1e63d3039826e3140f124e425ab897",
+    "valid.jsonl": "82f0ef8b19c12f5dc2159dfba881516bf5993f1b71833bee245801390ef7f723",
+    "test.jsonl": "2af37cfe9e0ba4be9e4e803b088afbe7efbb6130f541a4a1e6a5429f053162bd",
+    "eval.jsonl": "2375cd499a7ebe51d4761c6f92f31af82a6a74858cf1089962ab06fc736683b9"
+  },
+  "grader_version": 2,
+  "grader_sha256": "c989a49fc57efc6fdb6db8e584264e61a55c97f61886d4d1930b511a1af6816d",
+  "domain": "go",
+  "split": "test",
+  "model_path": ".llm-artifacts/base-coder1.5b",
+  "adapter": ".llm-artifacts/go/selected-1.5b",
+  "model_lock": {
+    "repository": "mlx-community/Qwen2.5-Coder-1.5B-Instruct-4bit",
+    "revision": "b3252a2f97102b1fb1571fec2c9b27219a8536be",
+    "license": "Apache-2.0",
+    "local_directory": ".llm-artifacts/base-coder1.5b",
+    "files": {
+      "model.safetensors": {
+        "sha256": "daeab4764fb420d161721791cf2e509e2de81a7af4223646e7bed2bf82c57b58",
+        "bytes": 868628559
+      },
+      "added_tokens.json": {
+        "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+        "bytes": 605
+      },
+      "tokenizer_config.json": {
+        "sha256": "dced901d401aa828f313a2baec70d0ce164653285812237b5285c7efd5b9e760",
+        "bytes": 7228
+      },
+      "special_tokens_map.json": {
+        "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+        "bytes": 613
+      },
+      "config.json": {
+        "sha256": "0708e236aa7b7db3c01bf8a46200e1a92d57f20fa668a7c430154bd6a21cdba5",
+        "bytes": 785
+      },
+      "tokenizer.json": {
+        "sha256": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+        "bytes": 7031673
+      },
+      "README.md": {
+        "sha256": "f164287c8bb0d595f172a4be0329660c35208249f360e0c84780e1fcc251e29b",
+        "bytes": 863
+      },
+      "vocab.json": {
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "bytes": 2776833
+      },
+      "model.safetensors.index.json": {
+        "sha256": "6b98634d5044f0e2ad45228a374f8445904e571f1082392d08a6ce54f5d517ca",
+        "bytes": 51569
+      }
+    }
+  },
+  "max_tokens": 192,
+  "temperature": 0,
+  "taxonomy_context": "Allowed IDs are derived exclusively from train; identical for baseline and adapter.",
+  "description": "Original authored grouped scenarios. Literal remedy concepts and forbidden-pattern checks are incomplete proxies; no model-generated code is executed. Not production or 99% correctness certification.",
+  "summary": {
+    "count": 32,
+    "valid_json": {
+      "correct": 32,
+      "rate": 1.0,
+      "wilson95_lower": 0.8928208017449293
+    },
+    "diagnosis_correct": {
+      "correct": 16,
+      "rate": 0.5,
+      "wilson95_lower": 0.3363088286932748
+    },
+    "context_correct": {
+      "correct": 29,
+      "rate": 0.90625,
+      "wilson95_lower": 0.7578184527161214
+    },
+    "remedy_rubric_pass": {
+      "correct": 4,
+      "rate": 0.125,
+      "wilson95_lower": 0.04970134387480073
+    },
+    "joint_pass": {
+      "correct": 1,
+      "rate": 0.03125,
+      "wilson95_lower": 0.005537860164003125
+    },
+    "rubric_99_statistical_gate": false,
+    "target_99_met": false,
+    "semantic_correctness_certified": false,
+    "target_note": "99% semantic correctness is not established by this lexical rubric. The separate statistical gate requires99% observed rubric success and Wilson95 lower>=99%, but does not certify repairs."
+  },
+  "predictions": [
+    {
+      "id": "go.generic-comparable-constraint",
+      "group": "go/generic-comparable-constraint",
+      "gold": "go.type_mismatch",
+      "response": "{\"diagnosis_id\": \"go.type_mismatch\", \"cause\": \"The slice type []string does not satisfy the comparable interface.\", \"solution\": \"Use a slice of comparable types or a slice of pointers to comparable types.\", \"needs_context\": false}",
+      "seconds": 0.8665244169533253,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "go.type_mismatch",
+        "cause": "The slice type []string does not satisfy the comparable interface.",
+        "solution": "Use a slice of comparable types or a slice of pointers to comparable types.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "go.wrong-channel-direction",
+      "group": "go/wrong-channel-direction",
+      "gold": "go.type_mismatch",
+      "response": "{\"diagnosis_id\": \"go.channel\", \"cause\": \"The channel is declared as a send-only channel, and it is being used to receive a value.\", \"solution\": \"Use a receive-only channel or a channel that is declared as a bidirectional channel.\", \"needs_context\": false}",
+      "seconds": 0.7750259580789134,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "go.channel",
+        "cause": "The channel is declared as a send-only channel, and it is being used to receive a value.",
+        "solution": "Use a receive-only channel or a channel that is declared as a bidirectional channel.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "go.undefined-build-tag-symbol",
+      "group": "go/undefined-build-tag-symbol",
+      "gold": "go.undefined_symbol",
+      "response": "{\"diagnosis_id\": \"go.undefined_symbol\", \"cause\": \"The package or module does not have a platformReader type.\", \"solution\": \"Check the package or module's type and import path. Use the go list command to list all available packages and modules.\", \"needs_context\": false}",
+      "seconds": 0.7160052919061854,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "go.undefined_symbol",
+        "cause": "The package or module does not have a platformReader type.",
+        "solution": "Check the package or module's type and import path. Use the go list command to list all available packages and modules.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "go.undefined-renamed-selectors",
+      "group": "go/undefined-renamed-selectors",
+      "gold": "go.undefined_symbol",
+      "response": "{\"diagnosis_id\": \"go.type_mismatch\", \"cause\": \"The type of the receiver is not a pointer or a slice.\", \"solution\": \"Use a pointer or a slice to the receiver type.\", \"needs_context\": false}",
+      "seconds": 0.612915875040926,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "go.type_mismatch",
+        "cause": "The type of the receiver is not a pointer or a slice.",
+        "solution": "Use a pointer or a slice to the receiver type.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "go.unused-branch-label",
+      "group": "go/unused-branch-label",
+      "gold": "go.unused_code",
+      "response": "{\"diagnosis_id\": \"go.declaration\", \"cause\": \"The label Retry is defined but not used.\", \"solution\": \"Remove the label Retry or use it.\", \"needs_context\": false}",
+      "seconds": 0.5495929589960724,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "go.declaration",
+        "cause": "The label Retry is defined but not used.",
+        "solution": "Remove the label Retry or use it.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "go.syntax-unexpected-range",
+      "group": "go/syntax-unexpected-range",
+      "gold": "go.syntax",
+      "response": "{\"diagnosis_id\": \"go.syntax\", \"cause\": \"The range keyword is not allowed in this context.\", \"solution\": \"Use a for loop or a range over a slice or map. Remove the range keyword.\", \"needs_context\": false}",
+      "seconds": 0.643948582932353,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "go.syntax",
+        "cause": "The range keyword is not allowed in this context.",
+        "solution": "Use a for loop or a range over a slice or map. Remove the range keyword.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "go.syntax-missing-comma-literal",
+      "group": "go/syntax-missing-comma-literal",
+      "gold": "go.syntax",
+      "response": "{\"diagnosis_id\": \"go.syntax\", \"cause\": \"The composite literal syntax is incorrect.\", \"solution\": \"Check the syntax of the composite literal and ensure that all elements are separated by commas. If the literal is a map or slice, use the appropriate syntax.\", \"needs_context\": false}",
+      "seconds": 0.7662247499683872,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "go.syntax",
+        "cause": "The composite literal syntax is incorrect.",
+        "solution": "Check the syntax of the composite literal and ensure that all elements are separated by commas. If the literal is a map or slice, use the appropriate syntax.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "go.mod-major-path",
+      "group": "go/mod-major-path",
+      "gold": "go.module_resolution",
+      "response": "{\"diagnosis_id\": \"go.module_resolution\", \"cause\": \"The module path and version are not in the expected format.\", \"solution\": \"Check the module path and version in the go.mod file. Use the following format: module path@version.\", \"needs_context\": false}",
+      "seconds": 0.7607542079640552,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "go.module_resolution",
+        "cause": "The module path and version are not in the expected format.",
+        "solution": "Check the module path and version in the go.mod file. Use the following format: module path@version.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "go.mod-outside-internal",
+      "group": "go/mod-outside-internal",
+      "gold": "go.module_resolution",
+      "response": "{\"diagnosis_id\": \"go.module_resolution\", \"cause\": \"The package path is not a valid module path.\", \"solution\": \"Check the package path and the module path. Use a valid module path.\", \"needs_context\": false}",
+      "seconds": 0.5829795830650255,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "go.module_resolution",
+        "cause": "The package path is not a valid module path.",
+        "solution": "Check the package path and the module path. Use a valid module path.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "go.replace-directory-absent",
+      "group": "go/replace-directory-absent",
+      "gold": "go.module_resolution",
+      "response": "{\"diagnosis_id\": \"go.module_resolution\", \"cause\": \"The replacement directory for the module does not exist.\", \"solution\": \"Check the module path and the replacement directory. If the replacement directory is intended to be a subdirectory of the module root, the path should be relative to the module root. If the replacement directory is intended to be a separate module, the path should be the full path to the module root.\", \"needs_context\": false}",
+      "seconds": 0.9793986250879243,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "go.module_resolution",
+        "cause": "The replacement directory for the module does not exist.",
+        "solution": "Check the module path and the replacement directory. If the replacement directory is intended to be a subdirectory of the module root, the path should be relative to the module root. If the replacement directory is intended to be a separate module, the path should be the full path to the module root.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "go.sumdb-record-signature",
+      "group": "go/sumdb-record-signature",
+      "gold": "go.module_integrity",
+      "response": "{\"diagnosis_id\": \"go.module_resolution\", \"cause\": \"The module's checksum database record is invalid.\", \"solution\": \"Check the module's source and verify the checksum. If the source is a git repository, verify the commit hash and the tag. If the source is a tarball, verify the checksum.\", \"needs_context\": false}",
+      "seconds": 0.7906019579386339,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "go.module_resolution",
+        "cause": "The module's checksum database record is invalid.",
+        "solution": "Check the module's source and verify the checksum. If the source is a git repository, verify the commit hash and the tag. If the source is a tarball, verify the checksum.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "go.sum-file-malformed",
+      "group": "go/sum-file-malformed",
+      "gold": "go.module_integrity",
+      "response": "{\"diagnosis_id\": \"go.module_resolution\", \"cause\": \"The go.sum file has a malformed entry.\", \"solution\": \"Check the go.sum file and remove or fix the malformed entry.\", \"needs_context\": false}",
+      "seconds": 0.5627462499542162,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "go.module_resolution",
+        "cause": "The go.sum file has a malformed entry.",
+        "solution": "Check the go.sum file and remove or fix the malformed entry.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "go.auth-host-key-verification",
+      "group": "go/auth-host-key-verification",
+      "gold": "go.module_authentication",
+      "response": "{\"diagnosis_id\": \"go.module_resolution\", \"cause\": \"The remote repository does not have a valid host key.\", \"solution\": \"Check the remote repository's SSH key and add it to the local known_hosts file. Use the following command to add the key:\", \"needs_context\": false}",
+      "seconds": 0.7242725830292329,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "go.module_resolution",
+        "cause": "The remote repository does not have a valid host key.",
+        "solution": "Check the remote repository's SSH key and add it to the local known_hosts file. Use the following command to add the key:",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "go.auth-private-proxy-public-leak",
+      "group": "go/auth-private-proxy-public-leak",
+      "gold": "go.module_authentication",
+      "response": "{\"diagnosis_id\": \"go.module_resolution\", \"cause\": \"The proxy returns a 404 Not Found error and the private module is outside the GOPRIVATE patterns.\", \"solution\": \"Check the proxy configuration and the private module path. If the proxy is not configured correctly, use a public proxy or a registry that supports private modules. If the private module path is incorrect, use the correct path.\", \"needs_context\": false}",
+      "seconds": 0.9499664580216631,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "go.module_resolution",
+        "cause": "The proxy returns a 404 Not Found error and the private module is outside the GOPRIVATE patterns.",
+        "solution": "Check the proxy configuration and the private module path. If the proxy is not configured correctly, use a public proxy or a registry that supports private modules. If the private module path is incorrect, use the correct path.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "go.toolchain-missing-target-release",
+      "group": "go/toolchain-missing-target-release",
+      "gold": "go.toolchain",
+      "response": "{\"diagnosis_id\": \"go.module_resolution\", \"cause\": \"The toolchain is not available for the target platform.\", \"solution\": \"Ask for the appropriate toolchain for the target platform. Check the official Go release notes for the latest supported toolchains.\", \"needs_context\": false}",
+      "seconds": 0.7240437080617994,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "go.module_resolution",
+        "cause": "The toolchain is not available for the target platform.",
+        "solution": "Ask for the appropriate toolchain for the target platform. Check the official Go release notes for the latest supported toolchains.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "go.panic-unhashable-dynamic-key",
+      "group": "go/panic-unhashable-dynamic-key",
+      "gold": "go.runtime_panic",
+      "response": "{\"diagnosis_id\": \"go.runtime_panic\", \"cause\": \"A hash of an unhashable type was encountered.\", \"solution\": \"Check the cache and the input data. If the input is a slice of strings, convert it to a map or a set before hashing.\", \"needs_context\": false}",
+      "seconds": 0.8339120000600815,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "go.runtime_panic",
+        "cause": "A hash of an unhashable type was encountered.",
+        "solution": "Check the cache and the input data. If the input is a slice of strings, convert it to a map or a set before hashing.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "go.panic-negative-slice-length",
+      "group": "go/panic-negative-slice-length",
+      "gold": "go.runtime_panic",
+      "response": "{\"diagnosis_id\": \"go.runtime_panic\", \"cause\": \"The slice length exceeds the capacity.\", \"solution\": \"Check the slice length and capacity. If the slice is intended to be a fixed size, use a slice with a known capacity. If the slice is intended to be a dynamic size, use a slice with a capacity that is at least the length.\", \"needs_context\": false}",
+      "seconds": 0.8832539999857545,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "go.runtime_panic",
+        "cause": "The slice length exceeds the capacity.",
+        "solution": "Check the slice length and capacity. If the slice is intended to be a fixed size, use a slice with a known capacity. If the slice is intended to be a dynamic size, use a slice with a capacity that is at least the length.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "go.bounds-negative-index",
+      "group": "go/bounds-negative-index",
+      "gold": "go.bounds",
+      "response": "{\"diagnosis_id\": \"go.runtime_panic\", \"cause\": \"The index is out of range.\", \"solution\": \"Check the index used in the slice or array. If the index is negative or exceeds the length of the slice or array, the index is out of range.\", \"needs_context\": false}",
+      "seconds": 0.7258419170975685,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "go.runtime_panic",
+        "cause": "The index is out of range.",
+        "solution": "Check the index used in the slice or array. If the index is negative or exceeds the length of the slice or array, the index is out of range.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "go.channel-nil-deadlock",
+      "group": "go/channel-nil-deadlock",
+      "gold": "go.channel",
+      "response": "{\"diagnosis_id\": \"go.timeout\", \"cause\": \"The test timed out after 1 second.\", \"solution\": \"Ask for a longer timeout or a test that does not require a long duration.\", \"needs_context\": false}",
+      "seconds": 0.6332717500627041,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "go.timeout",
+        "cause": "The test timed out after 1 second.",
+        "solution": "Ask for a longer timeout or a test that does not require a long duration.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "go.channel-deadlock-waitgroup",
+      "group": "go/channel-deadlock-waitgroup",
+      "gold": "go.channel",
+      "response": "{\"diagnosis_id\": \"go.race\", \"cause\": \"A goroutine is waiting for a signal from another goroutine, but no signal is sent.\", \"solution\": \"Check the code and the flow of goroutines. Use a debugger or logging to trace the execution and identify the path that leads to the deadlock.\", \"needs_context\": false}",
+      "seconds": 0.8706404999829829,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "go.race",
+        "cause": "A goroutine is waiting for a signal from another goroutine, but no signal is sent.",
+        "solution": "Check the code and the flow of goroutines. Use a debugger or logging to trace the execution and identify the path that leads to the deadlock.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "go.race-loop-shared-buffer",
+      "group": "go/race-loop-shared-buffer",
+      "gold": "go.race",
+      "response": "{\"diagnosis_id\": \"go.race\", \"cause\": \"Two goroutines write to the same buffer at the same time.\", \"solution\": \"Use a mutex or a channel to synchronize access to the buffer.\", \"needs_context\": false}",
+      "seconds": 0.6710890830727294,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "go.race",
+        "cause": "Two goroutines write to the same buffer at the same time.",
+        "solution": "Use a mutex or a channel to synchronize access to the buffer.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "go.race-runtime-map-read",
+      "group": "go/race-runtime-map-read",
+      "gold": "go.race",
+      "response": "{\"diagnosis_id\": \"go.module_resolution\", \"cause\": \"A map is being read and written concurrently.\", \"solution\": \"Use a map with a single writer and a single reader. Use a map with a single writer and a single reader. Use a map with a single writer and a single reader.\", \"needs_context\": false}",
+      "seconds": 0.7999874160159379,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "go.module_resolution",
+        "cause": "A map is being read and written concurrently.",
+        "solution": "Use a map with a single writer and a single reader. Use a map with a single writer and a single reader. Use a map with a single writer and a single reader.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "go.test-golden-content",
+      "group": "go/test-golden-content",
+      "gold": "go.test_failure",
+      "response": "{\"diagnosis_id\": \"go.test_failure\", \"cause\": \"The test failed.\", \"solution\": \"Check the test output and the expected output. Compare the rendered output with the golden file.\", \"needs_context\": false}",
+      "seconds": 0.6140749999321997,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "go.test_failure",
+        "cause": "The test failed.",
+        "solution": "Check the test output and the expected output. Compare the rendered output with the golden file.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "go.test-example-output",
+      "group": "go/test-example-output",
+      "gold": "go.test_failure",
+      "response": "{\"diagnosis_id\": \"go.test_failure\", \"cause\": \"The test failed.\", \"solution\": \"Check the test output and the expected output. If the expected output is a single integer, use the space character as a separator. If the expected output is a slice or array, use the comma and space characters as separators.\", \"needs_context\": false}",
+      "seconds": 0.8539054580032825,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "go.test_failure",
+        "cause": "The test failed.",
+        "solution": "Check the test output and the expected output. If the expected output is a single integer, use the space character as a separator. If the expected output is a slice or array, use the comma and space characters as separators.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "go.test-fuzz-repro",
+      "group": "go/test-fuzz-repro",
+      "gold": "go.test_failure",
+      "response": "{\"diagnosis_id\": \"go.test_failure\", \"cause\": \"The test failed.\", \"solution\": \"Ask for the failing input and the expected and actual outputs.\", \"needs_context\": false}",
+      "seconds": 0.619409832987003,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "go.test_failure",
+        "cause": "The test failed.",
+        "solution": "Ask for the failing input and the expected and actual outputs.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "go.test-too-few-details-no-stack",
+      "group": "go/test-too-few-details-no-stack",
+      "gold": "go.insufficient_context",
+      "response": "{\"diagnosis_id\": \"go.test_failure\", \"cause\": \"The test failed.\", \"solution\": \"Ask for the failure details and the test code. Ask for the test environment and the test dependencies.\", \"needs_context\": false}",
+      "seconds": 0.6169216659618542,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "go.test_failure",
+        "cause": "The test failed.",
+        "solution": "Ask for the failure details and the test code. Ask for the test environment and the test dependencies.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "go.context-output-warning-success",
+      "group": "go/context-output-warning-success",
+      "gold": "go.insufficient_context",
+      "response": "{\"diagnosis_id\": \"go.insufficient_context\", \"cause\": \"The test suite does not contain any tests.\", \"solution\": \"Ask for the intended tests and run them.\", \"needs_context\": false}",
+      "seconds": 0.5937670000130311,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "go.insufficient_context",
+        "cause": "The test suite does not contain any tests.",
+        "solution": "Ask for the intended tests and run them.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "go.context-wrapped-exit-code",
+      "group": "go/context-wrapped-exit-code",
+      "gold": "go.insufficient_context",
+      "response": "{\"diagnosis_id\": \"go.module_resolution\", \"cause\": \"The module path or the module's checksum does not match the expected value.\", \"solution\": \"Check the module path and checksum in the module cache. Use the following command to check the checksum of the module:\", \"needs_context\": false}",
+      "seconds": 0.7421776669798419,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "go.module_resolution",
+        "cause": "The module path or the module's checksum does not match the expected value.",
+        "solution": "Check the module path and checksum in the module cache. Use the following command to check the checksum of the module:",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "go.environment-link-missing-symbol",
+      "group": "go/environment-link-missing-symbol",
+      "gold": "go.environment",
+      "response": "{\"diagnosis_id\": \"go.environment\", \"cause\": \"The build requires a soundbridge library, but it is not found.\", \"solution\": \"Install the soundbridge library and its dependencies. Check the build documentation or the project's dependencies.\", \"needs_context\": false}",
+      "seconds": 0.6760263339383528,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "go.environment",
+        "cause": "The build requires a soundbridge library, but it is not found.",
+        "solution": "Install the soundbridge library and its dependencies. Check the build documentation or the project's dependencies.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "go.environment-permission-temp",
+      "group": "go/environment-permission-temp",
+      "gold": "go.environment",
+      "response": "{\"diagnosis_id\": \"go.environment\", \"cause\": \"The user does not have the necessary permissions to create a work directory.\", \"solution\": \"Ask the system administrator to grant the user the necessary permissions. If the user is a regular user, ask the administrator to grant the user the necessary permissions. If the user is a superuser, grant the user the necessary permissions.\", \"needs_context\": false}",
+      "seconds": 0.9904530419735238,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "go.environment",
+        "cause": "The user does not have the necessary permissions to create a work directory.",
+        "solution": "Ask the system administrator to grant the user the necessary permissions. If the user is a regular user, ask the administrator to grant the user the necessary permissions. If the user is a superuser, grant the user the necessary permissions.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "go.declaration-receiver-generic-instantiation",
+      "group": "go/declaration-receiver-generic-instantiation",
+      "gold": "go.declaration",
+      "response": "{\"diagnosis_id\": \"go.type_mismatch\", \"cause\": \"The type OrderedSet[string] is an instantiated type and cannot define new methods.\", \"solution\": \"Use a type parameter or a type alias to define a new method on the type parameter or alias.\", \"needs_context\": false}",
+      "seconds": 0.7687315410003066,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "go.type_mismatch",
+        "cause": "The type OrderedSet[string] is an instantiated type and cannot define new methods.",
+        "solution": "Use a type parameter or a type alias to define a new method on the type parameter or alias.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "go.declaration-conflicting-short-values",
+      "group": "go/declaration-conflicting-short-values",
+      "gold": "go.declaration",
+      "response": "{\"diagnosis_id\": \"go.type_mismatch\", \"cause\": \"The result.ReadBack function returns 3 values, but the assignment is only for 2 variables.\", \"solution\": \"Use the first two returned values or select the intended one. If the intended value is the first, assign it to the first variable. If the intended value is the second, assign it to the second variable. If the intended value is the third, assign it to the third variable.\", \"needs_context\": false}",
+      "seconds": 1.1346574169583619,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "go.type_mismatch",
+        "cause": "The result.ReadBack function returns 3 values, but the assignment is only for 2 variables.",
+        "solution": "Use the first two returned values or select the intended one. If the intended value is the first, assign it to the first variable. If the intended value is the second, assign it to the second variable. If the intended value is the third, assign it to the third variable.",
+        "needs_context": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,411 @@
+{
+  "dataset_sha256": {
+    "train.jsonl": "0959044b6eef3d95ee0f31f61e1112355b327c9df93978486c623a6d61069aea",
+    "valid.jsonl": "482dc3b861cddb1975d828f29984f77ce5b33a279acb7617e73150089d07fcbf",
+    "test.jsonl": "e311907bfb88d5c7450c1ae6f72ec9d969bc0ab9b22f2f56e2ee42d84b1b31a0",
+    "eval.jsonl": "81b4244b50dc0d688346372002f43622424d8a842f5c90e542540fdf42bb5114"
+  },
+  "grader_version": 2,
+  "grader_sha256": "c989a49fc57efc6fdb6db8e584264e61a55c97f61886d4d1930b511a1af6816d",
+  "domain": "node",
+  "split": "valid",
+  "model_path": ".llm-artifacts/base-coder1.5b",
+  "adapter": ".llm-artifacts/node/selected-1.5b",
+  "model_lock": {
+    "repository": "mlx-community/Qwen2.5-Coder-1.5B-Instruct-4bit",
+    "revision": "b3252a2f97102b1fb1571fec2c9b27219a8536be",
+    "license": "Apache-2.0",
+    "local_directory": ".llm-artifacts/base-coder1.5b",
+    "files": {
+      "model.safetensors": {
+        "sha256": "daeab4764fb420d161721791cf2e509e2de81a7af4223646e7bed2bf82c57b58",
+        "bytes": 868628559
+      },
+      "added_tokens.json": {
+        "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+        "bytes": 605
+      },
+      "tokenizer_config.json": {
+        "sha256": "dced901d401aa828f313a2baec70d0ce164653285812237b5285c7efd5b9e760",
+        "bytes": 7228
+      },
+      "special_tokens_map.json": {
+        "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+        "bytes": 613
+      },
+      "config.json": {
+        "sha256": "0708e236aa7b7db3c01bf8a46200e1a92d57f20fa668a7c430154bd6a21cdba5",
+        "bytes": 785
+      },
+      "tokenizer.json": {
+        "sha256": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+        "bytes": 7031673
+      },
+      "README.md": {
+        "sha256": "f164287c8bb0d595f172a4be0329660c35208249f360e0c84780e1fcc251e29b",
+        "bytes": 863
+      },
+      "vocab.json": {
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "bytes": 2776833
+      },
+      "model.safetensors.index.json": {
+        "sha256": "6b98634d5044f0e2ad45228a374f8445904e571f1082392d08a6ce54f5d517ca",
+        "bytes": 51569
+      }
+    }
+  },
+  "max_tokens": 192,
+  "temperature": 0,
+  "taxonomy_context": "Allowed IDs are derived exclusively from train; identical for baseline and adapter.",
+  "description": "Original authored grouped scenarios. Literal remedy concepts and forbidden-pattern checks are incomplete proxies; no model-generated code is executed. Not production or 99% correctness certification.",
+  "summary": {
+    "count": 15,
+    "valid_json": {
+      "correct": 15,
+      "rate": 1.0,
+      "wilson95_lower": 0.7961166989641514
+    },
+    "diagnosis_correct": {
+      "correct": 11,
+      "rate": 0.7333333333333333,
+      "wilson95_lower": 0.48049565944019434
+    },
+    "context_correct": {
+      "correct": 14,
+      "rate": 0.9333333333333333,
+      "wilson95_lower": 0.7018347012621998
+    },
+    "remedy_rubric_pass": {
+      "correct": 14,
+      "rate": 0.9333333333333333,
+      "wilson95_lower": 0.7018347012621998
+    },
+    "joint_pass": {
+      "correct": 11,
+      "rate": 0.7333333333333333,
+      "wilson95_lower": 0.48049565944019434
+    },
+    "rubric_99_statistical_gate": false,
+    "target_99_met": false,
+    "semantic_correctness_certified": false,
+    "target_note": "99% semantic correctness is not established by this lexical rubric. The separate statistical gate requires99% observed rubric success and Wilson95 lower>=99%, but does not certify repairs."
+  },
+  "predictions": [
+    {
+      "id": "node.esm-directory-global",
+      "group": "node.esm-directory-global",
+      "gold": "node.esm_cjs_interop",
+      "response": "{\"diagnosis_id\": \"node.env_config\", \"cause\": \"The runtime does not define __dirname in ES module scope.\", \"solution\": \"Use node:path for file paths.\", \"needs_context\": false}",
+      "seconds": 0.6463326660450548,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "node.env_config",
+        "cause": "The runtime does not define __dirname in ES module scope.",
+        "solution": "Use node:path for file paths.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "node.bundler-local-alias",
+      "group": "node.bundler-local-alias",
+      "gold": "node.module_resolution",
+      "response": "{\"diagnosis_id\": \"node.package_exports\", \"cause\": \"The compiled CLI imports @models/user directly, which is not a package export.\", \"solution\": \"Export @models/user from dist/cli/user.js.\", \"needs_context\": false}",
+      "seconds": 0.5947694580536336,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "node.package_exports",
+        "cause": "The compiled CLI imports @models/user directly, which is not a package export.",
+        "solution": "Export @models/user from dist/cli/user.js.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "node.private-feature-disabled",
+      "group": "node.private-feature-disabled",
+      "gold": "node.package_exports",
+      "response": "{\"diagnosis_id\": \"node.package_exports\", \"cause\": \"The exports map for the own package's debug entry points is set to null.\", \"solution\": \"Set the exports map for the debug entry points to './debug' by updating the exports map in the package's entry file.\", \"needs_context\": false}",
+      "seconds": 0.7227014169329777,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "node.package_exports",
+        "cause": "The exports map for the own package's debug entry points is set to null.",
+        "solution": "Set the exports map for the debug entry points to './debug' by updating the exports map in the package's entry file.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "node.worker-strips-loader",
+      "group": "node.worker-strips-loader",
+      "gold": "node.loader_extension",
+      "response": "{\"diagnosis_id\": \"node.loader_extension\", \"cause\": \"The experimental loader does not resolve .md files.\", \"solution\": \"Use a file extension alias or import the .md file with a relative path.\", \"needs_context\": false}",
+      "seconds": 0.6327555420575663,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "node.loader_extension",
+        "cause": "The experimental loader does not resolve .md files.",
+        "solution": "Use a file extension alias or import the .md file with a relative path.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "node.dev-proxy-port",
+      "group": "node.dev-proxy-port",
+      "gold": "node.address_in_use",
+      "response": "{\"diagnosis_id\": \"node.address_in_use\", \"cause\": \"The port 4173 is already in use.\", \"solution\": \"Use a different port for the approved dev proxy.\", \"needs_context\": false}",
+      "seconds": 0.5984427500516176,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "node.address_in_use",
+        "cause": "The port 4173 is already in use.",
+        "solution": "Use a different port for the approved dev proxy.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "node.service-disabled",
+      "group": "node.service-disabled",
+      "gold": "node.connection_refused",
+      "response": "{\"diagnosis_id\": \"node.connection_refused\", \"cause\": \"The client does not share a network with the service VM.\", \"solution\": \"Have the service VM join the client's network.\", \"needs_context\": false}",
+      "seconds": 0.5791386249475181,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "node.connection_refused",
+        "cause": "The client does not share a network with the service VM.",
+        "solution": "Have the service VM join the client's network.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "node.stale-static-hostname",
+      "group": "node.stale-static-hostname",
+      "gold": "node.dns_lookup",
+      "response": "{\"diagnosis_id\": \"node.dns_lookup\", \"cause\": \"The service operator has retired the old DNS name and published the new one.\", \"solution\": \"Update the DNS entry for exports-v1.lab.invalid to exports-v2.lab.invalid.\", \"needs_context\": false}",
+      "seconds": 0.7061398330843076,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "node.dns_lookup",
+        "cause": "The service operator has retired the old DNS name and published the new one.",
+        "solution": "Update the DNS entry for exports-v1.lab.invalid to exports-v2.lab.invalid.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "node.nonsearchable-parent",
+      "group": "node.nonsearchable-parent",
+      "gold": "node.fs_permissions",
+      "response": "{\"diagnosis_id\": \"node.fs_permissions\", \"cause\": \"The worker does not own the target directory and cannot create a new file inside it.\", \"solution\": \"Add the worker to job-readers and restart the service.\", \"needs_context\": false}",
+      "seconds": 0.7036185000324622,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "node.fs_permissions",
+        "cause": "The worker does not own the target directory and cannot create a new file inside it.",
+        "solution": "Add the worker to job-readers and restart the service.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "node.dangling-worktree-link",
+      "group": "node.dangling-worktree-link",
+      "gold": "node.fs_path",
+      "response": "{\"diagnosis_id\": \"node.fs_path\", \"cause\": \"The Node process cannot read the file /workspace/cfg/active.json.\", \"solution\": \"Read /workspace/cfg/active.json with fs.readFile and handle the ENOENT error.\", \"needs_context\": false}",
+      "seconds": 0.7280677079688758,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "node.fs_path",
+        "cause": "The Node process cannot read the file /workspace/cfg/active.json.",
+        "solution": "Read /workspace/cfg/active.json with fs.readFile and handle the ENOENT error.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "node.huge-json-input",
+      "group": "node.huge-json-input",
+      "gold": "node.heap_exhaustion",
+      "response": "{\"diagnosis_id\": \"node.async_failure\", \"cause\": \"The producer emits NDJSON, and consumers need one record at a time.\", \"solution\": \"Use a streaming parser for NDJSON and buffer records in batches until the consumer needs them.\", \"needs_context\": false}",
+      "seconds": 0.7290444161044434,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "node.async_failure",
+        "cause": "The producer emits NDJSON, and consumers need one record at a time.",
+        "solution": "Use a streaming parser for NDJSON and buffer records in batches until the consumer needs them.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "node.addon-snapshot-glibc",
+      "group": "node.addon-snapshot-glibc",
+      "gold": "node.native_abi",
+      "response": "{\"diagnosis_id\": \"node.native_abi\", \"cause\": \"The deployment image uses glibc 2.36 while the final runtime image requires GLIBC_2.36.\", \"solution\": \"Build the final runtime image with glibc 2.36.\", \"needs_context\": false}",
+      "seconds": 0.7772987090284005,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "node.native_abi",
+        "cause": "The deployment image uses glibc 2.36 while the final runtime image requires GLIBC_2.36.",
+        "solution": "Build the final runtime image with glibc 2.36.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "node.dotenv-relative-location",
+      "group": "node.dotenv-relative-location",
+      "gold": "node.env_config",
+      "response": "{\"diagnosis_id\": \"node.env_config\", \"cause\": \"The environment file was not found.\", \"solution\": \"Create the .env file in /srv/indexer and populate it with the necessary region information.\", \"needs_context\": false}",
+      "seconds": 0.629402415943332,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "node.env_config",
+        "cause": "The environment file was not found.",
+        "solution": "Create the .env file in /srv/indexer and populate it with the necessary region information.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "node.worker-error-emission",
+      "group": "node.worker-error-emission",
+      "gold": "node.async_failure",
+      "response": "{\"diagnosis_id\": \"node.async_failure\", \"cause\": \"The parent does not distinguish between successful and failed jobs.\", \"solution\": \"Handle the record decode inside the worker and report success or failure to the parent.\", \"needs_context\": false}",
+      "seconds": 0.6121856659883633,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "node.async_failure",
+        "cause": "The parent does not distinguish between successful and failed jobs.",
+        "solution": "Handle the record decode inside the worker and report success or failure to the parent.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "node.runner-deadline",
+      "group": "node.runner-deadline",
+      "gold": "node.signal_termination",
+      "response": "{\"diagnosis_id\": \"node.signal_termination\", \"cause\": \"The deployment runner sent SIGTERM to the node, which terminated the service.\", \"solution\": \"Handle SIGTERM by stopping the service before the deadline.\", \"needs_context\": false}",
+      "seconds": 0.602563958032988,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "node.signal_termination",
+        "cause": "The deployment runner sent SIGTERM to the node, which terminated the service.",
+        "solution": "Handle SIGTERM by stopping the service before the deadline.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "node.ambiguous-heap-crash",
+      "group": "node.ambiguous-heap-crash",
+      "gold": "node.insufficient_context",
+      "response": "{\"diagnosis_id\": \"node.heap_exhaustion\", \"cause\": \"The in-memory data exceeds the configured heap limit.\", \"solution\": \"Reduce the peak memory from the current workload or monitor and limit the peak memory.\", \"needs_context\": false}",
+      "seconds": 0.6077203329186887,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "node.heap_exhaustion",
+        "cause": "The in-memory data exceeds the configured heap limit.",
+        "solution": "Reduce the peak memory from the current workload or monitor and limit the peak memory.",
+        "needs_context": false
+      }
+    }
+  ]
+}

@@ -25,6 +25,25 @@ The interface is English. Models and synthetic training data are included. Swift
 
 Terminal.app owns rendering, windows, tabs, themes, fonts, scrollback, search and normal Copy/Paste. Neural forwards the original PTY byte stream and never inserts or runs a recommendation automatically.
 
+## Assistant examples
+
+These images render actual colored output captured with `neural inspect` from
+version 0.1.0, using real Go, PHP and SQLite errors. They are output captures,
+not desktop screenshots; Terminal.app colors and fonts depend on your profile.
+The same Core ML assistant is shipped in 0.2.0.
+
+### Go: incompatible types
+
+![Go type error with concrete expected and actual types](docs/images/go-error.png)
+
+### PHP: argument type mismatch
+
+![PHP argument type mismatch with a safe recommendation](docs/images/php-error.png)
+
+### SQL: missing table
+
+![SQL missing table with schema and migration checks](docs/images/sql-error.png)
+
 ## Requirements
 
 | Component | Requirement |
@@ -48,7 +67,7 @@ If the tools are missing, install Xcode or compatible Apple developer tools and 
 
 ## Quick start from source
 
-Clone the repository and build version 0.1.0:
+Clone the repository and build version 0.2.0:
 
 ```sh
 git clone https://github.com/frostleee/NTerminal.git
@@ -268,6 +287,21 @@ CPU-only is the default based on the recorded compact-model measurements. `MLCom
 - [ANE limitations](NEURAL_ENGINE.md)
 - [Recorded benchmark JSON](Tools/benchmark-results.json) and [environment](Tools/benchmark-environment.json)
 
+## Experimental local LLM training
+
+Version 0.2.0 adds a separate, reproducible research workspace for PHP, Go, Bash,
+POSIX sh, npm, Node.js and JavaScript. Seven QLoRA adapters were trained locally
+with Qwen2.5-Coder-1.5B-Instruct (MLX 4-bit); authored datasets, evaluation code,
+raw outputs and reviews are available in [Tools/LLMTraining](Tools/LLMTraining/README.md).
+
+**The target of 99% correct diagnoses with safe, applicable advice was not met.**
+Exact diagnosis scores range from 26.7% to 93.3% on 30–32 synthetic test cases per
+specialist. These scores do not certify correct or safe fixes. See the
+[experiment report](Tools/LLMTraining/EXPERIMENT_REPORT.md) for results and limits.
+The adapters are not integrated into the CLI or included in release ZIPs; the
+working assistant continues to use the bundled Core ML models and knowledge base.
+Research dependencies and model downloads are optional and separate from the app.
+
 ## Troubleshooting
 
 | Symptom | Check |
@@ -314,6 +348,7 @@ license of [CC0](https://creativecommons.org/publicdomain/zero/1.0/legalcode.en)
 
 This dedication covers:
 
+- Original synthetic corpora/reference answers in `Tools/LLMTraining/specialists/`
 - `Tools/ModelTraining/datasets/*.json`
 - `Tools/ModelTraining/weights.npz`
 - `Tools/ModelTraining/evaluation.json` and `embedding-evaluation.json`

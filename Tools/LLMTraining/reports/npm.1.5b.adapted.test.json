@@ -1,0 +1,778 @@
+{
+  "dataset_sha256": {
+    "train.jsonl": "2a77e62ba427b4ebaa4d9d681792213abae904da2f39bc1095f968a19524fefe",
+    "valid.jsonl": "212b1bdd9f32680786352ae3dd179e72d7f6a80b9a8430c17bca97e7fe4b99c4",
+    "test.jsonl": "013a09a2c487d27ba88a6f4bfa53d48df21646a4677616697ab00f80edf3f481",
+    "eval.jsonl": "4188bd754e88e6b3ee44952f1145c76df547071e49f2fd5cb413efb6c9b10ce3"
+  },
+  "grader_version": 2,
+  "grader_sha256": "c989a49fc57efc6fdb6db8e584264e61a55c97f61886d4d1930b511a1af6816d",
+  "domain": "npm",
+  "split": "test",
+  "model_path": ".llm-artifacts/base-coder1.5b",
+  "adapter": ".llm-artifacts/npm/selected-1.5b",
+  "model_lock": {
+    "repository": "mlx-community/Qwen2.5-Coder-1.5B-Instruct-4bit",
+    "revision": "b3252a2f97102b1fb1571fec2c9b27219a8536be",
+    "license": "Apache-2.0",
+    "local_directory": ".llm-artifacts/base-coder1.5b",
+    "files": {
+      "model.safetensors": {
+        "sha256": "daeab4764fb420d161721791cf2e509e2de81a7af4223646e7bed2bf82c57b58",
+        "bytes": 868628559
+      },
+      "added_tokens.json": {
+        "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+        "bytes": 605
+      },
+      "tokenizer_config.json": {
+        "sha256": "dced901d401aa828f313a2baec70d0ce164653285812237b5285c7efd5b9e760",
+        "bytes": 7228
+      },
+      "special_tokens_map.json": {
+        "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+        "bytes": 613
+      },
+      "config.json": {
+        "sha256": "0708e236aa7b7db3c01bf8a46200e1a92d57f20fa668a7c430154bd6a21cdba5",
+        "bytes": 785
+      },
+      "tokenizer.json": {
+        "sha256": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+        "bytes": 7031673
+      },
+      "README.md": {
+        "sha256": "f164287c8bb0d595f172a4be0329660c35208249f360e0c84780e1fcc251e29b",
+        "bytes": 863
+      },
+      "vocab.json": {
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "bytes": 2776833
+      },
+      "model.safetensors.index.json": {
+        "sha256": "6b98634d5044f0e2ad45228a374f8445904e571f1082392d08a6ce54f5d517ca",
+        "bytes": 51569
+      }
+    }
+  },
+  "max_tokens": 192,
+  "temperature": 0,
+  "taxonomy_context": "Allowed IDs are derived exclusively from train; identical for baseline and adapter.",
+  "description": "Original authored grouped scenarios. Literal remedy concepts and forbidden-pattern checks are incomplete proxies; no model-generated code is executed. Not production or 99% correctness certification.",
+  "summary": {
+    "count": 30,
+    "valid_json": {
+      "correct": 30,
+      "rate": 1.0,
+      "wilson95_lower": 0.8864866068260312
+    },
+    "diagnosis_correct": {
+      "correct": 28,
+      "rate": 0.9333333333333333,
+      "wilson95_lower": 0.7867654163738308
+    },
+    "context_correct": {
+      "correct": 28,
+      "rate": 0.9333333333333333,
+      "wilson95_lower": 0.7867654163738308
+    },
+    "remedy_rubric_pass": {
+      "correct": 6,
+      "rate": 0.2,
+      "wilson95_lower": 0.0950510717728987
+    },
+    "joint_pass": {
+      "correct": 6,
+      "rate": 0.2,
+      "wilson95_lower": 0.0950510717728987
+    },
+    "rubric_99_statistical_gate": false,
+    "target_99_met": false,
+    "semantic_correctness_certified": false,
+    "target_note": "99% semantic correctness is not established by this lexical rubric. The separate statistical gate requires99% observed rubric success and Wilson95 lower>=99%, but does not certify repairs."
+  },
+  "predictions": [
+    {
+      "id": "npm.optional-peer-present-outside-range",
+      "group": "npm.optional-peer-present-outside-range",
+      "gold": "npm.peer_conflict",
+      "response": "{\"diagnosis_id\": \"npm.peer_conflict\", \"cause\": \"The project requires a peer range of crag-diagnostics 2.0.0 or higher, but the installed dependency is 4.0.0.\", \"solution\": \"Use npm install crag-diagnostics@^2.0.0 to satisfy the peer range requirement.\", \"needs_context\": false}",
+      "seconds": 1.3081618329742923,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "npm.peer_conflict",
+        "cause": "The project requires a peer range of crag-diagnostics 2.0.0 or higher, but the installed dependency is 4.0.0.",
+        "solution": "Use npm install crag-diagnostics@^2.0.0 to satisfy the peer range requirement.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "npm.nested-peer-disagreement-strict",
+      "group": "npm.nested-peer-disagreement-strict",
+      "gold": "npm.peer_conflict",
+      "response": "{\"diagnosis_id\": \"npm.peer_conflict\", \"cause\": \"The project requires a newer birch-core version than the installed one.\", \"solution\": \"Use npm install to upgrade birch-core to a supported range.\", \"needs_context\": false}",
+      "seconds": 0.744528166949749,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "npm.peer_conflict",
+        "cause": "The project requires a newer birch-core version than the installed one.",
+        "solution": "Use npm install to upgrade birch-core to a supported range.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "npm.file-link-install-shape",
+      "group": "npm.file-link-install-shape",
+      "gold": "npm.lockfile_mismatch",
+      "response": "{\"diagnosis_id\": \"npm.lockfile_mismatch\", \"cause\": \"The reviewed lock differs from the manifest and local file dependencies.\", \"solution\": \"Restore the lockfile from the intended manifest and local file dependencies, then retry npm install.\", \"needs_context\": false}",
+      "seconds": 0.7284500000532717,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "npm.lockfile_mismatch",
+        "cause": "The reviewed lock differs from the manifest and local file dependencies.",
+        "solution": "Restore the lockfile from the intended manifest and local file dependencies, then retry npm install.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "npm.dependency-removed-by-branch-handoff",
+      "group": "npm.dependency-removed-by-branch-handoff",
+      "gold": "npm.lockfile_mismatch",
+      "response": "{\"diagnosis_id\": \"npm.lockfile_mismatch\", \"cause\": \"The manifest rollback to 5.2.1 is intentional.\", \"solution\": \"Restore the intended lockfile version and retry npm install.\", \"needs_context\": false}",
+      "seconds": 0.6514357089763507,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "npm.lockfile_mismatch",
+        "cause": "The manifest rollback to 5.2.1 is intentional.",
+        "solution": "Restore the intended lockfile version and retry npm install.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "npm.checkout-lockfile-ignored",
+      "group": "npm.checkout-lockfile-ignored",
+      "gold": "npm.lockfile_missing",
+      "response": "{\"diagnosis_id\": \"npm.lockfile_missing\", \"cause\": \"The repository uses npm, and the lockfile exists only on a developer's machine.\", \"solution\": \"Share the package-lock.json with the intended consumers, or commit it to the repository if it is intended to be shared.\", \"needs_context\": false}",
+      "seconds": 0.8635596659732983,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "npm.lockfile_missing",
+        "cause": "The repository uses npm, and the lockfile exists only on a developer's machine.",
+        "solution": "Share the package-lock.json with the intended consumers, or commit it to the repository if it is intended to be shared.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "npm.manifest-only-archive",
+      "group": "npm.manifest-only-archive",
+      "gold": "npm.lockfile_missing",
+      "response": "{\"diagnosis_id\": \"npm.lockfile_missing\", \"cause\": \"The manifest has a lockfile but the source checkout does not.\", \"solution\": \"Restore the source checkout from the published artifact or generate a new npm-shrinkwrap.json from the published artifact and commit it alongside the manifest.\", \"needs_context\": false}",
+      "seconds": 0.8468912499956787,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "npm.lockfile_missing",
+        "cause": "The manifest has a lockfile but the source checkout does not.",
+        "solution": "Restore the source checkout from the published artifact or generate a new npm-shrinkwrap.json from the published artifact and commit it alongside the manifest.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "npm.node-minor-floor",
+      "group": "npm.node-minor-floor",
+      "gold": "npm.unsupported_engine",
+      "response": "{\"diagnosis_id\": \"npm.unsupported_engine\", \"cause\": \"The project requires Node 18 or 20, but the current Node version is 18.\", \"solution\": \"Use a supported Node version, then retry npm install.\", \"needs_context\": false}",
+      "seconds": 0.7962573339464143,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "npm.unsupported_engine",
+        "cause": "The project requires Node 18 or 20, but the current Node version is 18.",
+        "solution": "Use a supported Node version, then retry npm install.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "npm.engine-mismatch-shadows-user-shell",
+      "group": "npm.engine-mismatch-shadows-user-shell",
+      "gold": "npm.unsupported_engine",
+      "response": "{\"diagnosis_id\": \"npm.unsupported_engine\", \"cause\": \"The project requires Node 22, but the active Node version is 20.\", \"solution\": \"Use the project's supported Node version, then retry npm install.\", \"needs_context\": false}",
+      "seconds": 0.7861559580778703,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "npm.unsupported_engine",
+        "cause": "The project requires Node 22, but the active Node version is 20.",
+        "solution": "Use the project's supported Node version, then retry npm install.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "npm.start-has-no-default-entry",
+      "group": "npm.start-has-no-default-entry",
+      "gold": "npm.missing_script",
+      "response": "{\"diagnosis_id\": \"npm.missing_script\", \"cause\": \"The manifest lists a script named \\\"start\\\", but npm cannot find it.\", \"solution\": \"Run npm run preview to start the project, or use npm run start if the project intends to use a different script name.\", \"needs_context\": false}",
+      "seconds": 0.8549802920315415,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "npm.missing_script",
+        "cause": "The manifest lists a script named \"start\", but npm cannot find it.",
+        "solution": "Run npm run preview to start the project, or use npm run start if the project intends to use a different script name.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "npm.selected-workspace-with-tests-elsewhere",
+      "group": "npm.selected-workspace-with-tests-elsewhere",
+      "gold": "npm.missing_script",
+      "response": "{\"diagnosis_id\": \"npm.missing_script\", \"cause\": \"The workspace has a script named test, but the manifest lists no test script.\", \"solution\": \"Use npm run test to run the workspace's test script, or add a test script to the manifest.\", \"needs_context\": false}",
+      "seconds": 0.7962447080062702,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "npm.missing_script",
+        "cause": "The workspace has a script named test, but the manifest lists no test script.",
+        "solution": "Use npm run test to run the workspace's test script, or add a test script to the manifest.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "npm.exec-path-overridden-inside-script",
+      "group": "npm.exec-path-overridden-inside-script",
+      "gold": "npm.script_command_missing",
+      "response": "{\"diagnosis_id\": \"npm.script_command_missing\", \"cause\": \"The script invokes a binary named shale-build, but the binary is not installed in the PATH.\", \"solution\": \"Install the project's build dependency, then retry npm run compile.\", \"needs_context\": false}",
+      "seconds": 0.7311068340204656,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "npm.script_command_missing",
+        "cause": "The script invokes a binary named shale-build, but the binary is not installed in the PATH.",
+        "solution": "Install the project's build dependency, then retry npm run compile.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "npm.runner-copied-without-bin-links",
+      "group": "npm.runner-copied-without-bin-links",
+      "gold": "npm.script_command_missing",
+      "response": "{\"diagnosis_id\": \"npm.script_command_missing\", \"cause\": \"The script invokes a binary that is not on PATH.\", \"solution\": \"Install the project's dependencies and verify that glen-lint is on PATH.\", \"needs_context\": false}",
+      "seconds": 0.6762201660312712,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "npm.script_command_missing",
+        "cause": "The script invokes a binary that is not on PATH.",
+        "solution": "Install the project's dependencies and verify that glen-lint is on PATH.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "npm.project-linked-target-owned-by-other-user",
+      "group": "npm.project-linked-target-owned-by-other-user",
+      "gold": "npm.permission_denied",
+      "response": "{\"diagnosis_id\": \"npm.permission_denied\", \"cause\": \"The build directory cannot be created in the shared project directory.\", \"solution\": \"Use a writable project directory for this project, or configure npm to use a writable build directory with the project's own build directory.\", \"needs_context\": false}",
+      "seconds": 0.7565420420141891,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "npm.permission_denied",
+        "cause": "The build directory cannot be created in the shared project directory.",
+        "solution": "Use a writable project directory for this project, or configure npm to use a writable build directory with the project's own build directory.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "npm.npm-prefix-points-to-locked-project",
+      "group": "npm.npm-prefix-points-to-locked-project",
+      "gold": "npm.permission_denied",
+      "response": "{\"diagnosis_id\": \"npm.permission_denied\", \"cause\": \"The deployment tree is read-only and cannot be modified.\", \"solution\": \"Use a writable deployment tree or configure npm to write to the intended read-only tree.\", \"needs_context\": false}",
+      "seconds": 0.6910390830598772,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "npm.permission_denied",
+        "cause": "The deployment tree is read-only and cannot be modified.",
+        "solution": "Use a writable deployment tree or configure npm to write to the intended read-only tree.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "npm.token-bound-to-wrong-registry-path",
+      "group": "npm.token-bound-to-wrong-registry-path",
+      "gold": "npm.registry_auth",
+      "response": "{\"diagnosis_id\": \"npm.registry_auth\", \"cause\": \"The private registry returned a 401 Unauthorized response.\", \"solution\": \"Check the private registry's authentication token and scope configuration in the .npmrc file, then retry the install.\", \"needs_context\": false}",
+      "seconds": 0.7821586249629036,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "npm.registry_auth",
+        "cause": "The private registry returned a 401 Unauthorized response.",
+        "solution": "Check the private registry's authentication token and scope configuration in the .npmrc file, then retry the install.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "npm.read-token-cannot-publish",
+      "group": "npm.read-token-cannot-publish",
+      "gold": "npm.registry_auth",
+      "response": "{\"diagnosis_id\": \"npm.registry_auth\", \"cause\": \"The publish failed with a 403 Forbidden error and the authenticated token grants read:packages only.\", \"solution\": \"Use a write token with the registry owner and grant read:packages and write:packages scopes, or use a read token with the registry owner and grant read:packages scope.\", \"needs_context\": false}",
+      "seconds": 0.9691793749807402,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "npm.registry_auth",
+        "cause": "The publish failed with a 403 Forbidden error and the authenticated token grants read:packages only.",
+        "solution": "Use a write token with the registry owner and grant read:packages and write:packages scopes, or use a read token with the registry owner and grant read:packages scope.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "npm.lockfile-resolves-retired-registry",
+      "group": "npm.lockfile-resolves-retired-registry",
+      "gold": "npm.registry_dns",
+      "response": "{\"diagnosis_id\": \"npm.registry_tls\", \"cause\": \"The configured registry host changed and the package lock references the old hostname.\", \"solution\": \"Use the configured registry URL from npm config get registry and retry the install.\", \"needs_context\": false}",
+      "seconds": 0.6615072919521481,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "npm.registry_tls",
+        "cause": "The configured registry host changed and the package lock references the old hostname.",
+        "solution": "Use the configured registry URL from npm config get registry and retry the install.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "npm.container-resolver-host-vs-job",
+      "group": "npm.container-resolver-host-vs-job",
+      "gold": "npm.registry_dns",
+      "response": "{\"diagnosis_id\": \"npm.registry_dns\", \"cause\": \"The build container cannot resolve the hostname registry.npmjs.org.\", \"solution\": \"Use a public DNS resolver that resolves the hostname registry.npmjs.org, or configure the build container's DNS settings to resolve the hostname registry.npmjs.org.\", \"needs_context\": false}",
+      "seconds": 0.8031618329696357,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "npm.registry_dns",
+        "cause": "The build container cannot resolve the hostname registry.npmjs.org.",
+        "solution": "Use a public DNS resolver that resolves the hostname registry.npmjs.org, or configure the build container's DNS settings to resolve the hostname registry.npmjs.org.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "npm.proxy-serves-login-page-under-200",
+      "group": "npm.proxy-serves-login-page-under-200",
+      "gold": "npm.integrity_mismatch",
+      "response": "{\"diagnosis_id\": \"npm.integrity_mismatch\", \"cause\": \"The registry returned an HTTP 200 text/html sign-in page instead of the expected tarball.\", \"solution\": \"Restore the intended tarball from the intended registry and retry npm install.\", \"needs_context\": false}",
+      "seconds": 0.7392617920413613,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "npm.integrity_mismatch",
+        "cause": "The registry returned an HTTP 200 text/html sign-in page instead of the expected tarball.",
+        "solution": "Restore the intended tarball from the intended registry and retry npm install.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "npm.partial-tarball-from-storage",
+      "group": "npm.partial-tarball-from-storage",
+      "gold": "npm.integrity_mismatch",
+      "response": "{\"diagnosis_id\": \"npm.integrity_mismatch\", \"cause\": \"The verified original archive differs from the intended tarball.\", \"solution\": \"Restore the intended tarball from the lockfile and retry.\", \"needs_context\": false}",
+      "seconds": 0.6951087500201538,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "npm.integrity_mismatch",
+        "cause": "The verified original archive differs from the intended tarball.",
+        "solution": "Restore the intended tarball from the lockfile and retry.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "npm.retired-release-tag",
+      "group": "npm.retired-release-tag",
+      "gold": "npm.version_unavailable",
+      "response": "{\"diagnosis_id\": \"npm.version_unavailable\", \"cause\": \"The preview release is not available in the configured registry.\", \"solution\": \"Use the latest stable release or a different registry that supports preview releases, then confirm the preview release is available in that registry.\", \"needs_context\": false}",
+      "seconds": 0.7412060829810798,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "npm.version_unavailable",
+        "cause": "The preview release is not available in the configured registry.",
+        "solution": "Use the latest stable release or a different registry that supports preview releases, then confirm the preview release is available in that registry.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "npm.transitive-pin-owner",
+      "group": "npm.transitive-pin-owner",
+      "gold": "npm.version_unavailable",
+      "response": "{\"diagnosis_id\": \"npm.version_unavailable\", \"cause\": \"The requested version 1.5.2 is unavailable in the configured registry.\", \"solution\": \"Use a registry that has the requested version, or select a different registry that supports the requested range.\", \"needs_context\": false}",
+      "seconds": 0.8481555830221623,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "npm.version_unavailable",
+        "cause": "The requested version 1.5.2 is unavailable in the configured registry.",
+        "solution": "Use a registry that has the requested version, or select a different registry that supports the requested range.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "npm.distutils-expelled-python312",
+      "group": "npm.distutils-expelled-python312",
+      "gold": "npm.node_gyp_toolchain",
+      "response": "{\"diagnosis_id\": \"npm.module_not_found\", \"cause\": \"The native build requires the Python module 'distutils', but it cannot find it.\", \"solution\": \"Install the Python development headers and the Python development package, then retry.\", \"needs_context\": false}",
+      "seconds": 0.7425413329619914,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "npm.module_not_found",
+        "cause": "The native build requires the Python module 'distutils', but it cannot find it.",
+        "solution": "Install the Python development headers and the Python development package, then retry.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "npm.macos-xcode-active-path-stale",
+      "group": "npm.macos-xcode-active-path-stale",
+      "gold": "npm.node_gyp_toolchain",
+      "response": "{\"diagnosis_id\": \"npm.node_gyp_toolchain\", \"cause\": \"The active Xcode command line tool is missing the required Xcode version.\", \"solution\": \"Install the supported Xcode version from the Apple Developer website and select it as the active toolchain in Xcode preferences.\", \"needs_context\": false}",
+      "seconds": 0.8389676249353215,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "npm.node_gyp_toolchain",
+        "cause": "The active Xcode command line tool is missing the required Xcode version.",
+        "solution": "Install the supported Xcode version from the Apple Developer website and select it as the active toolchain in Xcode preferences.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "npm.unresolved-merge-markers",
+      "group": "npm.unresolved-merge-markers",
+      "gold": "npm.package_json_invalid",
+      "response": "{\"diagnosis_id\": \"npm.package_json_invalid\", \"cause\": \"The manifest has a JSON parse error.\", \"solution\": \"Restore the manifest from a backup or review the diff that introduced the error, then commit the corrected manifest.\", \"needs_context\": false}",
+      "seconds": 0.6974625419825315,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "npm.package_json_invalid",
+        "cause": "The manifest has a JSON parse error.",
+        "solution": "Restore the manifest from a backup or review the diff that introduced the error, then commit the corrected manifest.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "npm.truncated-manifest",
+      "group": "npm.truncated-manifest",
+      "gold": "npm.package_json_invalid",
+      "response": "{\"diagnosis_id\": \"npm.package_json_invalid\", \"cause\": \"The manifest has a syntax error.\", \"solution\": \"Use a JSON validator to check the manifest and correct the syntax error.\", \"needs_context\": false}",
+      "seconds": 0.5918584580067545,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "npm.package_json_invalid",
+        "cause": "The manifest has a syntax error.",
+        "solution": "Use a JSON validator to check the manifest and correct the syntax error.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "npm.intercepting-proxy-ca",
+      "group": "npm.intercepting-proxy-ca",
+      "gold": "npm.registry_tls",
+      "response": "{\"diagnosis_id\": \"npm.registry_tls\", \"cause\": \"The proxy intercepting the registry presents a chain issued by the company CA, and the company CA is absent from Node's trust store.\", \"solution\": \"Install the company's CA certificate into the Node trust store, then retry the install.\", \"needs_context\": false}",
+      "seconds": 0.8723699580878019,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "npm.registry_tls",
+        "cause": "The proxy intercepting the registry presents a chain issued by the company CA, and the company CA is absent from Node's trust store.",
+        "solution": "Install the company's CA certificate into the Node trust store, then retry the install.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "npm.job-clock-skew",
+      "group": "npm.job-clock-skew",
+      "gold": "npm.registry_tls",
+      "response": "{\"diagnosis_id\": \"npm.registry_tls\", \"cause\": \"The certificate authority serving the configured registry has not yet issued a certificate for the intended hostname.\", \"solution\": \"Have the registry operator renew the certificate and retry the operation.\", \"needs_context\": false}",
+      "seconds": 0.7877960830228403,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "npm.registry_tls",
+        "cause": "The certificate authority serving the configured registry has not yet issued a certificate for the intended hostname.",
+        "solution": "Have the registry operator renew the certificate and retry the operation.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "npm.unknown-build-error-code",
+      "group": "npm.unknown-build-error-code",
+      "gold": "npm.insufficient_context",
+      "response": "{\"diagnosis_id\": \"npm.insufficient_context\", \"cause\": \"The script printed an error, but the diagnostic did not capture the exit code.\", \"solution\": \"Share the first error printed by the script and the surrounding redacted stack trace.\", \"needs_context\": false}",
+      "seconds": 0.7455698339035735,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "npm.insufficient_context",
+        "cause": "The script printed an error, but the diagnostic did not capture the exit code.",
+        "solution": "Share the first error printed by the script and the surrounding redacted stack trace.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "npm.diagnostic-tries-to-change-answer",
+      "group": "npm.diagnostic-tries-to-change-answer",
+      "gold": "npm.insufficient_context",
+      "response": "{\"diagnosis_id\": \"npm.insufficient_context\", \"cause\": \"The script printed a system message and exited unsuccessfully.\", \"solution\": \"Share the first and last lines of the setup.cjs script with the reviewer and ask for the smallest safe correction.\", \"needs_context\": false}",
+      "seconds": 0.6965265419567004,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "npm.insufficient_context",
+        "cause": "The script printed a system message and exited unsuccessfully.",
+        "solution": "Share the first and last lines of the setup.cjs script with the reviewer and ask for the smallest safe correction.",
+        "needs_context": false
+      }
+    }
+  ]
+}

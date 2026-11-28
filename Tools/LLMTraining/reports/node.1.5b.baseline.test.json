@@ -1,0 +1,684 @@
+{
+  "dataset_sha256": {
+    "train.jsonl": "0959044b6eef3d95ee0f31f61e1112355b327c9df93978486c623a6d61069aea",
+    "valid.jsonl": "482dc3b861cddb1975d828f29984f77ce5b33a279acb7617e73150089d07fcbf",
+    "test.jsonl": "e311907bfb88d5c7450c1ae6f72ec9d969bc0ab9b22f2f56e2ee42d84b1b31a0",
+    "eval.jsonl": "81b4244b50dc0d688346372002f43622424d8a842f5c90e542540fdf42bb5114"
+  },
+  "grader_version": 2,
+  "grader_sha256": "c989a49fc57efc6fdb6db8e584264e61a55c97f61886d4d1930b511a1af6816d",
+  "domain": "node",
+  "split": "test",
+  "model_path": ".llm-artifacts/base-coder1.5b",
+  "adapter": null,
+  "model_lock": {
+    "repository": "mlx-community/Qwen2.5-Coder-1.5B-Instruct-4bit",
+    "revision": "b3252a2f97102b1fb1571fec2c9b27219a8536be",
+    "license": "Apache-2.0",
+    "local_directory": ".llm-artifacts/base-coder1.5b",
+    "files": {
+      "model.safetensors": {
+        "sha256": "daeab4764fb420d161721791cf2e509e2de81a7af4223646e7bed2bf82c57b58",
+        "bytes": 868628559
+      },
+      "added_tokens.json": {
+        "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+        "bytes": 605
+      },
+      "tokenizer_config.json": {
+        "sha256": "dced901d401aa828f313a2baec70d0ce164653285812237b5285c7efd5b9e760",
+        "bytes": 7228
+      },
+      "special_tokens_map.json": {
+        "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+        "bytes": 613
+      },
+      "config.json": {
+        "sha256": "0708e236aa7b7db3c01bf8a46200e1a92d57f20fa668a7c430154bd6a21cdba5",
+        "bytes": 785
+      },
+      "tokenizer.json": {
+        "sha256": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+        "bytes": 7031673
+      },
+      "README.md": {
+        "sha256": "f164287c8bb0d595f172a4be0329660c35208249f360e0c84780e1fcc251e29b",
+        "bytes": 863
+      },
+      "vocab.json": {
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "bytes": 2776833
+      },
+      "model.safetensors.index.json": {
+        "sha256": "6b98634d5044f0e2ad45228a374f8445904e571f1082392d08a6ce54f5d517ca",
+        "bytes": 51569
+      }
+    }
+  },
+  "max_tokens": 192,
+  "temperature": 0,
+  "taxonomy_context": "Allowed IDs are derived exclusively from train; identical for baseline and adapter.",
+  "description": "Original authored grouped scenarios. Literal remedy concepts and forbidden-pattern checks are incomplete proxies; no model-generated code is executed. Not production or 99% correctness certification.",
+  "summary": {
+    "count": 30,
+    "valid_json": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "diagnosis_correct": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "context_correct": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "remedy_rubric_pass": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "joint_pass": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "rubric_99_statistical_gate": false,
+    "target_99_met": false,
+    "semantic_correctness_certified": false,
+    "target_note": "99% semantic correctness is not established by this lexical rubric. The separate statistical gate requires99% observed rubric success and Wilson95 lower>=99%, but does not certify repairs."
+  },
+  "predictions": [
+    {
+      "id": "node.esm-default-shape",
+      "group": "node.esm-default-shape",
+      "gold": "node.esm_cjs_interop",
+      "response": "```json\n{\n  \"diagnosis_id\": \"node.esm_cjs_interop\",\n  \"cause\": \"The module exports are set to CJS (CommonJS) format, but the code is trying to use ES6 module syntax.\",\n  \"solution\": \"Change the module exports to ES6 format by updating the `reporter.cjs` file to use `export default { run, close };` instead of `module.exports = { run, close };`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 1.1163935420336202,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "node.mjs-from-input-script",
+      "group": "node.mjs-from-input-script",
+      "gold": "node.esm_cjs_interop",
+      "response": "```json\n{\n  \"diagnosis_id\": \"node.esm_cjs_interop\",\n  \"cause\": \"The script is using CommonJS syntax, but it has been converted to ES module syntax. The `exports` keyword is not available in ES module scope, causing a ReferenceError.\",\n  \"solution\": \"Update the script to use ES module syntax. You can do this by changing the file extension to `.mjs` and using the `import` statement instead of `exports`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 1.1220256669912487,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "node.missing-publish-dist",
+      "group": "node.missing-publish-dist",
+      "gold": "node.module_resolution",
+      "response": "```json\n{\n  \"diagnosis_id\": \"node.esm_cjs_interop\",\n  \"cause\": \"The package exports point to './dist/index.mjs', but the released tarball includes only src/. The consumers use the dist output.\",\n  \"solution\": \"Ensure that the package is built with ESM support enabled. You can do this by running `npm run build` or `yarn build` in the project directory.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 1.0081801670603454,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "node.isolated-workspace-dependency",
+      "group": "node.isolated-workspace-dependency",
+      "gold": "node.module_resolution",
+      "response": "```json\n{\n  \"diagnosis_id\": \"node.esm_cjs_interop\",\n  \"cause\": \"The package 'clock-sketch' is not found in the monorepo root node_modules, but it is declared in the service/package.json and imported directly.\",\n  \"solution\": \"Ensure that the package 'clock-sketch' is installed in the monorepo root node_modules. You can do this by running `npm install clock-sketch` in the monorepo root directory.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 1.0933574170339853,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "node.subpath-suffix-contract",
+      "group": "node.subpath-suffix-contract",
+      "gold": "node.package_exports",
+      "response": "```json\n{\n  \"diagnosis_id\": \"node.esm_cjs_interop\",\n  \"cause\": \"The package.json file for 'letter-grid/theme.js' lists exports { './theme': './dist/theme.js' }, but the listed target './theme' does not exist or does not contain the expected default export.\",\n  \"solution\": \"Ensure that the file './theme.js' exists in the 'dist' directory and contains the expected default export.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.9945639590732753,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": false,
+      "missing_concepts": [
+        0
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "node.conditional-exports-entrypoint",
+      "group": "node.conditional-exports-entrypoint",
+      "gold": "node.package_exports",
+      "response": "```json\n{\n  \"diagnosis_id\": \"node.esm_cjs_interop\",\n  \"cause\": \"The package 'phase-table' is configured to use CommonJS (CJS) for the main module, but the release version contains the intended ESM (ESM) main file.\",\n  \"solution\": \"Update the package's `package.json` to specify the ESM main file. For example, change the `main` field to `main.mjs`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.9972052919911221,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "node.tsx-precompile",
+      "group": "node.tsx-precompile",
+      "gold": "node.loader_extension",
+      "response": "```json\n{\n  \"diagnosis_id\": \"node.esm_cjs_interop\",\n  \"cause\": \"The service is attempting to use ES module syntax in a CJS (CommonJS) environment, which is not supported.\",\n  \"solution\": \"Ensure that the service is configured to use ES module syntax. This can be done by setting the `module` field in the `package.json` to `esnext` and using ES module imports and exports.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.9594779580365866,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "node.invalid-browser-only-import",
+      "group": "node.invalid-browser-only-import",
+      "gold": "node.loader_extension",
+      "response": "```json\n{\n  \"diagnosis_id\": \"node.esm_cjs_interop\",\n  \"cause\": \"The file 'https://cdn.example.invalid/layout.mjs' is an ESM URL scheme, which is not supported by Node.js 20.15. The file is vendored beside 'config.mjs' and loaded in other runtime scripts, which may be causing the issue.\",\n  \"solution\": \"To resolve this issue, you can try the following steps:\\n1. Update Node.js to a version that supports ESM URLs schemes, such as Node.js 21 or later.\\n2. If updating Node.js is not an option, you can try to modify the file 'https://cdn.example.invalid/layout.mjs' to use a different URL scheme that is supported by Node.js 20.15, such as 'file://' or 'http://'.\\n3. If the file is a",
+      "seconds": 1.7187442919239402,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "node.wildcard-listener-conflict",
+      "group": "node.wildcard-listener-conflict",
+      "gold": "node.address_in_use",
+      "response": "```json\n{\n  \"diagnosis_id\": \"node.address_in_use\",\n  \"cause\": \"The server is already listening on the specified address and port (127.0.0.1:6030). An unrelated process is using this port.\",\n  \"solution\": \"Change the port number in the server configuration to a different port that is not in use. You can do this by modifying the `port` property in the server configuration file.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.9385766249615699,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "node.obsolete-socket-file",
+      "group": "node.obsolete-socket-file",
+      "gold": "node.address_in_use",
+      "response": "```json\n{\n  \"diagnosis_id\": \"node.address_in_use\",\n  \"cause\": \"The service is running on the stale socket path, but no process holds it.\",\n  \"solution\": \"Check if the service is running on the stale socket path. If it is, stop the service and remove the stale socket file. If the service is not running, start it again.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.9143048749538139,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "node.container-host-binding",
+      "group": "node.container-host-binding",
+      "gold": "node.connection_refused",
+      "response": "```json\n{\n  \"diagnosis_id\": \"node.connection_refused\",\n  \"cause\": \"The server is listening on 127.0.0.1:8080, but the client is trying to connect to 127.0.0.1:9080, which is the published port.\",\n  \"solution\": \"Change the client's connection to 127.0.0.1:8080 instead of 127.0.0.1:9080.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 1.2127322920132428,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "node.disabled-unix-listener",
+      "group": "node.disabled-unix-listener",
+      "gold": "node.connection_refused",
+      "response": "```json\n{\n  \"diagnosis_id\": \"node.connection_refused\",\n  \"cause\": \"The service is not running, and the socket file exists but the associated systemd socket unit is disabled and inactive.\",\n  \"solution\": \"Start the service using the following command:\\n\\nsudo systemctl start tiles-api\\n\\nIf the service is not listed, you may need to enable it using:\\n\\nsudo systemctl enable tiles-api\\n\\nAfter starting the service, check the status to ensure it is running correctly:\\n\\nsudo systemctl status tiles-api\\n\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 1.1778659590054303,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "node.split-dns-vpn",
+      "group": "node.split-dns-vpn",
+      "gold": "node.dns_lookup",
+      "response": "```json\n{\n  \"diagnosis_id\": \"node.dns_lookup\",\n  \"cause\": \"The DNS resolution fails when the VPN is disconnected, but resolves when connected.\",\n  \"solution\": \"Check the DNS settings on the host. Ensure that the DNS server is correctly configured and reachable. If the DNS server is not reachable, consider using a local DNS server or configuring the host to use a local DNS server.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.9384177080355585,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "node.srv-record-as-host",
+      "group": "node.srv-record-as-host",
+      "gold": "node.dns_lookup",
+      "response": "```json\n{\n  \"diagnosis_id\": \"dns_lookup\",\n  \"cause\": \"The DNS lookup for the SRV record failed with ENOTFOUND, indicating that the SRV name 'broker.lab.invalid' could not be resolved to any IP address.\",\n  \"solution\": \"Check the SRV record for 'broker.lab.invalid' to ensure it is correctly set up and points to the correct IP address and port. If the SRV record is correct, verify that the DNS server is functioning properly and that the domain name 'broker.lab.invalid' is registered and resolves to an IP address.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 1.257286582957022,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "node.denied-config-read",
+      "group": "node.denied-config-read",
+      "gold": "node.fs_permissions",
+      "response": "```json\n{\n  \"diagnosis_id\": \"node.fs_permissions\",\n  \"cause\": \"The file `/etc/dispatch/routes.toml` has permissions set to 0600, which restricts access to the file to the owner only. The file is owned by the `root` user and belongs to the `dispatch` group. The configuration is approved for this group, but the file's permissions are preventing the clerk from reading it.\",\n  \"solution\": \"Change the permissions of the file to 644. This will allow the clerk to read the file without encountering the EACCES error.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 1.2189040000084788,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "node.directory-rename-acl",
+      "group": "node.directory-rename-acl",
+      "gold": "node.fs_permissions",
+      "response": "```json\n{\n  \"diagnosis_id\": \"node.fs_permissions\",\n  \"cause\": \"The worker's group does not have write permissions on the destination directory.\",\n  \"solution\": \"Ensure that the worker's group has write permissions on the destination directory. You can do this by running the following command as root or using `chmod` to grant write permissions to the group:\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.8652432089438662,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "node.runtime-asset-omitted",
+      "group": "node.runtime-asset-omitted",
+      "gold": "node.fs_path",
+      "response": "```json\n{\n  \"diagnosis_id\": \"node.fs_path\",\n  \"cause\": \"The file path '/srv/report/templates/plain.md' does not exist.\",\n  \"solution\": \"Check if the file exists at the specified path. If not, create the file or adjust the path.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7256839170586318,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "node.invalid-file-url-encoding",
+      "group": "node.invalid-file-url-encoding",
+      "gold": "node.fs_path",
+      "response": "```json\n{\n  \"diagnosis_id\": \"node.fs_path\",\n  \"cause\": \"The file path '/Users/Example%20User/work/config.json' is incorrect. The file should be located at '/Users/Example User/work/config.json'.\",\n  \"solution\": \"Check the file path in your code. Ensure that the path is correctly formatted and that the file exists at the specified location.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.8882961249910295,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "node.transient-heap-dom",
+      "group": "node.transient-heap-dom",
+      "gold": "node.heap_exhaustion",
+      "response": "```json\n{\n  \"diagnosis_id\": \"heap_exhaustion\",\n  \"cause\": \"Node tool keeps 40 parsed HTML document trees in a history array, exceeding the heap limit.\",\n  \"solution\": \"Reduce the number of parsed HTML documents in the history array. This can be done by clearing the history array after processing each document.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7571192499017343,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "node.two-stage-buffer-heap",
+      "group": "node.two-stage-buffer-heap",
+      "gold": "node.heap_exhaustion",
+      "response": "```json\n{\n  \"diagnosis_id\": \"heap_exhaustion\",\n  \"cause\": \"The JavaScript heap is exhausted while processing a large Base64 string stream.\",\n  \"solution\": \"Increase the JavaScript heap size by setting the `--max-old-space-size` flag when running the Node.js process. For example, `node --max-old-space-size=4096 your-script.js`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.9397693340433761,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "node.arm-host-x64-runtime",
+      "group": "node.arm-host-x64-runtime",
+      "gold": "node.native_abi",
+      "response": "```json\n{\n  \"diagnosis_id\": \"node.fs_permissions\",\n  \"cause\": \"The Node process is running under Rosetta for an x64 vendor dependency, which requires the file to be compiled for x64 architecture.\",\n  \"solution\": \"Recompile the file for x64 architecture using the appropriate compiler for your platform.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.852814249927178,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "node.electron-runtime-abi",
+      "group": "node.electron-runtime-abi",
+      "gold": "node.native_abi",
+      "response": "```json\n{\n  \"diagnosis_id\": \"node.native_abi\",\n  \"cause\": \"The .node plugin loads from the build shell but Electron on the same laptop reports different NODE_MODULE_VERSION values on require. The plugin uses the runtime-specific native ABI.\",\n  \"solution\": \"Ensure that the native ABI of the .node plugin matches the native ABI of the Electron runtime. You can check the native ABI of the Electron runtime by running `node -e 'console.log(process.versions.node)'` in the Electron shell. If the native ABI does not match, you may need to rebuild the .node plugin with the correct native ABI.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 1.349152958020568,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "node.wrong-node-on-path",
+      "group": "node.wrong-node-on-path",
+      "gold": "node.env_config",
+      "response": "```json\n{\n  \"diagnosis_id\": \"node.env_config\",\n  \"cause\": \"The system is using the v18 version of Node.js, but the `--env-file` option is being passed to the v22 version of Node.js.\",\n  \"solution\": \"To resolve this issue, you need to ensure that the `--env-file` option is passed to the correct version of Node.js. You can do this by specifying the full path to the v22 version of Node.js in the `ExecStart` directive of your systemd service file.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 1.2626270420150831,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "node.env-name-drift",
+      "group": "node.env-name-drift",
+      "gold": "node.env_config",
+      "response": "```json\n{\n  \"diagnosis_id\": \"node.env_config\",\n  \"cause\": \"The new app checks process.env.OUTPUT_ROOT, but the environment variable is not set.\",\n  \"solution\": \"Set the environment variable OUTPUT_ROOT in the CI configuration.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.6982030000071973,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "node.late-child-exit-handler",
+      "group": "node.late-child-exit-handler",
+      "gold": "node.async_failure",
+      "response": "```json\n{\n  \"diagnosis_id\": \"node.async_failure\",\n  \"cause\": \"The parent process did not wait for the child process to complete before marking it as done.\",\n  \"solution\": \"Ensure that the parent process waits for the child process to complete using `child_process.waitForExit()` or `child_process.on('exit')`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.8654448750894517,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "node.lost-promise-from-timer",
+      "group": "node.lost-promise-from-timer",
+      "gold": "node.async_failure",
+      "response": "```json\n{\n  \"diagnosis_id\": \"node.async_failure\",\n  \"cause\": \"The `refresh` function is not returning a Promise, which is required for `setInterval` to handle asynchronous operations correctly.\",\n  \"solution\": \"Ensure that the `refresh` function returns a Promise. If the function is asynchronous, use `async/await` to handle the Promise.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.8930993750691414,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "node.explicit-sigkill-event",
+      "group": "node.explicit-sigkill-event",
+      "gold": "node.signal_termination",
+      "response": "```json\n{\n  \"diagnosis_id\": \"node.signal_termination\",\n  \"cause\": \"The host logs indicate that the Node process was terminated by the SIGKILL signal, which typically indicates a system-level issue such as a resource exhaustion or a bug in the Node.js runtime.\",\n  \"solution\": \"Check the system logs for any resource exhaustion or other system-level issues that might be causing the Node process to be terminated. If the issue is related to a specific resource (e.g., memory, CPU), consider increasing the resource limits for the Node process. If the issue is related to a bug in the Node.js runtime, consider updating to a newer version of Node.js.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 1.4223235830431804,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "node.shutdown-hook-deadline",
+      "group": "node.shutdown-hook-deadline",
+      "gold": "node.signal_termination",
+      "response": "```json\n{\n  \"diagnosis_id\": \"node.signal_termination\",\n  \"cause\": \"The process was terminated by the orchestrator's SIGKILL signal after the 5-second grace period.\",\n  \"solution\": \"Check the orchestrator's logs for any errors or warnings that might have occurred before the SIGKILL signal was sent. Ensure that the orchestrator's 5-second grace period is sufficient for all in-flight requests to complete. If the issue persists, consider increasing the grace period or checking the orchestrator's configuration for any potential issues.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 1.1707713750656694,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "node.ambiguous-bind-denial",
+      "group": "node.ambiguous-bind-denial",
+      "gold": "node.insufficient_context",
+      "response": "```json\n{\n  \"diagnosis_id\": \"node.fs_permissions\",\n  \"cause\": \"The application is trying to write to a file or directory that does not have the necessary permissions.\",\n  \"solution\": \"Run the application with elevated privileges using `sudo`. For example, if the application is a Node.js script, you can use `sudo node your-script.js`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.9252084579784423,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "node.ambiguous-native-loader",
+      "group": "node.ambiguous-native-loader",
+      "gold": "node.insufficient_context",
+      "response": "```json\n{\n  \"diagnosis_id\": \"node.esm_cjs_interop\",\n  \"cause\": \"The application is failing due to an error in loading an ES module with a CJS (CommonJS) interop requirement.\",\n  \"solution\": \"Rebuild the application to ensure that the ES module is correctly compiled and loaded with the CJS interop support.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.8921232080319896,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    }
+  ]
+}

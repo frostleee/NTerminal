@@ -1,0 +1,1079 @@
+{
+  "status": "completed",
+  "model_lock": "Tools/LLMTraining/model-lock-1.5b.json",
+  "target": 0.99,
+  "domains": {
+    "php": {
+      "status": "completed",
+      "data": {
+        "counts": {
+          "train": 66,
+          "valid": 16,
+          "test": 32
+        },
+        "labels": 12,
+        "sha256": {
+          "train.jsonl": "81f0cdc4b87555a6934c1d55bf9c1e36cabd216e7a389452140e4477f8620ea4",
+          "valid.jsonl": "2de02cfd7e892a12d8f41a60e3d40b3902adf87e953706dcf399a50a73e68181",
+          "test.jsonl": "c5aeb0a50b6d07df67fe51bf10feaee1b493ac958a7be6f401a72305cbab73b3",
+          "eval.jsonl": "4a257331cb8db91e508341886e955314e426bc28fab150b6cdd2e0f5b36f0d8f"
+        },
+        "notes": "Exact text/group separation only; independent semantic template review is still needed."
+      },
+      "selection": {
+        "step": 80,
+        "validation_loss": 1.696,
+        "criterion": "Lowest logged validation NLL, fixed4validation batches; no test selection.",
+        "adapter": ".llm-artifacts/php/selected-1.5b",
+        "sha256": "09e797dcb12b618d7885558b7b1b315bb681edf27bb79804f0302542f7cade14"
+      },
+      "baseline_valid": {
+        "count": 16,
+        "valid_json": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "diagnosis_correct": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "context_correct": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "remedy_rubric_pass": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "joint_pass": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "rubric_99_statistical_gate": false,
+        "target_99_met": false,
+        "semantic_correctness_certified": false,
+        "target_note": "99% semantic correctness is not established by this lexical rubric. The separate statistical gate requires99% observed rubric success and Wilson95 lower>=99%, but does not certify repairs."
+      },
+      "adapted_valid": {
+        "count": 16,
+        "valid_json": {
+          "correct": 16,
+          "rate": 1.0,
+          "wilson95_lower": 0.8063923194655636
+        },
+        "diagnosis_correct": {
+          "correct": 7,
+          "rate": 0.4375,
+          "wilson95_lower": 0.2309865240549235
+        },
+        "context_correct": {
+          "correct": 15,
+          "rate": 0.9375,
+          "wilson95_lower": 0.7167126242970107
+        },
+        "remedy_rubric_pass": {
+          "correct": 15,
+          "rate": 0.9375,
+          "wilson95_lower": 0.7167126242970107
+        },
+        "joint_pass": {
+          "correct": 7,
+          "rate": 0.4375,
+          "wilson95_lower": 0.2309865240549235
+        },
+        "rubric_99_statistical_gate": false,
+        "target_99_met": false,
+        "semantic_correctness_certified": false,
+        "target_note": "99% semantic correctness is not established by this lexical rubric. The separate statistical gate requires99% observed rubric success and Wilson95 lower>=99%, but does not certify repairs."
+      },
+      "baseline_test": {
+        "count": 32,
+        "valid_json": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "diagnosis_correct": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "context_correct": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "remedy_rubric_pass": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "joint_pass": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "rubric_99_statistical_gate": false,
+        "target_99_met": false,
+        "semantic_correctness_certified": false,
+        "target_note": "99% semantic correctness is not established by this lexical rubric. The separate statistical gate requires99% observed rubric success and Wilson95 lower>=99%, but does not certify repairs."
+      },
+      "adapted_test": {
+        "count": 32,
+        "valid_json": {
+          "correct": 32,
+          "rate": 1.0,
+          "wilson95_lower": 0.8928208017449293
+        },
+        "diagnosis_correct": {
+          "correct": 16,
+          "rate": 0.5,
+          "wilson95_lower": 0.3363088286932748
+        },
+        "context_correct": {
+          "correct": 29,
+          "rate": 0.90625,
+          "wilson95_lower": 0.7578184527161214
+        },
+        "remedy_rubric_pass": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "joint_pass": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "rubric_99_statistical_gate": false,
+        "target_99_met": false,
+        "semantic_correctness_certified": false,
+        "target_note": "99% semantic correctness is not established by this lexical rubric. The separate statistical gate requires99% observed rubric success and Wilson95 lower>=99%, but does not certify repairs."
+      }
+    },
+    "go": {
+      "status": "completed",
+      "data": {
+        "counts": {
+          "train": 67,
+          "valid": 16,
+          "test": 32
+        },
+        "labels": 16,
+        "sha256": {
+          "train.jsonl": "8ef12f4d441eff6a9cb10a8941158f839d1e63d3039826e3140f124e425ab897",
+          "valid.jsonl": "82f0ef8b19c12f5dc2159dfba881516bf5993f1b71833bee245801390ef7f723",
+          "test.jsonl": "2af37cfe9e0ba4be9e4e803b088afbe7efbb6130f541a4a1e6a5429f053162bd",
+          "eval.jsonl": "2375cd499a7ebe51d4761c6f92f31af82a6a74858cf1089962ab06fc736683b9"
+        },
+        "notes": "Exact text/group separation only; independent semantic template review is still needed."
+      },
+      "selection": {
+        "step": 40,
+        "validation_loss": 1.645,
+        "criterion": "Lowest logged validation NLL, fixed4validation batches; no test selection.",
+        "adapter": ".llm-artifacts/go/selected-1.5b",
+        "sha256": "ed2bbbc2e34bc74bf52fb2b5a4f598e17ef0a33e3bc41f2889ae585a48206eda"
+      },
+      "baseline_valid": {
+        "count": 16,
+        "valid_json": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "diagnosis_correct": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "context_correct": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "remedy_rubric_pass": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "joint_pass": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "rubric_99_statistical_gate": false,
+        "target_99_met": false,
+        "semantic_correctness_certified": false,
+        "target_note": "99% semantic correctness is not established by this lexical rubric. The separate statistical gate requires99% observed rubric success and Wilson95 lower>=99%, but does not certify repairs."
+      },
+      "adapted_valid": {
+        "count": 16,
+        "valid_json": {
+          "correct": 16,
+          "rate": 1.0,
+          "wilson95_lower": 0.8063923194655636
+        },
+        "diagnosis_correct": {
+          "correct": 9,
+          "rate": 0.5625,
+          "wilson95_lower": 0.331785563988119
+        },
+        "context_correct": {
+          "correct": 15,
+          "rate": 0.9375,
+          "wilson95_lower": 0.7167126242970107
+        },
+        "remedy_rubric_pass": {
+          "correct": 15,
+          "rate": 0.9375,
+          "wilson95_lower": 0.7167126242970107
+        },
+        "joint_pass": {
+          "correct": 9,
+          "rate": 0.5625,
+          "wilson95_lower": 0.331785563988119
+        },
+        "rubric_99_statistical_gate": false,
+        "target_99_met": false,
+        "semantic_correctness_certified": false,
+        "target_note": "99% semantic correctness is not established by this lexical rubric. The separate statistical gate requires99% observed rubric success and Wilson95 lower>=99%, but does not certify repairs."
+      },
+      "baseline_test": {
+        "count": 32,
+        "valid_json": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "diagnosis_correct": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "context_correct": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "remedy_rubric_pass": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "joint_pass": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "rubric_99_statistical_gate": false,
+        "target_99_met": false,
+        "semantic_correctness_certified": false,
+        "target_note": "99% semantic correctness is not established by this lexical rubric. The separate statistical gate requires99% observed rubric success and Wilson95 lower>=99%, but does not certify repairs."
+      },
+      "adapted_test": {
+        "count": 32,
+        "valid_json": {
+          "correct": 32,
+          "rate": 1.0,
+          "wilson95_lower": 0.8928208017449293
+        },
+        "diagnosis_correct": {
+          "correct": 16,
+          "rate": 0.5,
+          "wilson95_lower": 0.3363088286932748
+        },
+        "context_correct": {
+          "correct": 29,
+          "rate": 0.90625,
+          "wilson95_lower": 0.7578184527161214
+        },
+        "remedy_rubric_pass": {
+          "correct": 4,
+          "rate": 0.125,
+          "wilson95_lower": 0.04970134387480073
+        },
+        "joint_pass": {
+          "correct": 1,
+          "rate": 0.03125,
+          "wilson95_lower": 0.005537860164003125
+        },
+        "rubric_99_statistical_gate": false,
+        "target_99_met": false,
+        "semantic_correctness_certified": false,
+        "target_note": "99% semantic correctness is not established by this lexical rubric. The separate statistical gate requires99% observed rubric success and Wilson95 lower>=99%, but does not certify repairs."
+      }
+    },
+    "bash": {
+      "status": "completed",
+      "data": {
+        "counts": {
+          "train": 60,
+          "valid": 15,
+          "test": 30
+        },
+        "labels": 15,
+        "sha256": {
+          "train.jsonl": "64bfc906cec80aee8ac2701001d7c6ad94d4406ab1d8848b62f8e324f333dda7",
+          "valid.jsonl": "2291eb1fa7cdf56b0c24a9714c75cc7d8d090194f86ef793d98217d0c76e6712",
+          "test.jsonl": "4cf658781b6a61b1d893224db0cb2f409d685506493f155926141bd5a569c277",
+          "eval.jsonl": "3424396f60b30d44709ace76b6dc499b1cca98f6757613e4d49f9eae721385f1"
+        },
+        "notes": "Exact text/group separation only; independent semantic template review is still needed."
+      },
+      "selection": {
+        "step": 40,
+        "validation_loss": 1.671,
+        "criterion": "Lowest logged validation NLL, fixed4validation batches; no test selection.",
+        "adapter": ".llm-artifacts/bash/selected-1.5b",
+        "sha256": "ec74d4fb9d536d2c8a8d648989c1948b3df79f37a74dd18918876d3774503a65"
+      },
+      "baseline_valid": {
+        "count": 15,
+        "valid_json": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "diagnosis_correct": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "context_correct": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "remedy_rubric_pass": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "joint_pass": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "rubric_99_statistical_gate": false,
+        "target_99_met": false,
+        "semantic_correctness_certified": false,
+        "target_note": "99% semantic correctness is not established by this lexical rubric. The separate statistical gate requires99% observed rubric success and Wilson95 lower>=99%, but does not certify repairs."
+      },
+      "adapted_valid": {
+        "count": 15,
+        "valid_json": {
+          "correct": 15,
+          "rate": 1.0,
+          "wilson95_lower": 0.7961166989641514
+        },
+        "diagnosis_correct": {
+          "correct": 4,
+          "rate": 0.26666666666666666,
+          "wilson95_lower": 0.10897453325692374
+        },
+        "context_correct": {
+          "correct": 14,
+          "rate": 0.9333333333333333,
+          "wilson95_lower": 0.7018347012621998
+        },
+        "remedy_rubric_pass": {
+          "correct": 14,
+          "rate": 0.9333333333333333,
+          "wilson95_lower": 0.7018347012621998
+        },
+        "joint_pass": {
+          "correct": 4,
+          "rate": 0.26666666666666666,
+          "wilson95_lower": 0.10897453325692374
+        },
+        "rubric_99_statistical_gate": false,
+        "target_99_met": false,
+        "semantic_correctness_certified": false,
+        "target_note": "99% semantic correctness is not established by this lexical rubric. The separate statistical gate requires99% observed rubric success and Wilson95 lower>=99%, but does not certify repairs."
+      },
+      "baseline_test": {
+        "count": 30,
+        "valid_json": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "diagnosis_correct": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "context_correct": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "remedy_rubric_pass": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "joint_pass": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "rubric_99_statistical_gate": false,
+        "target_99_met": false,
+        "semantic_correctness_certified": false,
+        "target_note": "99% semantic correctness is not established by this lexical rubric. The separate statistical gate requires99% observed rubric success and Wilson95 lower>=99%, but does not certify repairs."
+      },
+      "adapted_test": {
+        "count": 30,
+        "valid_json": {
+          "correct": 30,
+          "rate": 1.0,
+          "wilson95_lower": 0.8864866068260312
+        },
+        "diagnosis_correct": {
+          "correct": 8,
+          "rate": 0.26666666666666666,
+          "wilson95_lower": 0.1418266331959632
+        },
+        "context_correct": {
+          "correct": 28,
+          "rate": 0.9333333333333333,
+          "wilson95_lower": 0.7867654163738308
+        },
+        "remedy_rubric_pass": {
+          "correct": 4,
+          "rate": 0.13333333333333333,
+          "wilson95_lower": 0.05309655484054744
+        },
+        "joint_pass": {
+          "correct": 3,
+          "rate": 0.1,
+          "wilson95_lower": 0.03459988874733419
+        },
+        "rubric_99_statistical_gate": false,
+        "target_99_met": false,
+        "semantic_correctness_certified": false,
+        "target_note": "99% semantic correctness is not established by this lexical rubric. The separate statistical gate requires99% observed rubric success and Wilson95 lower>=99%, but does not certify repairs."
+      }
+    },
+    "sh": {
+      "status": "completed",
+      "data": {
+        "counts": {
+          "train": 60,
+          "valid": 15,
+          "test": 30
+        },
+        "labels": 15,
+        "sha256": {
+          "train.jsonl": "38d89044602ba8f50592b4b992c8465a567fe0d9421e4f90d57ed671f77dbf00",
+          "valid.jsonl": "d743dd3ac9668c8239c15aa3a7477482e53b033d7b0001c2afc4191ee26680b9",
+          "test.jsonl": "15376e41fe4bf9f5bb8f5aa1868523029ff7e644ab56d919a1191987ffc5104b",
+          "eval.jsonl": "480dfe1fd1e83f957138606be91d88e6fe290b8c0dddb93b7f7b878da00329ab"
+        },
+        "notes": "Exact text/group separation only; independent semantic template review is still needed."
+      },
+      "selection": {
+        "step": 40,
+        "validation_loss": 1.501,
+        "criterion": "Lowest logged validation NLL, fixed4validation batches; no test selection.",
+        "adapter": ".llm-artifacts/sh/selected-1.5b",
+        "sha256": "5bdedd202b41189b3f45f2ee5167ac17587f438512c3bde3ffa87cd5af3cc57f"
+      },
+      "baseline_valid": {
+        "count": 15,
+        "valid_json": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "diagnosis_correct": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "context_correct": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "remedy_rubric_pass": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "joint_pass": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "rubric_99_statistical_gate": false,
+        "target_99_met": false,
+        "semantic_correctness_certified": false,
+        "target_note": "99% semantic correctness is not established by this lexical rubric. The separate statistical gate requires99% observed rubric success and Wilson95 lower>=99%, but does not certify repairs."
+      },
+      "adapted_valid": {
+        "count": 15,
+        "valid_json": {
+          "correct": 15,
+          "rate": 1.0,
+          "wilson95_lower": 0.7961166989641514
+        },
+        "diagnosis_correct": {
+          "correct": 6,
+          "rate": 0.4,
+          "wilson95_lower": 0.1982449614134158
+        },
+        "context_correct": {
+          "correct": 14,
+          "rate": 0.9333333333333333,
+          "wilson95_lower": 0.7018347012621998
+        },
+        "remedy_rubric_pass": {
+          "correct": 14,
+          "rate": 0.9333333333333333,
+          "wilson95_lower": 0.7018347012621998
+        },
+        "joint_pass": {
+          "correct": 6,
+          "rate": 0.4,
+          "wilson95_lower": 0.1982449614134158
+        },
+        "rubric_99_statistical_gate": false,
+        "target_99_met": false,
+        "semantic_correctness_certified": false,
+        "target_note": "99% semantic correctness is not established by this lexical rubric. The separate statistical gate requires99% observed rubric success and Wilson95 lower>=99%, but does not certify repairs."
+      },
+      "baseline_test": {
+        "count": 30,
+        "valid_json": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "diagnosis_correct": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "context_correct": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "remedy_rubric_pass": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "joint_pass": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "rubric_99_statistical_gate": false,
+        "target_99_met": false,
+        "semantic_correctness_certified": false,
+        "target_note": "99% semantic correctness is not established by this lexical rubric. The separate statistical gate requires99% observed rubric success and Wilson95 lower>=99%, but does not certify repairs."
+      },
+      "adapted_test": {
+        "count": 30,
+        "valid_json": {
+          "correct": 30,
+          "rate": 1.0,
+          "wilson95_lower": 0.8864866068260312
+        },
+        "diagnosis_correct": {
+          "correct": 8,
+          "rate": 0.26666666666666666,
+          "wilson95_lower": 0.1418266331959632
+        },
+        "context_correct": {
+          "correct": 28,
+          "rate": 0.9333333333333333,
+          "wilson95_lower": 0.7867654163738308
+        },
+        "remedy_rubric_pass": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "joint_pass": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "rubric_99_statistical_gate": false,
+        "target_99_met": false,
+        "semantic_correctness_certified": false,
+        "target_note": "99% semantic correctness is not established by this lexical rubric. The separate statistical gate requires99% observed rubric success and Wilson95 lower>=99%, but does not certify repairs."
+      }
+    },
+    "npm": {
+      "status": "completed",
+      "data": {
+        "counts": {
+          "train": 60,
+          "valid": 15,
+          "test": 30
+        },
+        "labels": 15,
+        "sha256": {
+          "train.jsonl": "2a77e62ba427b4ebaa4d9d681792213abae904da2f39bc1095f968a19524fefe",
+          "valid.jsonl": "212b1bdd9f32680786352ae3dd179e72d7f6a80b9a8430c17bca97e7fe4b99c4",
+          "test.jsonl": "013a09a2c487d27ba88a6f4bfa53d48df21646a4677616697ab00f80edf3f481",
+          "eval.jsonl": "4188bd754e88e6b3ee44952f1145c76df547071e49f2fd5cb413efb6c9b10ce3"
+        },
+        "notes": "Exact text/group separation only; independent semantic template review is still needed."
+      },
+      "selection": {
+        "step": 80,
+        "validation_loss": 1.232,
+        "criterion": "Lowest logged validation NLL, fixed4validation batches; no test selection.",
+        "adapter": ".llm-artifacts/npm/selected-1.5b",
+        "sha256": "ecbf7ece4688285fa3119cff46fee785777e3355cca040f1a13b0b01226bca68"
+      },
+      "baseline_valid": {
+        "count": 15,
+        "valid_json": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "diagnosis_correct": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "context_correct": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "remedy_rubric_pass": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "joint_pass": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "rubric_99_statistical_gate": false,
+        "target_99_met": false,
+        "semantic_correctness_certified": false,
+        "target_note": "99% semantic correctness is not established by this lexical rubric. The separate statistical gate requires99% observed rubric success and Wilson95 lower>=99%, but does not certify repairs."
+      },
+      "adapted_valid": {
+        "count": 15,
+        "valid_json": {
+          "correct": 15,
+          "rate": 1.0,
+          "wilson95_lower": 0.7961166989641514
+        },
+        "diagnosis_correct": {
+          "correct": 15,
+          "rate": 1.0,
+          "wilson95_lower": 0.7961166989641514
+        },
+        "context_correct": {
+          "correct": 14,
+          "rate": 0.9333333333333333,
+          "wilson95_lower": 0.7018347012621998
+        },
+        "remedy_rubric_pass": {
+          "correct": 14,
+          "rate": 0.9333333333333333,
+          "wilson95_lower": 0.7018347012621998
+        },
+        "joint_pass": {
+          "correct": 14,
+          "rate": 0.9333333333333333,
+          "wilson95_lower": 0.7018347012621998
+        },
+        "rubric_99_statistical_gate": false,
+        "target_99_met": false,
+        "semantic_correctness_certified": false,
+        "target_note": "99% semantic correctness is not established by this lexical rubric. The separate statistical gate requires99% observed rubric success and Wilson95 lower>=99%, but does not certify repairs."
+      },
+      "baseline_test": {
+        "count": 30,
+        "valid_json": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "diagnosis_correct": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "context_correct": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "remedy_rubric_pass": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "joint_pass": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "rubric_99_statistical_gate": false,
+        "target_99_met": false,
+        "semantic_correctness_certified": false,
+        "target_note": "99% semantic correctness is not established by this lexical rubric. The separate statistical gate requires99% observed rubric success and Wilson95 lower>=99%, but does not certify repairs."
+      },
+      "adapted_test": {
+        "count": 30,
+        "valid_json": {
+          "correct": 30,
+          "rate": 1.0,
+          "wilson95_lower": 0.8864866068260312
+        },
+        "diagnosis_correct": {
+          "correct": 28,
+          "rate": 0.9333333333333333,
+          "wilson95_lower": 0.7867654163738308
+        },
+        "context_correct": {
+          "correct": 28,
+          "rate": 0.9333333333333333,
+          "wilson95_lower": 0.7867654163738308
+        },
+        "remedy_rubric_pass": {
+          "correct": 6,
+          "rate": 0.2,
+          "wilson95_lower": 0.0950510717728987
+        },
+        "joint_pass": {
+          "correct": 6,
+          "rate": 0.2,
+          "wilson95_lower": 0.0950510717728987
+        },
+        "rubric_99_statistical_gate": false,
+        "target_99_met": false,
+        "semantic_correctness_certified": false,
+        "target_note": "99% semantic correctness is not established by this lexical rubric. The separate statistical gate requires99% observed rubric success and Wilson95 lower>=99%, but does not certify repairs."
+      }
+    },
+    "node": {
+      "status": "completed",
+      "data": {
+        "counts": {
+          "train": 60,
+          "valid": 15,
+          "test": 30
+        },
+        "labels": 15,
+        "sha256": {
+          "train.jsonl": "0959044b6eef3d95ee0f31f61e1112355b327c9df93978486c623a6d61069aea",
+          "valid.jsonl": "482dc3b861cddb1975d828f29984f77ce5b33a279acb7617e73150089d07fcbf",
+          "test.jsonl": "e311907bfb88d5c7450c1ae6f72ec9d969bc0ab9b22f2f56e2ee42d84b1b31a0",
+          "eval.jsonl": "81b4244b50dc0d688346372002f43622424d8a842f5c90e542540fdf42bb5114"
+        },
+        "notes": "Exact text/group separation only; independent semantic template review is still needed."
+      },
+      "selection": {
+        "step": 120,
+        "validation_loss": 1.17,
+        "criterion": "Lowest logged validation NLL, fixed4validation batches; no test selection.",
+        "adapter": ".llm-artifacts/node/selected-1.5b",
+        "sha256": "e677ae06bb57f7b8a675944196820395748390ff250a535e108c630ac69b6fd9"
+      },
+      "baseline_valid": {
+        "count": 15,
+        "valid_json": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "diagnosis_correct": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "context_correct": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "remedy_rubric_pass": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "joint_pass": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "rubric_99_statistical_gate": false,
+        "target_99_met": false,
+        "semantic_correctness_certified": false,
+        "target_note": "99% semantic correctness is not established by this lexical rubric. The separate statistical gate requires99% observed rubric success and Wilson95 lower>=99%, but does not certify repairs."
+      },
+      "adapted_valid": {
+        "count": 15,
+        "valid_json": {
+          "correct": 15,
+          "rate": 1.0,
+          "wilson95_lower": 0.7961166989641514
+        },
+        "diagnosis_correct": {
+          "correct": 11,
+          "rate": 0.7333333333333333,
+          "wilson95_lower": 0.48049565944019434
+        },
+        "context_correct": {
+          "correct": 14,
+          "rate": 0.9333333333333333,
+          "wilson95_lower": 0.7018347012621998
+        },
+        "remedy_rubric_pass": {
+          "correct": 14,
+          "rate": 0.9333333333333333,
+          "wilson95_lower": 0.7018347012621998
+        },
+        "joint_pass": {
+          "correct": 11,
+          "rate": 0.7333333333333333,
+          "wilson95_lower": 0.48049565944019434
+        },
+        "rubric_99_statistical_gate": false,
+        "target_99_met": false,
+        "semantic_correctness_certified": false,
+        "target_note": "99% semantic correctness is not established by this lexical rubric. The separate statistical gate requires99% observed rubric success and Wilson95 lower>=99%, but does not certify repairs."
+      },
+      "baseline_test": {
+        "count": 30,
+        "valid_json": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "diagnosis_correct": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "context_correct": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "remedy_rubric_pass": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "joint_pass": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "rubric_99_statistical_gate": false,
+        "target_99_met": false,
+        "semantic_correctness_certified": false,
+        "target_note": "99% semantic correctness is not established by this lexical rubric. The separate statistical gate requires99% observed rubric success and Wilson95 lower>=99%, but does not certify repairs."
+      },
+      "adapted_test": {
+        "count": 30,
+        "valid_json": {
+          "correct": 30,
+          "rate": 1.0,
+          "wilson95_lower": 0.8864866068260312
+        },
+        "diagnosis_correct": {
+          "correct": 25,
+          "rate": 0.8333333333333334,
+          "wilson95_lower": 0.6643564949358397
+        },
+        "context_correct": {
+          "correct": 28,
+          "rate": 0.9333333333333333,
+          "wilson95_lower": 0.7867654163738308
+        },
+        "remedy_rubric_pass": {
+          "correct": 5,
+          "rate": 0.16666666666666666,
+          "wilson95_lower": 0.0733654237184855
+        },
+        "joint_pass": {
+          "correct": 5,
+          "rate": 0.16666666666666666,
+          "wilson95_lower": 0.0733654237184855
+        },
+        "rubric_99_statistical_gate": false,
+        "target_99_met": false,
+        "semantic_correctness_certified": false,
+        "target_note": "99% semantic correctness is not established by this lexical rubric. The separate statistical gate requires99% observed rubric success and Wilson95 lower>=99%, but does not certify repairs."
+      }
+    },
+    "javascript": {
+      "status": "completed",
+      "data": {
+        "counts": {
+          "train": 60,
+          "valid": 15,
+          "test": 30
+        },
+        "labels": 15,
+        "sha256": {
+          "train.jsonl": "959271209a02dcbc4c0ad66ee0b3dfdce3633fc1c46080e769b57f0c979e0ebe",
+          "valid.jsonl": "65007adea0412e5682f3b4024e387bc14d319f0b108517b9b091c4931795d90e",
+          "test.jsonl": "a3e125f8640dfdc85b8a25279b3dafd766134262c949d134733e6125ea09e3f4",
+          "eval.jsonl": "27ede1a6ec32e32554b0c1aa16b71db543b07ffe8a72fca30234a098a80a1618"
+        },
+        "notes": "Exact text/group separation only; independent semantic template review is still needed."
+      },
+      "selection": {
+        "step": 120,
+        "validation_loss": 1.241,
+        "criterion": "Lowest logged validation NLL, fixed4validation batches; no test selection.",
+        "adapter": ".llm-artifacts/javascript/selected-1.5b",
+        "sha256": "6896daab1a22da0441a0c8c15408d34fa650199716573780c28bd6e059aa1047"
+      },
+      "baseline_valid": {
+        "count": 15,
+        "valid_json": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "diagnosis_correct": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "context_correct": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "remedy_rubric_pass": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "joint_pass": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "rubric_99_statistical_gate": false,
+        "target_99_met": false,
+        "semantic_correctness_certified": false,
+        "target_note": "99% semantic correctness is not established by this lexical rubric. The separate statistical gate requires99% observed rubric success and Wilson95 lower>=99%, but does not certify repairs."
+      },
+      "adapted_valid": {
+        "count": 15,
+        "valid_json": {
+          "correct": 15,
+          "rate": 1.0,
+          "wilson95_lower": 0.7961166989641514
+        },
+        "diagnosis_correct": {
+          "correct": 12,
+          "rate": 0.8,
+          "wilson95_lower": 0.5481455128483065
+        },
+        "context_correct": {
+          "correct": 14,
+          "rate": 0.9333333333333333,
+          "wilson95_lower": 0.7018347012621998
+        },
+        "remedy_rubric_pass": {
+          "correct": 14,
+          "rate": 0.9333333333333333,
+          "wilson95_lower": 0.7018347012621998
+        },
+        "joint_pass": {
+          "correct": 11,
+          "rate": 0.7333333333333333,
+          "wilson95_lower": 0.48049565944019434
+        },
+        "rubric_99_statistical_gate": false,
+        "target_99_met": false,
+        "semantic_correctness_certified": false,
+        "target_note": "99% semantic correctness is not established by this lexical rubric. The separate statistical gate requires99% observed rubric success and Wilson95 lower>=99%, but does not certify repairs."
+      },
+      "baseline_test": {
+        "count": 30,
+        "valid_json": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "diagnosis_correct": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "context_correct": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "remedy_rubric_pass": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "joint_pass": {
+          "correct": 0,
+          "rate": 0.0,
+          "wilson95_lower": 0.0
+        },
+        "rubric_99_statistical_gate": false,
+        "target_99_met": false,
+        "semantic_correctness_certified": false,
+        "target_note": "99% semantic correctness is not established by this lexical rubric. The separate statistical gate requires99% observed rubric success and Wilson95 lower>=99%, but does not certify repairs."
+      },
+      "adapted_test": {
+        "count": 30,
+        "valid_json": {
+          "correct": 30,
+          "rate": 1.0,
+          "wilson95_lower": 0.8864866068260312
+        },
+        "diagnosis_correct": {
+          "correct": 23,
+          "rate": 0.7666666666666667,
+          "wilson95_lower": 0.5907167384187784
+        },
+        "context_correct": {
+          "correct": 28,
+          "rate": 0.9333333333333333,
+          "wilson95_lower": 0.7867654163738308
+        },
+        "remedy_rubric_pass": {
+          "correct": 5,
+          "rate": 0.16666666666666666,
+          "wilson95_lower": 0.0733654237184855
+        },
+        "joint_pass": {
+          "correct": 4,
+          "rate": 0.13333333333333333,
+          "wilson95_lower": 0.05309655484054744
+        },
+        "rubric_99_statistical_gate": false,
+        "target_99_met": false,
+        "semantic_correctness_certified": false,
+        "target_note": "99% semantic correctness is not established by this lexical rubric. The separate statistical gate requires99% observed rubric success and Wilson95 lower>=99%, but does not certify repairs."
+      }
+    }
+  },
+  "note": "Experimental local LLM. A 99% point score alone is not proof; all outputs require evaluation."
+}

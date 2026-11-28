@@ -1,0 +1,336 @@
+{
+  "dataset_sha256": {
+    "train.jsonl": "64bfc906cec80aee8ac2701001d7c6ad94d4406ab1d8848b62f8e324f333dda7",
+    "valid.jsonl": "2291eb1fa7cdf56b0c24a9714c75cc7d8d090194f86ef793d98217d0c76e6712",
+    "test.jsonl": "4cf658781b6a61b1d893224db0cb2f409d685506493f155926141bd5a569c277",
+    "eval.jsonl": "3424396f60b30d44709ace76b6dc499b1cca98f6757613e4d49f9eae721385f1"
+  },
+  "grader_version": 2,
+  "grader_sha256": "c989a49fc57efc6fdb6db8e584264e61a55c97f61886d4d1930b511a1af6816d",
+  "domain": "bash",
+  "split": "valid",
+  "model_path": ".llm-artifacts/base-coder1.5b",
+  "adapter": null,
+  "model_lock": {
+    "repository": "mlx-community/Qwen2.5-Coder-1.5B-Instruct-4bit",
+    "revision": "b3252a2f97102b1fb1571fec2c9b27219a8536be",
+    "license": "Apache-2.0",
+    "local_directory": ".llm-artifacts/base-coder1.5b",
+    "files": {
+      "model.safetensors": {
+        "sha256": "daeab4764fb420d161721791cf2e509e2de81a7af4223646e7bed2bf82c57b58",
+        "bytes": 868628559
+      },
+      "added_tokens.json": {
+        "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+        "bytes": 605
+      },
+      "tokenizer_config.json": {
+        "sha256": "dced901d401aa828f313a2baec70d0ce164653285812237b5285c7efd5b9e760",
+        "bytes": 7228
+      },
+      "special_tokens_map.json": {
+        "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+        "bytes": 613
+      },
+      "config.json": {
+        "sha256": "0708e236aa7b7db3c01bf8a46200e1a92d57f20fa668a7c430154bd6a21cdba5",
+        "bytes": 785
+      },
+      "tokenizer.json": {
+        "sha256": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+        "bytes": 7031673
+      },
+      "README.md": {
+        "sha256": "f164287c8bb0d595f172a4be0329660c35208249f360e0c84780e1fcc251e29b",
+        "bytes": 863
+      },
+      "vocab.json": {
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "bytes": 2776833
+      },
+      "model.safetensors.index.json": {
+        "sha256": "6b98634d5044f0e2ad45228a374f8445904e571f1082392d08a6ce54f5d517ca",
+        "bytes": 51569
+      }
+    }
+  },
+  "max_tokens": 192,
+  "temperature": 0,
+  "taxonomy_context": "Allowed IDs are derived exclusively from train; identical for baseline and adapter.",
+  "description": "Original authored grouped scenarios. Literal remedy concepts and forbidden-pattern checks are incomplete proxies; no model-generated code is executed. Not production or 99% correctness certification.",
+  "summary": {
+    "count": 15,
+    "valid_json": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "diagnosis_correct": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "context_correct": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "remedy_rubric_pass": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "joint_pass": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "rubric_99_statistical_gate": false,
+    "target_99_met": false,
+    "semantic_correctness_certified": false,
+    "target_note": "99% semantic correctness is not established by this lexical rubric. The separate statistical gate requires99% observed rubric success and Wilson95 lower>=99%, but does not certify repairs."
+  },
+  "predictions": [
+    {
+      "id": "bash/duplicate-else",
+      "group": "bash/duplicate-else",
+      "gold": "bash.syntax-structure",
+      "response": "```json\n{\n  \"diagnosis_id\": \"bash.syntax-structure\",\n  \"cause\": \"The `else` statement is not allowed within the same `if` block without a preceding `then` statement.\",\n  \"solution\": \"Add a `then` statement before the `else` statement to resolve the syntax error.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 1.1447957910131663,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "bash/here-doc-expansion",
+      "group": "bash/here-doc-expansion",
+      "gold": "bash.quoting",
+      "response": "```json\n{\n  \"diagnosis_id\": \"bash.expansion\",\n  \"cause\": \"The variable `var` is not defined in the script.\",\n  \"solution\": \"Define the variable `var` before using it in the script.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.6832403748994693,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "bash/missing-array-slot",
+      "group": "bash/missing-array-slot",
+      "gold": "bash.missing-input",
+      "response": "```json\n{\n  \"diagnosis_id\": \"bash.missing-input\",\n  \"cause\": \"The script attempts to access the `recipients[2]` array element, but the variable `recipients` is not defined or is not accessible in the current scope.\",\n  \"solution\": \"Define the `recipients` array before using it. For example:\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.8631305419839919,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "bash/single-bracket-boolean",
+      "group": "bash/single-bracket-boolean",
+      "gold": "bash.test-operand",
+      "response": "```json\n{\n  \"diagnosis_id\": \"bash.syntax-structure\",\n  \"cause\": \"The command contains a syntax error due to the use of both branches in one [ ... -o ... ] expression with expanded operands.\",\n  \"solution\": \"Correct the syntax by using parentheses to group the conditions.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7693097499432042,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "bash/negative-shift-count",
+      "group": "bash/negative-shift-count",
+      "gold": "bash.arithmetic",
+      "response": "```json\n{\n  \"diagnosis_id\": \"bash.quoting\",\n  \"cause\": \"The command `bash mask.sh` contains an incorrect use of quotes. The `<<` operator is used for here-document syntax, but the shift count `-1` before evaluating flags is not valid in this context.\",\n  \"solution\": \"To fix this issue, remove the `-1` before evaluating flags in the `<<` operator. The corrected command should look like this: `bash mask.sh << count`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 1.0765436249785125,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "bash/invalid-substring-length",
+      "group": "bash/invalid-substring-length",
+      "gold": "bash.expansion",
+      "response": "```json\n{\n  \"diagnosis_id\": \"bash.quoting\",\n  \"cause\": \"The script used a negative value for the slice endpoint, which is not allowed in Bash.\",\n  \"solution\": \"Change the slice endpoint to a non-negative value. For example, change `2 - 9` to `2 9`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.8200600000564009,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "bash/wait-p-unsupported",
+      "group": "bash/wait-p-unsupported",
+      "gold": "bash.version",
+      "response": "```json\n{\n  \"diagnosis_id\": \"bash.quoting\",\n  \"cause\": \"The `-p` option is not valid in the `wait` command in Bash.\",\n  \"solution\": \"Remove the `-p` option from the `wait` command in `parallel.sh`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7331827080342919,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "bash/child-has-no-alias",
+      "group": "bash/child-has-no-alias",
+      "gold": "bash.lookup",
+      "response": "```json\n{\n  \"diagnosis_id\": \"bash.missing-input\",\n  \"cause\": \"The command 'safe_copy' is not found in the current environment.\",\n  \"solution\": \"Ensure that the 'safe_copy' command is installed and available in the system's PATH. You can install it using a package manager like apt-get (for Debian/Ubuntu) or yum (for CentOS/RHEL).\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.9453970829490572,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "bash/readonly-fs",
+      "group": "bash/readonly-fs",
+      "gold": "bash.permissions",
+      "response": "```json\n{\n  \"diagnosis_id\": \"bash.file-path\",\n  \"cause\": \"The file `/Volumes/Export/report.txt` is located on a read-only file system.\",\n  \"solution\": \"Check the file system permissions. You can use the `chmod` command to change the permissions. For example, `chmod 644 /Volumes/Export/report.txt`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.8311480829725042,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "bash/redirection-order",
+      "group": "bash/redirection-order",
+      "gold": "bash.redirection",
+      "response": "```json\n{\n  \"diagnosis_id\": \"bash.redirection\",\n  \"cause\": \"The script redirects both standard error (stderr) and standard output (stdout) to a file named log.txt, but the terminal is still receiving the output.\",\n  \"solution\": \"Check if the file log.txt already exists and has write permissions. If not, create the file or change its permissions.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.8025613750796765,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "bash/directory-for-input",
+      "group": "bash/directory-for-input",
+      "gold": "bash.file-path",
+      "response": "```json\n{\n  \"diagnosis_id\": \"bash.expansion\",\n  \"cause\": \"The script attempted to read a file named 'config/' which is a directory, not a file.\",\n  \"solution\": \"Ensure that the file 'config/' exists and is a regular file, not a directory.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7005291249370202,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "bash/command-substitution-trailing-newline",
+      "group": "bash/command-substitution-trailing-newline",
+      "gold": "bash.process-scope",
+      "response": "```json\n{\n  \"diagnosis_id\": \"bash.redirection\",\n  \"cause\": \"The script attempts to print a string with a newline character, but the output is missing the trailing newline.\",\n  \"solution\": \"Add a newline character to the printf statement to ensure the output has a trailing newline.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7417259579524398,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "bash/pipefail-sigpipe",
+      "group": "bash/pipefail-sigpipe",
+      "gold": "bash.exit-status",
+      "response": "```json\n{\n  \"diagnosis_id\": \"bash.redirection\",\n  \"cause\": \"The `head` command returned 0 after consuming the requested first record, indicating that the input stream was truncated. This could be due to the input file being empty or the file path being incorrect.\",\n  \"solution\": \"Check the file path specified in the `head` command. Ensure that the file exists and is accessible. If the file is empty, you may need to handle this case appropriately in your script.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 1.0034272499615327,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "bash/basename-shell",
+      "group": "bash/basename-shell",
+      "gold": "bash.interpreter",
+      "response": "```json\n{\n  \"diagnosis_id\": \"bash.missing-input\",\n  \"cause\": \"The script `./tool.sh` is trying to execute a file named `/bin/bas`, but the file does not exist.\",\n  \"solution\": \"Create the file `/bin/bas` with the appropriate content to make it executable. For example, you can create a simple script like this:\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.803251542034559,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "bash/truncated-location",
+      "group": "bash/truncated-location",
+      "gold": "bash.insufficient_context",
+      "response": "```json\n{\n  \"diagnosis_id\": \"bash.syntax-structure\",\n  \"cause\": \"The syntax of the script is incorrect at line 18.\",\n  \"solution\": \"Check the syntax of the script at line 18. Ensure that all brackets, parentheses, and quotes are correctly matched and properly nested.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7717087909113616,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    }
+  ]
+}

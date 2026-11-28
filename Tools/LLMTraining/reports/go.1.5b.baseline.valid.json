@@ -1,0 +1,352 @@
+{
+  "dataset_sha256": {
+    "train.jsonl": "8ef12f4d441eff6a9cb10a8941158f839d1e63d3039826e3140f124e425ab897",
+    "valid.jsonl": "82f0ef8b19c12f5dc2159dfba881516bf5993f1b71833bee245801390ef7f723",
+    "test.jsonl": "2af37cfe9e0ba4be9e4e803b088afbe7efbb6130f541a4a1e6a5429f053162bd",
+    "eval.jsonl": "2375cd499a7ebe51d4761c6f92f31af82a6a74858cf1089962ab06fc736683b9"
+  },
+  "grader_version": 2,
+  "grader_sha256": "c989a49fc57efc6fdb6db8e584264e61a55c97f61886d4d1930b511a1af6816d",
+  "domain": "go",
+  "split": "valid",
+  "model_path": ".llm-artifacts/base-coder1.5b",
+  "adapter": null,
+  "model_lock": {
+    "repository": "mlx-community/Qwen2.5-Coder-1.5B-Instruct-4bit",
+    "revision": "b3252a2f97102b1fb1571fec2c9b27219a8536be",
+    "license": "Apache-2.0",
+    "local_directory": ".llm-artifacts/base-coder1.5b",
+    "files": {
+      "model.safetensors": {
+        "sha256": "daeab4764fb420d161721791cf2e509e2de81a7af4223646e7bed2bf82c57b58",
+        "bytes": 868628559
+      },
+      "added_tokens.json": {
+        "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+        "bytes": 605
+      },
+      "tokenizer_config.json": {
+        "sha256": "dced901d401aa828f313a2baec70d0ce164653285812237b5285c7efd5b9e760",
+        "bytes": 7228
+      },
+      "special_tokens_map.json": {
+        "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+        "bytes": 613
+      },
+      "config.json": {
+        "sha256": "0708e236aa7b7db3c01bf8a46200e1a92d57f20fa668a7c430154bd6a21cdba5",
+        "bytes": 785
+      },
+      "tokenizer.json": {
+        "sha256": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+        "bytes": 7031673
+      },
+      "README.md": {
+        "sha256": "f164287c8bb0d595f172a4be0329660c35208249f360e0c84780e1fcc251e29b",
+        "bytes": 863
+      },
+      "vocab.json": {
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "bytes": 2776833
+      },
+      "model.safetensors.index.json": {
+        "sha256": "6b98634d5044f0e2ad45228a374f8445904e571f1082392d08a6ce54f5d517ca",
+        "bytes": 51569
+      }
+    }
+  },
+  "max_tokens": 192,
+  "temperature": 0,
+  "taxonomy_context": "Allowed IDs are derived exclusively from train; identical for baseline and adapter.",
+  "description": "Original authored grouped scenarios. Literal remedy concepts and forbidden-pattern checks are incomplete proxies; no model-generated code is executed. Not production or 99% correctness certification.",
+  "summary": {
+    "count": 16,
+    "valid_json": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "diagnosis_correct": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "context_correct": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "remedy_rubric_pass": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "joint_pass": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "rubric_99_statistical_gate": false,
+    "target_99_met": false,
+    "semantic_correctness_certified": false,
+    "target_note": "99% semantic correctness is not established by this lexical rubric. The separate statistical gate requires99% observed rubric success and Wilson95 lower>=99%, but does not certify repairs."
+  },
+  "predictions": [
+    {
+      "id": "go.array-assign-length",
+      "group": "go/array-assign-length",
+      "gold": "go.type_mismatch",
+      "response": "```json\n{\n  \"diagnosis_id\": \"go.type_mismatch\",\n  \"cause\": \"The variable `defaults` is of type `[4]string` but is being assigned a value of type `[8]string`.\",\n  \"solution\": \"Change the type of `defaults` to `[8]string]` or adjust the assignment to match the type.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.8602884589927271,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "go.unexported-imported-name",
+      "group": "go/unexported-imported-name",
+      "gold": "go.undefined_symbol",
+      "response": "```json\n{\n  \"diagnosis_id\": \"go.undefined_symbol\",\n  \"cause\": \"The symbol 'records.newDecoder' is not defined in the current scope.\",\n  \"solution\": \"Ensure that the package 'records' is imported and that the function 'newDecoder' is defined within that package.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.6632731660502031,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "go.unused-local-shadowing",
+      "group": "go/unused-local-shadowing",
+      "gold": "go.unused_code",
+      "response": "```json\n{\n  \"diagnosis_id\": \"go.unused_code\",\n  \"cause\": \"The variable `adjusted` is declared but not used in the file `discount.go` on line 26.\",\n  \"solution\": \"Remove the unused variable `adjusted` from the file.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.6427097080741078,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "go.syntax-import-after-function",
+      "group": "go/syntax-import-after-function",
+      "gold": "go.syntax",
+      "response": "```json\n{\n  \"diagnosis_id\": \"go.syntax\",\n  \"cause\": \"The syntax error occurs because the import statement appears after other declarations in the file.\",\n  \"solution\": \"Move the import statement to the top of the file.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.5834606669377536,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "go.missing-local-replacement-gomod",
+      "group": "go/missing-local-replacement-gomod",
+      "gold": "go.module_resolution",
+      "response": "```json\n{\n  \"diagnosis_id\": \"go.module_integrity\",\n  \"cause\": \"The module 'example.invalid/tools@v0.1.0' is replaced by '../tools', but the module directory '../tools' does not exist.\",\n  \"solution\": \"Create the directory '../tools' and ensure that the module 'example.invalid/tools@v0.1.0' is correctly replaced by it in the module's go.mod file.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.8814934580586851,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "go.sumdb-unreachable",
+      "group": "go/sumdb-unreachable",
+      "gold": "go.module_integrity",
+      "response": "```json\n{\n  \"diagnosis_id\": \"go.module_resolution\",\n  \"cause\": \"The module resolution process timed out while trying to download the package example.invalid/probe@v1.7.0.\",\n  \"solution\": \"Try increasing the timeout for the module resolution process. You can do this by setting the environment variable GO_MOD_DOWNLOAD_TIMEOUT to a higher value. For example, set GO_MOD_DOWNLOAD_TIMEOUT=10m.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.8507508330512792,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "go.permission-module-forbidden",
+      "group": "go/permission-module-forbidden",
+      "gold": "go.module_authentication",
+      "response": "```json\n{\n  \"diagnosis_id\": \"go.module_integrity\",\n  \"cause\": \"The module 'example.invalid/internal/report' at version 'v1.6.0' is not accessible due to a 403 Forbidden error.\",\n  \"solution\": \"Check the module's access permissions and ensure that the proxy server allows access to the module. If the module is hosted on a private repository, verify that the credentials are correctly configured.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.8670156250009313,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "go.old-toolchain-generics",
+      "group": "go/old-toolchain-generics",
+      "gold": "go.toolchain",
+      "response": "```json\n{\n  \"diagnosis_id\": \"go.declaration\",\n  \"cause\": \"The type parameter in sequence.go:9 requires go1.18 or later, but the current Go version is go1.17.\",\n  \"solution\": \"Update the Go version to go1.18 or later. You can do this by running `go version` to check the current version and then running `go install golang.org/dl/go1.18@latest` to install the latest version.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 1.0057669579982758,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "go.panic-invalid-custom-invariant",
+      "group": "go/panic-invalid-custom-invariant",
+      "gold": "go.runtime_panic",
+      "response": "```json\n{\n  \"diagnosis_id\": \"go.runtime_panic\",\n  \"cause\": \"The panic occurred in the `main.verify` function at line 18 of `progress.go`.\",\n  \"solution\": \"Check the `progress.go` file at line 18 for any potential issues that might be causing the panic. Ensure that the `processed count` does not exceed the `total` value.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.8900445000035688,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "go.bounds-slice-inverted",
+      "group": "go/bounds-slice-inverted",
+      "gold": "go.bounds",
+      "response": "```json\n{\n  \"diagnosis_id\": \"go.runtime_panic\",\n  \"cause\": \"The slice bounds [5:3] are out of range for the provided slice.\",\n  \"solution\": \"Check the length of the slice before using the slice indices. Ensure that the indices are within the valid range of the slice.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.6861847079126164,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "go.channel-nil-close",
+      "group": "go/channel-nil-close",
+      "gold": "go.channel",
+      "response": "```json\n{\n  \"diagnosis_id\": \"go.runtime_panic\",\n  \"cause\": \"Attempted to close a nil channel.\",\n  \"solution\": \"Ensure that the channel is properly initialized and not closed prematurely.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.5355068750213832,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "go.race-struct-field-shared",
+      "group": "go/race-struct-field-shared",
+      "gold": "go.race",
+      "response": "```json\n{\n  \"diagnosis_id\": \"go.race\",\n  \"cause\": \"Data race detected between goroutine 10 and goroutine 11 in the `router.snapshot()` and `router.updateRules()` functions.\",\n  \"solution\": \"To resolve this data race, you need to ensure that the shared data accessed by both goroutines is properly synchronized. This can be achieved using mutexes, channels, or other synchronization primitives provided by the Go standard library.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.9481028330046684,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "go.test-exit-early-testmain",
+      "group": "go/test-exit-early-testmain",
+      "gold": "go.test_failure",
+      "response": "```json\n{\n  \"diagnosis_id\": \"go.insufficient_context\",\n  \"cause\": \"The `go test` command is being run in a directory named `example.invalid/fixtures` without setting the `GO_TEST_DIR` environment variable.\",\n  \"solution\": \"Set the `GO_TEST_DIR` environment variable to the path of the directory containing the test files. For example, if the test files are in `example.invalid/fixtures`, you can set the environment variable as follows:\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.9341992079280317,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "go.ambiguous-fail-summary",
+      "group": "go/ambiguous-fail-summary",
+      "gold": "go.insufficient_context",
+      "response": "```json\n{\n  \"diagnosis_id\": \"go.test_failure\",\n  \"cause\": \"The test suite failed to run.\",\n  \"solution\": \"Check the test suite for errors or failures. Ensure that all test files are correctly formatted and that the test command is executed in the correct directory.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.6774569590343162,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "go.missing-system-header",
+      "group": "go/missing-system-header",
+      "gold": "go.environment",
+      "response": "```json\n{\n  \"diagnosis_id\": \"go.declaration\",\n  \"cause\": \"The compiler cannot find the 'tiffio.h' header file, which is required for building the 'image' package.\",\n  \"solution\": \"Ensure that the 'tiffio.h' header file is installed on your system. You can install it using your package manager. For example, on Debian-based systems, you can use the following command:\\n```sh\\nsudo apt-get install libtiff-dev\\n```\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 1.0600281249498948,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "go.method-on-nonlocal",
+      "group": "go/method-on-nonlocal",
+      "gold": "go.declaration",
+      "response": "```json\n{\n  \"diagnosis_id\": \"go.declaration\",\n  \"cause\": \"The error occurs because you are trying to define a new method on a non-local type `time.Time`, which is a built-in type in Go. You cannot define methods on built-in types.\",\n  \"solution\": \"You should not define methods on built-in types. Instead, you can define methods on custom types that represent the same concept.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.9259732919745147,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    }
+  ]
+}

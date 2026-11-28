@@ -1,0 +1,798 @@
+{
+  "dataset_sha256": {
+    "train.jsonl": "64bfc906cec80aee8ac2701001d7c6ad94d4406ab1d8848b62f8e324f333dda7",
+    "valid.jsonl": "2291eb1fa7cdf56b0c24a9714c75cc7d8d090194f86ef793d98217d0c76e6712",
+    "test.jsonl": "4cf658781b6a61b1d893224db0cb2f409d685506493f155926141bd5a569c277",
+    "eval.jsonl": "3424396f60b30d44709ace76b6dc499b1cca98f6757613e4d49f9eae721385f1"
+  },
+  "grader_version": 2,
+  "grader_sha256": "c989a49fc57efc6fdb6db8e584264e61a55c97f61886d4d1930b511a1af6816d",
+  "domain": "bash",
+  "split": "test",
+  "model_path": ".llm-artifacts/base-coder1.5b",
+  "adapter": ".llm-artifacts/bash/selected-1.5b",
+  "model_lock": {
+    "repository": "mlx-community/Qwen2.5-Coder-1.5B-Instruct-4bit",
+    "revision": "b3252a2f97102b1fb1571fec2c9b27219a8536be",
+    "license": "Apache-2.0",
+    "local_directory": ".llm-artifacts/base-coder1.5b",
+    "files": {
+      "model.safetensors": {
+        "sha256": "daeab4764fb420d161721791cf2e509e2de81a7af4223646e7bed2bf82c57b58",
+        "bytes": 868628559
+      },
+      "added_tokens.json": {
+        "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+        "bytes": 605
+      },
+      "tokenizer_config.json": {
+        "sha256": "dced901d401aa828f313a2baec70d0ce164653285812237b5285c7efd5b9e760",
+        "bytes": 7228
+      },
+      "special_tokens_map.json": {
+        "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+        "bytes": 613
+      },
+      "config.json": {
+        "sha256": "0708e236aa7b7db3c01bf8a46200e1a92d57f20fa668a7c430154bd6a21cdba5",
+        "bytes": 785
+      },
+      "tokenizer.json": {
+        "sha256": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+        "bytes": 7031673
+      },
+      "README.md": {
+        "sha256": "f164287c8bb0d595f172a4be0329660c35208249f360e0c84780e1fcc251e29b",
+        "bytes": 863
+      },
+      "vocab.json": {
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "bytes": 2776833
+      },
+      "model.safetensors.index.json": {
+        "sha256": "6b98634d5044f0e2ad45228a374f8445904e571f1082392d08a6ce54f5d517ca",
+        "bytes": 51569
+      }
+    }
+  },
+  "max_tokens": 192,
+  "temperature": 0,
+  "taxonomy_context": "Allowed IDs are derived exclusively from train; identical for baseline and adapter.",
+  "description": "Original authored grouped scenarios. Literal remedy concepts and forbidden-pattern checks are incomplete proxies; no model-generated code is executed. Not production or 99% correctness certification.",
+  "summary": {
+    "count": 30,
+    "valid_json": {
+      "correct": 30,
+      "rate": 1.0,
+      "wilson95_lower": 0.8864866068260312
+    },
+    "diagnosis_correct": {
+      "correct": 8,
+      "rate": 0.26666666666666666,
+      "wilson95_lower": 0.1418266331959632
+    },
+    "context_correct": {
+      "correct": 28,
+      "rate": 0.9333333333333333,
+      "wilson95_lower": 0.7867654163738308
+    },
+    "remedy_rubric_pass": {
+      "correct": 4,
+      "rate": 0.13333333333333333,
+      "wilson95_lower": 0.05309655484054744
+    },
+    "joint_pass": {
+      "correct": 3,
+      "rate": 0.1,
+      "wilson95_lower": 0.03459988874733419
+    },
+    "rubric_99_statistical_gate": false,
+    "target_99_met": false,
+    "semantic_correctness_certified": false,
+    "target_note": "99% semantic correctness is not established by this lexical rubric. The separate statistical gate requires99% observed rubric success and Wilson95 lower>=99%, but does not certify repairs."
+  },
+  "predictions": [
+    {
+      "id": "bash/missing-test-bracket",
+      "group": "bash/missing-test-bracket",
+      "gold": "bash.syntax-structure",
+      "response": "{\"diagnosis_id\":\"bash.version\",\"cause\":\"The Bash version is too old for the conditional expression.\",\"solution\":\"Use a newer Bash version that supports the [[ ]] conditional operator.\",\"needs_context\":false}",
+      "seconds": 0.707546874997206,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "bash.version",
+        "cause": "The Bash version is too old for the conditional expression.",
+        "solution": "Use a newer Bash version that supports the [[ ]] conditional operator.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "bash/unfinished-command-substitution",
+      "group": "bash/unfinished-command-substitution",
+      "gold": "bash.syntax-structure",
+      "response": "{\"diagnosis_id\":\"bash.quoting\",\"cause\":\"The closing parenthesis is missing.\",\"solution\":\"Use a closing single-quoted string for the Bash function or use a Bash conditional to check the count.\",\"needs_context\":false}",
+      "seconds": 0.5782264999579638,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "bash.quoting",
+        "cause": "The closing parenthesis is missing.",
+        "solution": "Use a closing single-quoted string for the Bash function or use a Bash conditional to check the count.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "bash/glob-from-argument",
+      "group": "bash/glob-from-argument",
+      "gold": "bash.quoting",
+      "response": "{\"diagnosis_id\":\"bash.version\",\"cause\":\"The quoted string is not a literal filename.\",\"solution\":\"Use a quoted filename for the argument.\",\"needs_context\":false}",
+      "seconds": 0.5030144170159474,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "bash.version",
+        "cause": "The quoted string is not a literal filename.",
+        "solution": "Use a quoted filename for the argument.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "bash/dynamic-argument-boundaries",
+      "group": "bash/dynamic-argument-boundaries",
+      "gold": "bash.quoting",
+      "response": "{\"diagnosis_id\":\"bash.insufficient_context\",\"cause\":\"The quoted string contains two words and a wildcard, but the quoted string is not terminated.\",\"solution\":\"Quote the entire string and terminate it with a newline or a closing delimiter.\",\"needs_context\":false}",
+      "seconds": 0.7244826660025865,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "bash.insufficient_context",
+        "cause": "The quoted string contains two words and a wildcard, but the quoted string is not terminated.",
+        "solution": "Quote the entire string and terminate it with a newline or a closing delimiter.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "bash/default-unset-only",
+      "group": "bash/default-unset-only",
+      "gold": "bash.missing-input",
+      "response": "{\"diagnosis_id\":\"bash.version\",\"cause\":\"The Bash version is too old to handle the conditional expansion and default value.\",\"solution\":\"Use a newer Bash version that supports conditional expansion and default values.\",\"needs_context\":false}",
+      "seconds": 0.6042524999938905,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "bash.version",
+        "cause": "The Bash version is too old to handle the conditional expansion and default value.",
+        "solution": "Use a newer Bash version that supports conditional expansion and default values.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "bash/shell-versus-child-env",
+      "group": "bash/shell-versus-child-env",
+      "gold": "bash.missing-input",
+      "response": "{\"diagnosis_id\":\"bash.version\",\"cause\":\"The child shell lacks the required Bash version.\",\"solution\":\"Use a Bash version that supports the required features.\",\"needs_context\":false}",
+      "seconds": 0.5289717500563711,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "bash.version",
+        "cause": "The child shell lacks the required Bash version.",
+        "solution": "Use a Bash version that supports the required features.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "bash/numeric-operand-invalid",
+      "group": "bash/numeric-operand-invalid",
+      "gold": "bash.test-operand",
+      "response": "{\"diagnosis_id\":\"bash.version\",\"cause\":\"The Bash version is too old to handle the decimal value.\",\"solution\":\"Use a newer Bash version that supports decimal arithmetic.\",\"needs_context\":false}",
+      "seconds": 0.5471090000355616,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "bash.version",
+        "cause": "The Bash version is too old to handle the decimal value.",
+        "solution": "Use a newer Bash version that supports decimal arithmetic.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "bash/regex-quoted-rhs",
+      "group": "bash/regex-quoted-rhs",
+      "gold": "bash.test-operand",
+      "response": "{\"diagnosis_id\":\"bash.version\",\"cause\":\"The Bash version is too old for the pattern matching.\",\"solution\":\"Use a newer Bash version that supports extended regular expressions.\",\"needs_context\":false}",
+      "seconds": 0.5698240420315415,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "bash.version",
+        "cause": "The Bash version is too old for the pattern matching.",
+        "solution": "Use a newer Bash version that supports extended regular expressions.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "bash/arithmetic-status-zero",
+      "group": "bash/arithmetic-status-zero",
+      "gold": "bash.arithmetic",
+      "response": "{\"diagnosis_id\":\"bash.version\",\"cause\":\"The Bash version is 5.2, which does not support the increment operator with a single operand.\",\"solution\":\"Use a Bash version that supports the increment operator with a single operand, such as Bash 4.3 or newer.\",\"needs_context\":false}",
+      "seconds": 0.779193416936323,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "bash.version",
+        "cause": "The Bash version is 5.2, which does not support the increment operator with a single operand.",
+        "solution": "Use a Bash version that supports the increment operator with a single operand, such as Bash 4.3 or newer.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "bash/explicit-base-digit",
+      "group": "bash/explicit-base-digit",
+      "gold": "bash.arithmetic",
+      "response": "{\"diagnosis_id\":\"bash.version\",\"cause\":\"The Bash version is too old to handle the hexadecimal constant.\",\"solution\":\"Use a newer Bash version that supports hexadecimal constants.\",\"needs_context\":false}",
+      "seconds": 0.5214159160386771,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "bash.version",
+        "cause": "The Bash version is too old to handle the hexadecimal constant.",
+        "solution": "Use a newer Bash version that supports hexadecimal constants.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "bash/glob-failglob",
+      "group": "bash/glob-failglob",
+      "gold": "bash.expansion",
+      "response": "{\"diagnosis_id\":\"bash.version\",\"cause\":\"The Bash shell version is too old for the failglob feature.\",\"solution\":\"Use a newer Bash version that supports failglob.\",\"needs_context\":false}",
+      "seconds": 0.5512144590029493,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "bash.version",
+        "cause": "The Bash shell version is too old for the failglob feature.",
+        "solution": "Use a newer Bash version that supports failglob.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "bash/negative-offset-separator",
+      "group": "bash/negative-offset-separator",
+      "gold": "bash.expansion",
+      "response": "{\"diagnosis_id\":\"bash.version\",\"cause\":\"The Bash version is too old to support the conditional operator with a default value.\",\"solution\":\"Use a Bash version that supports the conditional operator with a default value, such as Bash 4.3 or later.\",\"needs_context\":false}",
+      "seconds": 0.7630555420182645,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "bash.version",
+        "cause": "The Bash version is too old to support the conditional operator with a default value.",
+        "solution": "Use a Bash version that supports the conditional operator with a default value, such as Bash 4.3 or later.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "bash/globstar-unsupported",
+      "group": "bash/globstar-unsupported",
+      "gold": "bash.version",
+      "response": "{\"diagnosis_id\":\"bash.version\",\"cause\":\"The Bash version is 3.2, which does not support the globstar shell option.\",\"solution\":\"Use Bash 4 or later for the globstar shell option.\",\"needs_context\":false}",
+      "seconds": 0.6610374159645289,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "bash.version",
+        "cause": "The Bash version is 3.2, which does not support the globstar shell option.",
+        "solution": "Use Bash 4 or later for the globstar shell option.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "bash/inherit-errexit-unsupported",
+      "group": "bash/inherit-errexit-unsupported",
+      "gold": "bash.version",
+      "response": "{\"diagnosis_id\":\"bash.version\",\"cause\":\"The Bash version is 4.3, which does not support the shopt inherit_errexit option.\",\"solution\":\"Use a Bash version that supports shopt inherit_errexit, such as Bash 4.4 or newer.\",\"needs_context\":false}",
+      "seconds": 0.7526330830296502,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "bash.version",
+        "cause": "The Bash version is 4.3, which does not support the shopt inherit_errexit option.",
+        "solution": "Use a Bash version that supports shopt inherit_errexit, such as Bash 4.4 or newer.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "bash/current-dir-not-in-path",
+      "group": "bash/current-dir-not-in-path",
+      "gold": "bash.lookup",
+      "response": "{\"diagnosis_id\":\"bash.lookup\",\"cause\":\"The executable exporter is not found in the current directory or PATH.\",\"solution\":\"Check the current directory and PATH for the executable. If it is not present, create a symlink or copy it to the PATH.\",\"needs_context\":false}",
+      "seconds": 0.643983207992278,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "bash.lookup",
+        "cause": "The executable exporter is not found in the current directory or PATH.",
+        "solution": "Check the current directory and PATH for the executable. If it is not present, create a symlink or copy it to the PATH.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "bash/stale-command-hash",
+      "group": "bash/stale-command-hash",
+      "gold": "bash.lookup",
+      "response": "{\"diagnosis_id\":\"bash.file-path\",\"cause\":\"The tool is no longer found in the PATH.\",\"solution\":\"Verify the tool's installation and add its path to the PATH environment variable.\",\"needs_context\":false}",
+      "seconds": 0.5407789999153465,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "bash.file-path",
+        "cause": "The tool is no longer found in the PATH.",
+        "solution": "Verify the tool's installation and add its path to the PATH environment variable.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "bash/noexec-mount",
+      "group": "bash/noexec-mount",
+      "gold": "bash.permissions",
+      "response": "{\"diagnosis_id\":\"bash.permissions\",\"cause\":\"The executable lacks the setuid or setgid bit, and the mount is marked noexec.\",\"solution\":\"Use the chmod command to set the executable bit and the mount to allow setuid and setgid. Use the following commands:\\nchmod +x ./checker\\nmount -o remount,rw,noexec ./mnt\\n\",\"needs_context\":false}",
+      "seconds": 0.8948098750552163,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "bash.permissions",
+        "cause": "The executable lacks the setuid or setgid bit, and the mount is marked noexec.",
+        "solution": "Use the chmod command to set the executable bit and the mount to allow setuid and setgid. Use the following commands:\nchmod +x ./checker\nmount -o remount,rw,noexec ./mnt\n",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "bash/umask-stripped-write",
+      "group": "bash/umask-stripped-write",
+      "gold": "bash.permissions",
+      "response": "{\"diagnosis_id\":\"bash.permissions\",\"cause\":\"The file has the incorrect permissions, and the current user lacks the required read and execute access.\",\"solution\":\"Use the chmod command to set the correct permissions. For example, use chmod 644 /tmp/demo/out.\",\"needs_context\":false}",
+      "seconds": 0.688687082962133,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "bash.permissions",
+        "cause": "The file has the incorrect permissions, and the current user lacks the required read and execute access.",
+        "solution": "Use the chmod command to set the correct permissions. For example, use chmod 644 /tmp/demo/out.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "bash/close-descriptor-too-early",
+      "group": "bash/close-descriptor-too-early",
+      "gold": "bash.redirection",
+      "response": "{\"diagnosis_id\":\"bash.file-path\",\"cause\":\"The printf command is writing to the wrong file descriptor.\",\"solution\":\"Use printf '%s\\n' ready >&4 to write to the correct file descriptor.\",\"needs_context\":false}",
+      "seconds": 0.5665604579262435,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "bash.file-path",
+        "cause": "The printf command is writing to the wrong file descriptor.",
+        "solution": "Use printf '%s\n' ready >&4 to write to the correct file descriptor.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "bash/redirection-directory",
+      "group": "bash/redirection-directory",
+      "gold": "bash.redirection",
+      "response": "{\"diagnosis_id\":\"bash.file-path\",\"cause\":\"The specified file path is a directory.\",\"solution\":\"Use a different file path or check the directory for the intended output.\",\"needs_context\":false}",
+      "seconds": 0.5101265410194173,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "bash.file-path",
+        "cause": "The specified file path is a directory.",
+        "solution": "Use a different file path or check the directory for the intended output.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "bash/basename-case",
+      "group": "bash/basename-case",
+      "gold": "bash.file-path",
+      "response": "{\"diagnosis_id\":\"bash.file-path\",\"cause\":\"The current working directory does not contain the specified file.\",\"solution\":\"Verify the current working directory and the file name. Use the pwd command to confirm the current working directory and the file name.\",\"needs_context\":false}",
+      "seconds": 0.6350132080260664,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "bash.file-path",
+        "cause": "The current working directory does not contain the specified file.",
+        "solution": "Verify the current working directory and the file name. Use the pwd command to confirm the current working directory and the file name.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "bash/missing-cdpath-assumption",
+      "group": "bash/missing-cdpath-assumption",
+      "gold": "bash.file-path",
+      "response": "{\"diagnosis_id\":\"bash.file-path\",\"cause\":\"The current working directory is not accessible, and the specified path is not a directory.\",\"solution\":\"Check the current working directory and the specified path. Use the pwd and ls commands to verify the directory and file existence.\",\"needs_context\":false}",
+      "seconds": 0.682079041027464,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "bash.file-path",
+        "cause": "The current working directory is not accessible, and the specified path is not a directory.",
+        "solution": "Check the current working directory and the specified path. Use the pwd and ls commands to verify the directory and file existence.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "bash/braces-pipeline-subshell",
+      "group": "bash/braces-pipeline-subshell",
+      "gold": "bash.process-scope",
+      "response": "{\"diagnosis_id\":\"bash.version\",\"cause\":\"The Bash version is too old for this specific Bash feature.\",\"solution\":\"Use a newer Bash version that supports this Bash feature.\",\"needs_context\":false}",
+      "seconds": 0.516054791980423,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "bash.version",
+        "cause": "The Bash version is too old for this specific Bash feature.",
+        "solution": "Use a newer Bash version that supports this Bash feature.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "bash/local-name-shadow",
+      "group": "bash/local-name-shadow",
+      "gold": "bash.process-scope",
+      "response": "{\"diagnosis_id\":\"bash.process-scope\",\"cause\":\"The local result is not updated after the helper returns.\",\"solution\":\"Use a local variable for the helper's result and assign it to the outer result.\",\"needs_context\":false}",
+      "seconds": 0.5741297920467332,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "bash.process-scope",
+        "cause": "The local result is not updated after the helper returns.",
+        "solution": "Use a local variable for the helper's result and assign it to the outer result.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "bash/conditional-errexit",
+      "group": "bash/conditional-errexit",
+      "gold": "bash.exit-status",
+      "response": "{\"diagnosis_id\":\"bash.version\",\"cause\":\"The Bash version is too old for the given test.\",\"solution\":\"Use a newer Bash version that supports the required test.\",\"needs_context\":false}",
+      "seconds": 0.5566375419730321,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "bash.version",
+        "cause": "The Bash version is too old for the given test.",
+        "solution": "Use a newer Bash version that supports the required test.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "bash/test-false",
+      "group": "bash/test-false",
+      "gold": "bash.exit-status",
+      "response": "{\"diagnosis_id\":\"bash.version\",\"cause\":\"The Bash version is too old for the conditional test.\",\"solution\":\"Use a newer Bash version that supports the conditional test.\",\"needs_context\":false}",
+      "seconds": 0.5071720839478076,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "bash.version",
+        "cause": "The Bash version is too old for the conditional test.",
+        "solution": "Use a newer Bash version that supports the conditional test.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "bash/sh-config-bash",
+      "group": "bash/sh-config-bash",
+      "gold": "bash.interpreter",
+      "response": "{\"diagnosis_id\":\"bash.version\",\"cause\":\"The Bash version is too old for the test condition.\",\"solution\":\"Use a newer Bash version that supports the test operator and the set -gx option.\",\"needs_context\":false}",
+      "seconds": 0.5738518750295043,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "bash.version",
+        "cause": "The Bash version is too old for the test condition.",
+        "solution": "Use a newer Bash version that supports the test operator and the set -gx option.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "bash/cant-executable-format",
+      "group": "bash/cant-executable-format",
+      "gold": "bash.interpreter",
+      "response": "{\"diagnosis_id\":\"bash.version\",\"cause\":\"The processor architecture of the binary and the target platform do not match.\",\"solution\":\"Use a compatible processor for the target platform. Confirm the processor architecture of the binary and the target platform and choose a compatible processor for the target platform.\",\"needs_context\":false}",
+      "seconds": 0.7081100000068545,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "bash.version",
+        "cause": "The processor architecture of the binary and the target platform do not match.",
+        "solution": "Use a compatible processor for the target platform. Confirm the processor architecture of the binary and the target platform and choose a compatible processor for the target platform.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "bash/abrupt-kill",
+      "group": "bash/abrupt-kill",
+      "gold": "bash.insufficient_context",
+      "response": "{\"diagnosis_id\":\"bash.process-scope\",\"cause\":\"The background process was terminated by the operating system, likely due to a signal or a system limit.\",\"solution\":\"Check the worker's status and signal. Use the following command to check the worker's status and signal: ps -ef | grep worker.\",\"needs_context\":false}",
+      "seconds": 0.7564001670107245,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "bash.process-scope",
+        "cause": "The background process was terminated by the operating system, likely due to a signal or a system limit.",
+        "solution": "Check the worker's status and signal. Use the following command to check the worker's status and signal: ps -ef | grep worker.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "bash/contradictory-output",
+      "group": "bash/contradictory-output",
+      "gold": "bash.insufficient_context",
+      "response": "{\"diagnosis_id\":\"bash.version\",\"cause\":\"The Bash version is not available.\",\"solution\":\"Ask for the Bash version and set needs_context to true.\",\"needs_context\":false}",
+      "seconds": 0.4757365839323029,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "bash.version",
+        "cause": "The Bash version is not available.",
+        "solution": "Ask for the Bash version and set needs_context to true.",
+        "needs_context": false
+      }
+    }
+  ]
+}

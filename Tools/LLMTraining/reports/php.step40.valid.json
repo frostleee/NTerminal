@@ -1,0 +1,401 @@
+{
+  "domain": "php",
+  "split": "valid",
+  "model_path": ".llm-artifacts/base",
+  "adapter": ".llm-artifacts/php/checkpoint40",
+  "model_lock": {
+    "repository": "mlx-community/Qwen2.5-Coder-0.5B-Instruct-4bit",
+    "revision": "6b16732e5af5cd9bd600186ad59fa618867ef7a4",
+    "upstream": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+    "license": "Apache-2.0",
+    "local_directory": ".llm-artifacts/base",
+    "files": {
+      "model.safetensors": {
+        "sha256": "162e6341bc937d1880cc7f76fbb80831f4fb30684345c59a7b055a5c716d25bd",
+        "bytes": 278064920
+      },
+      "added_tokens.json": {
+        "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+        "bytes": 605
+      },
+      "tokenizer_config.json": {
+        "sha256": "7e88129d9769a0b14b1587a7d5e829fe93ac0e1511636471fdfc0811951418e6",
+        "bytes": 7306
+      },
+      "special_tokens_map.json": {
+        "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+        "bytes": 613
+      },
+      "config.json": {
+        "sha256": "3542f21e28bfe8422fe98249af39a5b7770fa41ca7d60cda1b72906c2c53b998",
+        "bytes": 863
+      },
+      "tokenizer.json": {
+        "sha256": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+        "bytes": 7031673
+      },
+      "README.md": {
+        "sha256": "edf947c2f10021f57b7382a69ab9f844cd174a6e2a13c31b4658933f54172c94",
+        "bytes": 1137
+      },
+      "vocab.json": {
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "bytes": 2776833
+      },
+      "model.safetensors.index.json": {
+        "sha256": "54001cb4c11197119c206dde28e7be08e5872aab6c6d271aed339ec77e84f870",
+        "bytes": 44209
+      }
+    }
+  },
+  "max_tokens": 192,
+  "temperature": 0,
+  "description": "Original authored grouped scenarios. Literal remedy concepts and forbidden-pattern checks are incomplete proxies; no model-generated code is executed. Not production or 99% correctness certification.",
+  "summary": {
+    "count": 16,
+    "valid_json": {
+      "correct": 15,
+      "rate": 0.9375,
+      "wilson95_lower": 0.7167126242970107
+    },
+    "diagnosis_correct": {
+      "correct": 6,
+      "rate": 0.375,
+      "wilson95_lower": 0.18481232558863636
+    },
+    "context_correct": {
+      "correct": 14,
+      "rate": 0.875,
+      "wilson95_lower": 0.6397717273424132
+    },
+    "remedy_rubric_pass": {
+      "correct": 14,
+      "rate": 0.875,
+      "wilson95_lower": 0.6397717273424132
+    },
+    "joint_pass": {
+      "correct": 6,
+      "rate": 0.375,
+      "wilson95_lower": 0.18481232558863636
+    },
+    "target_99_met": false,
+    "target_note": "Requires both 99% observed joint rubric success and a 95% Wilson lower bound >=99%; rubric success is not an independent proof of semantic correctness."
+  },
+  "predictions": [
+    {
+      "id": "php.union-argument",
+      "group": "php.union-argument",
+      "gold": "php.type_error",
+      "response": "{\"diagnosis_id\": \"php.type_error\", \"cause\": \"The input is a string and the formatAmount() function requires a string.\", \"solution\": \"Validate the input and format it as a string before calling the function. Check the input format and format the amount as a string.\", \"needs_context\": false}",
+      "seconds": 0.6690621670568362,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "php.type_error",
+        "cause": "The input is a string and the formatAmount() function requires a string.",
+        "solution": "Validate the input and format it as a string before calling the function. Check the input format and format the amount as a string.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "php.duplicate-named-argument",
+      "group": "php.duplicate-named-argument",
+      "gold": "php.type_error",
+      "response": "{\"diagnosis_id\": \"php.runtime_error\", \"cause\": \"The caller passes a named parameter with the same name as a previous parameter.\", \"solution\": \"Check the caller and previous parameters for the same name and choose a different name for this parameter.\", \"needs_context\": false}",
+      "seconds": 0.3588187909917906,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": false,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "php.runtime_error",
+        "cause": "The caller passes a named parameter with the same name as a previous parameter.",
+        "solution": "Check the caller and previous parameters for the same name and choose a different name for this parameter.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "php.invalid-visibility-order",
+      "group": "php.invalid-visibility-order",
+      "gold": "php.parse_error",
+      "response": "{\"diagnosis_id\": \"php.parse_error\", \"cause\": \"The parser found a public keyword before closing the block.\", \"solution\": \"Match the public keyword at line 14 and its intended closing brace at line 14, then check the surrounding blocks for the same keyword.\", \"needs_context\": false}",
+      "seconds": 0.3826676659518853,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "php.parse_error",
+        "cause": "The parser found a public keyword before closing the block.",
+        "solution": "Match the public keyword at line 14 and its intended closing brace at line 14, then check the surrounding blocks for the same keyword.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "php.unterminated-heredoc",
+      "group": "php.unterminated-heredoc",
+      "gold": "php.parse_error",
+      "response": "{\"diagnosis_id\": \"php.parse_error\", \"cause\": \"The parser found no valid heredoc or \"${\" at line 47.\", \"solution\": \"Inspect the surrounding code at line 47 and find a valid heredoc or \"${\" to match the parser's expectations.\", \"needs_context\": false}",
+      "seconds": 0.38977124996017665,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "php.trait-missing",
+      "group": "php.trait-missing",
+      "gold": "php.undefined_symbol",
+      "response": "{\"diagnosis_id\": \"php.runtime_error\", \"cause\": \"The module requires the keys trait.\", \"solution\": \"Install the keys trait and enable it in the autoload for the module.\", \"needs_context\": false}",
+      "seconds": 0.2753823329694569,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": false,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "php.runtime_error",
+        "cause": "The module requires the keys trait.",
+        "solution": "Install the keys trait and enable it in the autoload for the module.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "php.static-method-nonstatic",
+      "group": "php.static-method-nonstatic",
+      "gold": "php.type_error",
+      "response": "{\"diagnosis_id\": \"php.runtime_error\", \"cause\": \"The method requires a static instance.\", \"solution\": \"Validate the instance before calling it or use a static method if it is available.\", \"needs_context\": false}",
+      "seconds": 0.29586341697722673,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": false,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "php.runtime_error",
+        "cause": "The method requires a static instance.",
+        "solution": "Validate the instance before calling it or use a static method if it is available.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "php.autoload-stale-release",
+      "group": "php.autoload-stale-release",
+      "gold": "php.autoload",
+      "response": "{\"diagnosis_id\": \"php.runtime_error\", \"cause\": \"The process could not open the Composer bootstrap at the resolved path.\", \"solution\": \"Check the Composer bootstrap path and its permissions, then verify the Composer bootstrap directory exists.\", \"needs_context\": false}",
+      "seconds": 0.331977125024423,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": false,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "php.runtime_error",
+        "cause": "The process could not open the Composer bootstrap at the resolved path.",
+        "solution": "Check the Composer bootstrap path and its permissions, then verify the Composer bootstrap directory exists.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "php.php-extension-disabled-function",
+      "group": "php.php-extension-disabled-function",
+      "gold": "php.configuration",
+      "response": "{\"diagnosis_id\": \"php.undefined_symbol\", \"cause\": \"The function proc_open() is missing.\", \"solution\": \"Install the php-proc-1.0.0 or php-proc-2.0.0, then verify php -m and php --m.\", \"needs_context\": false}",
+      "seconds": 0.3621744579868391,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": false,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "php.undefined_symbol",
+        "cause": "The function proc_open() is missing.",
+        "solution": "Install the php-proc-1.0.0 or php-proc-2.0.0, then verify php -m and php --m.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "php.composer-extension-version",
+      "group": "php.composer-extension-version",
+      "gold": "php.extension",
+      "response": "{\"diagnosis_id\": \"php.extension\", \"cause\": \"The PHP extension is missing.\", \"solution\": \"Install the missing extension and verify the PHP version, then verify the PHP version again.\", \"needs_context\": false}",
+      "seconds": 0.28257020795717835,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "php.extension",
+        "cause": "The PHP extension is missing.",
+        "solution": "Install the missing extension and verify the PHP version, then verify the PHP version again.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "php.composer-script-callback",
+      "group": "php.composer-script-callback",
+      "gold": "php.dependency",
+      "response": "{\"diagnosis_id\": \"php.extension\", \"cause\": \"The PHP interpreter cannot open the input file.\", \"solution\": \"Check the PHP interpreter path and PHP version, then verify the file permissions and ownership, then rebuild the interpreter.\", \"needs_context\": false}",
+      "seconds": 0.320442916941829,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": false,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "php.extension",
+        "cause": "The PHP interpreter cannot open the input file.",
+        "solution": "Check the PHP interpreter path and PHP version, then verify the file permissions and ownership, then rebuild the interpreter.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "php.invalid-number-precision",
+      "group": "php.invalid-number-precision",
+      "gold": "php.runtime_error",
+      "response": "{\"diagnosis_id\": \"php.runtime_error\", \"cause\": \"The random_int() function requires a positive integer.\", \"solution\": \"Validate the inputs and return a valid random integer before calling it.\", \"needs_context\": false}",
+      "seconds": 0.2948414159473032,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "php.runtime_error",
+        "cause": "The random_int() function requires a positive integer.",
+        "solution": "Validate the inputs and return a valid random integer before calling it.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "php.generator-rewind",
+      "group": "php.generator-rewind",
+      "gold": "php.runtime_error",
+      "response": "{\"diagnosis_id\": \"php.runtime_error\", \"cause\": \"The generator has been closed.\", \"solution\": \"Check the generator and its scope for its lifetime and then call rewind() again.\", \"needs_context\": false}",
+      "seconds": 0.28166466706898063,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "php.runtime_error",
+        "cause": "The generator has been closed.",
+        "solution": "Check the generator and its scope for its lifetime and then call rewind() again.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "php.memory-long-worker",
+      "group": "php.memory-long-worker",
+      "gold": "php.memory",
+      "response": "{\"diagnosis_id\": \"php.memory\", \"cause\": \"The worker has reached its memory limit.\", \"solution\": \"Check the worker's memory limit and limit it to a reasonable amount, then review its memory pressure and memory pressure thresholds.\", \"needs_context\": false}",
+      "seconds": 0.33647545799613,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "php.memory",
+        "cause": "The worker has reached its memory limit.",
+        "solution": "Check the worker's memory limit and limit it to a reasonable amount, then review its memory pressure and memory pressure thresholds.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "php.path-restriction",
+      "group": "php.path-restriction",
+      "gold": "php.configuration",
+      "response": "{\"diagnosis_id\": \"php.runtime_error\", \"cause\": \"The script has no permission to open the specified path.\", \"solution\": \"Check the PHP process and its memory limits, then verify the actual path and permissions, then check the PHP configuration and its memory limits.\", \"needs_context\": false}",
+      "seconds": 0.3697016250807792,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": false,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "php.runtime_error",
+        "cause": "The script has no permission to open the specified path.",
+        "solution": "Check the PHP process and its memory limits, then verify the actual path and permissions, then check the PHP configuration and its memory limits.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "php.no-such-configuration-one-word",
+      "group": "php.no-such-configuration-one-word",
+      "gold": "php.insufficient_context",
+      "response": "{\"diagnosis_id\": \"php.configuration\", \"cause\": \"The PHP interpreter cannot open the specified configuration file.\", \"solution\": \"Check the PHP configuration file and PHP's directory, then verify the PHP binary path and PHP interpreter path.\", \"needs_context\": false}",
+      "seconds": 0.32305949996225536,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "php.configuration",
+        "cause": "The PHP interpreter cannot open the specified configuration file.",
+        "solution": "Check the PHP configuration file and PHP's directory, then verify the PHP binary path and PHP interpreter path.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "php.composer-validate-success",
+      "group": "php.composer-validate-success",
+      "gold": "php.no_error",
+      "response": "{\"diagnosis_id\": \"php.extension\", \"cause\": \"The PHP interpreter has no mbstring.\", \"solution\": \"Install the mbstring package and php -m mbstring and php --m mbstring.\", \"needs_context\": false}",
+      "seconds": 0.30734325002413243,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": false,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "php.extension",
+        "cause": "The PHP interpreter has no mbstring.",
+        "solution": "Install the mbstring package and php -m mbstring and php --m mbstring.",
+        "needs_context": false
+      }
+    }
+  ]
+}

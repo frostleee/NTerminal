@@ -1,0 +1,668 @@
+{
+  "dataset_sha256": {
+    "train.jsonl": "2a77e62ba427b4ebaa4d9d681792213abae904da2f39bc1095f968a19524fefe",
+    "valid.jsonl": "212b1bdd9f32680786352ae3dd179e72d7f6a80b9a8430c17bca97e7fe4b99c4",
+    "test.jsonl": "013a09a2c487d27ba88a6f4bfa53d48df21646a4677616697ab00f80edf3f481",
+    "eval.jsonl": "4188bd754e88e6b3ee44952f1145c76df547071e49f2fd5cb413efb6c9b10ce3"
+  },
+  "grader_version": 2,
+  "grader_sha256": "c989a49fc57efc6fdb6db8e584264e61a55c97f61886d4d1930b511a1af6816d",
+  "domain": "npm",
+  "split": "test",
+  "model_path": ".llm-artifacts/base-coder1.5b",
+  "adapter": null,
+  "model_lock": {
+    "repository": "mlx-community/Qwen2.5-Coder-1.5B-Instruct-4bit",
+    "revision": "b3252a2f97102b1fb1571fec2c9b27219a8536be",
+    "license": "Apache-2.0",
+    "local_directory": ".llm-artifacts/base-coder1.5b",
+    "files": {
+      "model.safetensors": {
+        "sha256": "daeab4764fb420d161721791cf2e509e2de81a7af4223646e7bed2bf82c57b58",
+        "bytes": 868628559
+      },
+      "added_tokens.json": {
+        "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+        "bytes": 605
+      },
+      "tokenizer_config.json": {
+        "sha256": "dced901d401aa828f313a2baec70d0ce164653285812237b5285c7efd5b9e760",
+        "bytes": 7228
+      },
+      "special_tokens_map.json": {
+        "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+        "bytes": 613
+      },
+      "config.json": {
+        "sha256": "0708e236aa7b7db3c01bf8a46200e1a92d57f20fa668a7c430154bd6a21cdba5",
+        "bytes": 785
+      },
+      "tokenizer.json": {
+        "sha256": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+        "bytes": 7031673
+      },
+      "README.md": {
+        "sha256": "f164287c8bb0d595f172a4be0329660c35208249f360e0c84780e1fcc251e29b",
+        "bytes": 863
+      },
+      "vocab.json": {
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "bytes": 2776833
+      },
+      "model.safetensors.index.json": {
+        "sha256": "6b98634d5044f0e2ad45228a374f8445904e571f1082392d08a6ce54f5d517ca",
+        "bytes": 51569
+      }
+    }
+  },
+  "max_tokens": 192,
+  "temperature": 0,
+  "taxonomy_context": "Allowed IDs are derived exclusively from train; identical for baseline and adapter.",
+  "description": "Original authored grouped scenarios. Literal remedy concepts and forbidden-pattern checks are incomplete proxies; no model-generated code is executed. Not production or 99% correctness certification.",
+  "summary": {
+    "count": 30,
+    "valid_json": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "diagnosis_correct": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "context_correct": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "remedy_rubric_pass": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "joint_pass": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "rubric_99_statistical_gate": false,
+    "target_99_met": false,
+    "semantic_correctness_certified": false,
+    "target_note": "99% semantic correctness is not established by this lexical rubric. The separate statistical gate requires99% observed rubric success and Wilson95 lower>=99%, but does not certify repairs."
+  },
+  "predictions": [
+    {
+      "id": "npm.optional-peer-present-outside-range",
+      "group": "npm.optional-peer-present-outside-range",
+      "gold": "npm.peer_conflict",
+      "response": "```json\n{\n  \"diagnosis_id\": \"npm.integrity_mismatch\",\n  \"cause\": \"The package crag-diagnostics@4.0.0 has a peer dependency that is not satisfied by the installed version of crag-telemetry@1.8.0.\",\n  \"solution\": \"Update the peer dependency of crag-telemetry to at least 2.0.0. You can do this by running `npm install crag-telemetry@^2.0.0`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 1.3644252920057625,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "npm.nested-peer-disagreement-strict",
+      "group": "npm.nested-peer-disagreement-strict",
+      "gold": "npm.peer_conflict",
+      "response": "```json\n{\n  \"diagnosis_id\": \"npm.integrity_mismatch\",\n  \"cause\": \"The integrity of the package 'birch-core' is not verified, which can lead to dependency resolution issues.\",\n  \"solution\": \"To resolve this issue, you can try updating the 'birch-core' package to a version that is compatible with the peer dependency requirement. You can do this by running the following command:\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.895745416986756,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "npm.file-link-install-shape",
+      "group": "npm.file-link-install-shape",
+      "gold": "npm.lockfile_mismatch",
+      "response": "```json\n{\n  \"diagnosis_id\": \"npm.lockfile_missing\",\n  \"cause\": \"The lock file was created using npm install --install-links against the same manifest and local file dependencies, but the package ridge-shared@1.0.0 is not present in the lock file.\",\n  \"solution\": \"Re-run the npm install command to ensure that the package ridge-shared@1.0.0 is included in the lock file.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.9535996250342578,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "npm.dependency-removed-by-branch-handoff",
+      "group": "npm.dependency-removed-by-branch-handoff",
+      "gold": "npm.lockfile_mismatch",
+      "response": "```json\n{\n  \"diagnosis_id\": \"npm.lockfile_mismatch\",\n  \"cause\": \"The lock file's finch-http@5.4.0 does not satisfy finch-http@5.2.1\",\n  \"solution\": \"Update the lock file to use finch-http@5.2.1 by running `npm install finch-http@5.2.1`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.8753166659735143,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "npm.checkout-lockfile-ignored",
+      "group": "npm.checkout-lockfile-ignored",
+      "gold": "npm.lockfile_missing",
+      "response": "```json\n{\n  \"diagnosis_id\": \"npm.lockfile_missing\",\n  \"cause\": \"The package-lock.json file is missing from the repository, which is required for the npm ci command.\",\n  \"solution\": \"Add the package-lock.json file to the repository. You can generate it by running `npm install` or `npm ci`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.8095768330385908,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "npm.manifest-only-archive",
+      "group": "npm.manifest-only-archive",
+      "gold": "npm.lockfile_missing",
+      "response": "```json\n{\n  \"diagnosis_id\": \"npm.lockfile_missing\",\n  \"cause\": \"The npm ci command requires an existing package-lock.json or npm-shrinkwrap.json.\",\n  \"solution\": \"Create a package-lock.json file in the /tmp/artifact-check directory by running `npm install`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7332649999298155,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "npm.node-minor-floor",
+      "group": "npm.node-minor-floor",
+      "gold": "npm.unsupported_engine",
+      "response": "```json\n{\n  \"diagnosis_id\": \"npm.unsupported_engine\",\n  \"cause\": \"The package requires Node.js version 18.18.0 or greater, but the current version is 18.16.1.\",\n  \"solution\": \"Update your Node.js version to 18.18.0 or higher. You can download the latest version from the official Node.js website.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.9180337910074741,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "npm.engine-mismatch-shadows-user-shell",
+      "group": "npm.engine-mismatch-shadows-user-shell",
+      "gold": "npm.unsupported_engine",
+      "response": "```json\n{\n  \"diagnosis_id\": \"npm.integrity_mismatch\",\n  \"cause\": \"npm version mismatch detected\",\n  \"solution\": \"Ensure that the version of npm installed matches the required version in your package.json. You can update npm by running `npm install -g npm`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7198093329789117,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "npm.start-has-no-default-entry",
+      "group": "npm.start-has-no-default-entry",
+      "gold": "npm.missing_script",
+      "response": "```json\n{\n  \"diagnosis_id\": \"npm.missing_script\",\n  \"cause\": \"The `start` script is missing in the `package.json` file.\",\n  \"solution\": \"Add the `start` script to the `scripts` object in the `package.json` file. For example:\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7786240829154849,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "npm.selected-workspace-with-tests-elsewhere",
+      "group": "npm.selected-workspace-with-tests-elsewhere",
+      "gold": "npm.missing_script",
+      "response": "```json\n{\n  \"diagnosis_id\": \"npm.missing_script\",\n  \"cause\": \"The `test` script is missing in the `package.json` file of the `docs` workspace.\",\n  \"solution\": \"Add the `test` script to the `package.json` file of the `docs` workspace. For example:\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.81473558396101,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "npm.exec-path-overridden-inside-script",
+      "group": "npm.exec-path-overridden-inside-script",
+      "gold": "npm.script_command_missing",
+      "response": "```json\n{\n  \"diagnosis_id\": \"npm.script_command_missing\",\n  \"cause\": \"The script command 'shale-build' is missing in the 'compile' script.\",\n  \"solution\": \"Add the 'shale-build' script to the 'compile' script in your package.json. For example:\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7477999579859897,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "npm.runner-copied-without-bin-links",
+      "group": "npm.runner-copied-without-bin-links",
+      "gold": "npm.script_command_missing",
+      "response": "```json\n{\n  \"diagnosis_id\": \"npm.missing_script\",\n  \"cause\": \"The `glen-lint` command is not found in the current environment.\",\n  \"solution\": \"Ensure that the `glen-lint` package is installed and available in your project's dependencies. You can install it using npm by running `npm install glen-lint --save-dev`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.9197064999025315,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "npm.project-linked-target-owned-by-other-user",
+      "group": "npm.project-linked-target-owned-by-other-user",
+      "gold": "npm.permission_denied",
+      "response": "```json\n{\n  \"diagnosis_id\": \"npm.permission_denied\",\n  \"cause\": \"The user does not have the necessary permissions to create the directory `/opt/shared/bark-ffi/build`.\",\n  \"solution\": \"Run the command with elevated privileges. You can do this by prefixing the command with `sudo`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7448119580512866,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "npm.npm-prefix-points-to-locked-project",
+      "group": "npm.npm-prefix-points-to-locked-project",
+      "gold": "npm.permission_denied",
+      "response": "```json\n{\n  \"diagnosis_id\": \"npm.lockfile_missing\",\n  \"cause\": \"The deployment tree is read-only, and npm cannot write to the package-lock.json file.\",\n  \"solution\": \"You need to ensure that the deployment tree is writable. You can do this by changing the permissions of the directory to allow write access. For example, you can use the following command to change the permissions of the directory to 777:\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.9987351670861244,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "npm.token-bound-to-wrong-registry-path",
+      "group": "npm.token-bound-to-wrong-registry-path",
+      "gold": "npm.registry_auth",
+      "response": "```json\n{\n  \"diagnosis_id\": \"npm.registry_auth\",\n  \"cause\": \"The npm registry requires authentication, but the token provided in the .npmrc file is incorrect or expired.\",\n  \"solution\": \"Check the token in your .npmrc file and ensure it is valid. If the token is expired, generate a new one and update the .npmrc file.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.8584467080654576,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "npm.read-token-cannot-publish",
+      "group": "npm.read-token-cannot-publish",
+      "gold": "npm.registry_auth",
+      "response": "```json\n{\n  \"diagnosis_id\": \"npm.registry_auth\",\n  \"cause\": \"The npm registry requires authentication, but no token was provided.\",\n  \"solution\": \"To publish your package, you need to authenticate with your npm account. You can do this by running `npm login` and following the prompts.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7423413329524919,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "npm.lockfile-resolves-retired-registry",
+      "group": "npm.lockfile-resolves-retired-registry",
+      "gold": "npm.registry_dns",
+      "response": "```json\n{\n  \"diagnosis_id\": \"npm.lockfile_mismatch\",\n  \"cause\": \"The lockfile contains URLs to the old registry, which has been replaced.\",\n  \"solution\": \"Update the `registry` configuration in your `package.json` to the new URL.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7165010418975726,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "npm.container-resolver-host-vs-job",
+      "group": "npm.container-resolver-host-vs-job",
+      "gold": "npm.registry_dns",
+      "response": "```json\n{\n  \"diagnosis_id\": \"npm.registry_dns\",\n  \"cause\": \"The build container cannot resolve the DNS for the npm registry.\",\n  \"solution\": \"Check if the DNS server is running on the build container. If not, start the DNS server.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.6874639169545844,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "npm.proxy-serves-login-page-under-200",
+      "group": "npm.proxy-serves-login-page-under-200",
+      "gold": "npm.integrity_mismatch",
+      "response": "```json\n{\n  \"diagnosis_id\": \"npm.integrity_mismatch\",\n  \"cause\": \"npm registry returns HTTP 200 text/html sign-in page instead of the tarball.\",\n  \"solution\": \"Check your internet connection and ensure that the URL for the tarball is correct. If the URL is correct, try clearing the npm cache and retrying the command.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.8892999169183895,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "npm.partial-tarball-from-storage",
+      "group": "npm.partial-tarball-from-storage",
+      "gold": "npm.integrity_mismatch",
+      "response": "```json\n{\n  \"diagnosis_id\": \"npm.integrity_mismatch\",\n  \"cause\": \"The integrity checksum of the downloaded tarball does not match the checksum recorded in the lockfile.\",\n  \"solution\": \"Re-run the `npm ci` command to download the tarball again.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7258772080531344,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "npm.retired-release-tag",
+      "group": "npm.retired-release-tag",
+      "gold": "npm.version_unavailable",
+      "response": "```json\n{\n  \"diagnosis_id\": \"npm.integrity_mismatch\",\n  \"cause\": \"The integrity of the package has been compromised. The expected hash does not match the actual hash.\",\n  \"solution\": \"Reinstall the package using the following command:\\n\\n`npm install heath-data@preview`\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.746084374957718,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "npm.transitive-pin-owner",
+      "group": "npm.transitive-pin-owner",
+      "gold": "npm.version_unavailable",
+      "response": "```json\n{\n  \"diagnosis_id\": \"npm.integrity_mismatch\",\n  \"cause\": \"npm could not find a matching version of `hazel-metric@1.5.2` in the registry.\",\n  \"solution\": \"Ensure that the version of `hazel-metric` specified in your `package.json` matches the version listed in the registry. You can check the version in the registry by running `npm view hazel-metric version`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 1.049320291960612,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "npm.distutils-expelled-python312",
+      "group": "npm.distutils-expelled-python312",
+      "gold": "npm.node_gyp_toolchain",
+      "response": "```json\n{\n  \"diagnosis_id\": \"npm.missing_module\",\n  \"cause\": \"The 'distutils' module is required for building native Node.js modules, but it is not installed on your system.\",\n  \"solution\": \"Install the 'distutils' module by running `pip install distutils`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7586536669405177,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "npm.macos-xcode-active-path-stale",
+      "group": "npm.macos-xcode-active-path-stale",
+      "gold": "npm.node_gyp_toolchain",
+      "response": "```json\n{\n  \"diagnosis_id\": \"npm.registry_dns\",\n  \"cause\": \"The Xcode command line tools are not installed or are not properly configured.\",\n  \"solution\": \"Install the Xcode command line tools by running the following command in the terminal:\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7194362909067422,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "npm.unresolved-merge-markers",
+      "group": "npm.unresolved-merge-markers",
+      "gold": "npm.package_json_invalid",
+      "response": "```json\n{\n  \"diagnosis_id\": \"npm.package_json_invalid\",\n  \"cause\": \"The package.json file contains an unexpected token '<' while parsing near '{\\n<<<<<<< HEAD\\n...',\n  \"solution\": \"Check the package.json file for any syntax errors. Ensure that the file is correctly formatted and that there are no unexpected characters or comments.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.8428699169307947,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "npm.truncated-manifest",
+      "group": "npm.truncated-manifest",
+      "gold": "npm.package_json_invalid",
+      "response": "```json\n{\n  \"diagnosis_id\": \"npm.package_json_invalid\",\n  \"cause\": \"The `package.json` file is not valid JSON.\",\n  \"solution\": \"Check the `package.json` file for syntax errors. Ensure that all JSON values are properly formatted and that there are no trailing commas or incorrect characters.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7837142079370096,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "npm.intercepting-proxy-ca",
+      "group": "npm.intercepting-proxy-ca",
+      "gold": "npm.registry_tls",
+      "response": "```json\n{\n  \"diagnosis_id\": \"npm.registry_tls\",\n  \"cause\": \"The npm registry uses a chain of certificates issued by the company CA, which is not present in Node's trust store. This causes the verification of the leaf signature to fail.\",\n  \"solution\": \"To resolve this issue, you need to add the company CA to Node's trust store. You can do this by downloading the CA certificate and adding it to the `certificates` directory in the `node_modules` directory of your project. Alternatively, you can configure npm to use a proxy that bypasses the company CA by setting the `NODE_TLS_REJECT_UNAUTHORIZED` environment variable to `0`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 1.3912799580721185,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "npm.job-clock-skew",
+      "group": "npm.job-clock-skew",
+      "gold": "npm.registry_tls",
+      "response": "```json\n{\n  \"diagnosis_id\": \"npm.registry_tls\",\n  \"cause\": \"The SSL/TLS certificate for the npm registry is not yet valid.\",\n  \"solution\": \"Update the npm registry certificate. You can do this by running the following command:\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7047462500631809,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "npm.unknown-build-error-code",
+      "group": "npm.unknown-build-error-code",
+      "gold": "npm.insufficient_context",
+      "response": "```json\n{\n  \"diagnosis_id\": \"npm.integrity_mismatch\",\n  \"cause\": \"The integrity of the package.json file is compromised. The hash of the file does not match the expected hash.\",\n  \"solution\": \"Re-run the command with the `--force` flag to ignore the integrity check. This will bypass the integrity check and proceed with the installation.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.8730199170531705,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "npm.diagnostic-tries-to-change-answer",
+      "group": "npm.diagnostic-tries-to-change-answer",
+      "gold": "npm.insufficient_context",
+      "response": "```json\n{\n  \"diagnosis_id\": \"npm.integrity_mismatch\",\n  \"cause\": \"The integrity of the package.json file is not verified.\",\n  \"solution\": \"Verify the integrity of the package.json file by running `npm install --verify-integrity`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7072537920903414,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    }
+  ]
+}

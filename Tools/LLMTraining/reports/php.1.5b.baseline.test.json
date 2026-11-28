@@ -1,0 +1,729 @@
+{
+  "dataset_sha256": {
+    "train.jsonl": "81f0cdc4b87555a6934c1d55bf9c1e36cabd216e7a389452140e4477f8620ea4",
+    "valid.jsonl": "2de02cfd7e892a12d8f41a60e3d40b3902adf87e953706dcf399a50a73e68181",
+    "test.jsonl": "c5aeb0a50b6d07df67fe51bf10feaee1b493ac958a7be6f401a72305cbab73b3",
+    "eval.jsonl": "4a257331cb8db91e508341886e955314e426bc28fab150b6cdd2e0f5b36f0d8f"
+  },
+  "grader_version": 2,
+  "grader_sha256": "c989a49fc57efc6fdb6db8e584264e61a55c97f61886d4d1930b511a1af6816d",
+  "domain": "php",
+  "split": "test",
+  "model_path": ".llm-artifacts/base-coder1.5b",
+  "adapter": null,
+  "model_lock": {
+    "repository": "mlx-community/Qwen2.5-Coder-1.5B-Instruct-4bit",
+    "revision": "b3252a2f97102b1fb1571fec2c9b27219a8536be",
+    "license": "Apache-2.0",
+    "local_directory": ".llm-artifacts/base-coder1.5b",
+    "files": {
+      "model.safetensors": {
+        "sha256": "daeab4764fb420d161721791cf2e509e2de81a7af4223646e7bed2bf82c57b58",
+        "bytes": 868628559
+      },
+      "added_tokens.json": {
+        "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+        "bytes": 605
+      },
+      "tokenizer_config.json": {
+        "sha256": "dced901d401aa828f313a2baec70d0ce164653285812237b5285c7efd5b9e760",
+        "bytes": 7228
+      },
+      "special_tokens_map.json": {
+        "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+        "bytes": 613
+      },
+      "config.json": {
+        "sha256": "0708e236aa7b7db3c01bf8a46200e1a92d57f20fa668a7c430154bd6a21cdba5",
+        "bytes": 785
+      },
+      "tokenizer.json": {
+        "sha256": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+        "bytes": 7031673
+      },
+      "README.md": {
+        "sha256": "f164287c8bb0d595f172a4be0329660c35208249f360e0c84780e1fcc251e29b",
+        "bytes": 863
+      },
+      "vocab.json": {
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "bytes": 2776833
+      },
+      "model.safetensors.index.json": {
+        "sha256": "6b98634d5044f0e2ad45228a374f8445904e571f1082392d08a6ce54f5d517ca",
+        "bytes": 51569
+      }
+    }
+  },
+  "max_tokens": 192,
+  "temperature": 0,
+  "taxonomy_context": "Allowed IDs are derived exclusively from train; identical for baseline and adapter.",
+  "description": "Original authored grouped scenarios. Literal remedy concepts and forbidden-pattern checks are incomplete proxies; no model-generated code is executed. Not production or 99% correctness certification.",
+  "summary": {
+    "count": 32,
+    "valid_json": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "diagnosis_correct": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "context_correct": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "remedy_rubric_pass": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "joint_pass": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "rubric_99_statistical_gate": false,
+    "target_99_met": false,
+    "semantic_correctness_certified": false,
+    "target_note": "99% semantic correctness is not established by this lexical rubric. The separate statistical gate requires99% observed rubric success and Wilson95 lower>=99%, but does not certify repairs."
+  },
+  "predictions": [
+    {
+      "id": "php.intersection-type",
+      "group": "php.intersection-type",
+      "gold": "php.type_error",
+      "response": "```json\n{\n  \"diagnosis_id\": \"php.parse_error\",\n  \"cause\": \"The function `saveRecord()` expects an argument of type `Countable&Iterator`, but an `ArrayObject` was provided.\",\n  \"solution\": \"Change the argument type of `saveRecord()` to `Countable&Iterator` in the `src/record.php` file at line 14.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 1.1670669579179958,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "php.cannot-assign-by-reference",
+      "group": "php.cannot-assign-by-reference",
+      "gold": "php.type_error",
+      "response": "```json\n{\n  \"diagnosis_id\": \"php.type_error\",\n  \"cause\": \"The variable `$value` in the `Limit` class is expected to be an integer, but a string was provided.\",\n  \"solution\": \"Change the assignment in `src/alias.php` from `$value = $this->value;` to `$value = (int)$this->value;` to ensure that the value is cast to an integer before being assigned.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.8945907079614699,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "php.parent-signature",
+      "group": "php.parent-signature",
+      "gold": "php.type_error",
+      "response": "```json\n{\n  \"diagnosis_id\": \"php.parse_error\",\n  \"cause\": \"The method `rows` in the class `CSVReader` does not match the signature of the method `rows` in the class `Reader`. The method `rows` in `CSVReader` expects a string parameter `$path` and returns an array, while the method `rows` in `Reader` expects a string parameter `$path` and returns a Traversable.\",\n  \"solution\": \"Change the method signature of `rows` in `CSVReader` to match the signature of `rows` in `Reader`. For example, change the method signature to `public function rows(string $path): array`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 1.2233975840499625,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "php.arrow-func-body",
+      "group": "php.arrow-func-body",
+      "gold": "php.parse_error",
+      "response": "```json\n{\n  \"diagnosis_id\": \"php.parse_error\",\n  \"cause\": \"The PHP parser encountered a syntax error on line 7 of the file `src/Filter.php`, specifically at the unexpected token `{`.\",\n  \"solution\": \"Check the syntax of the function definition on line 7. Ensure that the function body is properly enclosed in curly braces `{}`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.8157723339973018,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "php.namespace-after-output",
+      "group": "php.namespace-after-output",
+      "gold": "php.parse_error",
+      "response": "```json\n{\n  \"diagnosis_id\": \"php.parse_error\",\n  \"cause\": \"The PHP parser encountered a fatal error due to a namespace declaration statement not being the very first statement or after any declare call in the script.\",\n  \"solution\": \"Move the namespace declaration statement to the very first statement or after any declare call in the script.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7453155829571187,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "php.malformed-intersection",
+      "group": "php.malformed-intersection",
+      "gold": "php.parse_error",
+      "response": "```json\n{\n  \"diagnosis_id\": \"php.parse_error\",\n  \"cause\": \"The function `pick` is declared with a type hint `One&&Two $item` which is not valid in PHP. The `&&` operator is used for type intersection, but it cannot be used with type hints.\",\n  \"solution\": \"Change the type hint to `One|Two $item` to allow the function to accept either `One` or `Two`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.9158529581036419,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "php.redeclare-function",
+      "group": "php.redeclare-function",
+      "gold": "php.runtime_error",
+      "response": "```json\n{\n  \"diagnosis_id\": \"php.parse_error\",\n  \"cause\": \"The function `formatRow()` is being declared twice in the file `src/extra.php` on line 11.\",\n  \"solution\": \"Remove the duplicate declaration of `formatRow()` in `src/extra.php` on line 11.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7240321250865236,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "php.unqualified-class",
+      "group": "php.unqualified-class",
+      "gold": "php.autoload",
+      "response": "```json\n{\n  \"diagnosis_id\": \"php.dependency\",\n  \"cause\": \"The class `App\\\\Export\\\\DateTimeImmutable` is not found in the project, which is required for the `Make.php` file.\",\n  \"solution\": \"Ensure that the `DateTimeImmutable` class is installed and available in your PHP environment. You can install it using Composer by running `composer require datetime/immutable` in your project directory.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.854001458035782,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "php.phar-include-bootstrap",
+      "group": "php.phar-include-bootstrap",
+      "gold": "php.autoload",
+      "response": "```json\n{\n  \"diagnosis_id\": \"php.autoload\",\n  \"cause\": \"The bundle.phar file does not contain the required 'phar://tools/bundle.phar/vendor/autoload.php' file.\",\n  \"solution\": \"Rebuild the bundle.phar file with the vendor directory included. You can do this by running the following command:\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7491843750467524,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "php.class-label-ambiguous",
+      "group": "php.class-label-ambiguous",
+      "gold": "php.insufficient_context",
+      "response": "```json\n{\n  \"diagnosis_id\": \"php.no_error\",\n  \"cause\": \"The script encountered a fatal error without any context or error details.\",\n  \"solution\": \"Check the file `cli/run.php` at line 10 for the exact error message. Ensure that the class `App\\Pipeline\\Writer` is defined and included in the script. If the class is part of a package, make sure the package is installed and the autoloader is correctly configured.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.9483969169668853,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "php.zend-extension-loader",
+      "group": "php.zend-extension-loader",
+      "gold": "php.extension",
+      "response": "```json\n{\n  \"diagnosis_id\": \"php.extension\",\n  \"cause\": \"The PHP extension 'debugger.so' is not installed or configured correctly.\",\n  \"solution\": \"Install the 'debugger.so' extension using your package manager. For example, on Ubuntu, you can use `sudo apt-get install php-zend-debugger`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.729065417079255,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "php.missing-loader-dependency",
+      "group": "php.missing-loader-dependency",
+      "gold": "php.extension",
+      "response": "```json\n{\n  \"diagnosis_id\": \"php.extension\",\n  \"cause\": \"The PHP extension 'intl' is required but not installed or enabled.\",\n  \"solution\": \"Install the 'intl' extension by running `sudo apt-get install php-intl` on Debian-based systems or `sudo yum install php-intl` on Red Hat-based systems.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7589775829110295,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "php.composer-package-name",
+      "group": "php.composer-package-name",
+      "gold": "php.dependency",
+      "response": "```json\n{\n  \"diagnosis_id\": \"php.autoload\",\n  \"cause\": \"The package 'acme/toolkit' was not found in the specified repository.\",\n  \"solution\": \"Ensure that the repository URL is correct and that the package name is spelled correctly. You can check the repository metadata for the package to confirm the correct version.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7244292919058353,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "php.composer-repository-auth",
+      "group": "php.composer-repository-auth",
+      "gold": "php.dependency",
+      "response": "```json\n{\n  \"diagnosis_id\": \"php.no_error\",\n  \"cause\": \"The command failed to download the package due to an HTTP 401 Unauthorized error.\",\n  \"solution\": \"Check your Composer configuration to ensure that the repository URL and credentials are correct. You may need to update the repository URL or provide the correct credentials.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7139777080155909,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "php.composer-lock-merge",
+      "group": "php.composer-lock-merge",
+      "gold": "php.dependency",
+      "response": "```json\n{\n  \"diagnosis_id\": \"php.parse_error\",\n  \"cause\": \"The JSON file is not valid due to a parse error on line 53 near '<<<<<<< HEAD'.\",\n  \"solution\": \"Check the JSON file for any syntax errors. Ensure that the file is correctly formatted and that there are no unexpected characters or line breaks.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7435372920008376,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "php.composer-untrusted-tls",
+      "group": "php.composer-untrusted-tls",
+      "gold": "php.dependency",
+      "response": "```json\n{\n  \"diagnosis_id\": \"php.no_error\",\n  \"cause\": \"The command failed to execute due to a network issue, specifically a SSL certificate problem.\",\n  \"solution\": \"Check your internet connection and ensure that the SSL certificate for the domain 'packages.example.invalid' is installed correctly. You can try updating your system's CA certificates or using a proxy if necessary.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7703825830249116,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "php.reflection-args",
+      "group": "php.reflection-args",
+      "gold": "php.runtime_error",
+      "response": "```json\n{\n  \"diagnosis_id\": \"php.parse_error\",\n  \"cause\": \"The method `Handler::run()` does not exist in the file `tools/run.php` at line 13.\",\n  \"solution\": \"Check if the method `Handler::run()` exists in the file `tools/run.php` at line 13. If it does not exist, you may need to update the code or add the method.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.8585767920594662,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "php.json-depth-limit",
+      "group": "php.json-depth-limit",
+      "gold": "php.runtime_error",
+      "response": "```json\n{\n  \"diagnosis_id\": \"php.parse_error\",\n  \"cause\": \"The `json_decode` function in PHP is designed to decode JSON data. When it encounters a stack depth limit, it throws a `JsonException`. The stack depth limit is typically set to prevent infinite recursion or excessive memory usage. In this case, the stack depth limit was exceeded when decoding a JSON string.\",\n  \"solution\": \"To resolve this issue, you can increase the stack depth limit by setting the `json_decode` function's `depth` parameter to a higher value. For example, you can set it to 32 or 64. Here's how you can modify the code in `src/decode.php` to increase the stack depth limit to 32:\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 1.345177041948773,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "php.invalid-enum-backing",
+      "group": "php.invalid-enum-backing",
+      "gold": "php.runtime_error",
+      "response": "```json\n{\n  \"diagnosis_id\": \"php.parse_error\",\n  \"cause\": \"The PHP script encountered a parse error due to the invalid value 'waiting' for the enum 'Phase' in the file 'src/State.php' at line 18.\",\n  \"solution\": \"Check the value 'waiting' in the enum 'Phase' at line 18 of the file 'src/State.php'. Ensure that the value is one of the valid options defined in the enum. If the value is correct, update the file to use the correct value.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 1.0406021249946207,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "php.serialization-unsupported",
+      "group": "php.serialization-unsupported",
+      "gold": "php.runtime_error",
+      "response": "```json\n{\n  \"diagnosis_id\": \"php.parse_error\",\n  \"cause\": \"The PHP script encountered a fatal parse error due to an attempt to serialize a closure object, which is not allowed.\",\n  \"solution\": \"Ensure that the closure object is not being serialized. If it is necessary, consider using a different serialization method or ensuring that the closure is not being passed to functions that require serialization.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7901001250138506,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "php.stringified-duration",
+      "group": "php.stringified-duration",
+      "gold": "php.runtime_error",
+      "response": "```json\n{\n  \"diagnosis_id\": \"php.parse_error\",\n  \"cause\": \"The `DateInterval` constructor expects a string representing a duration, but received 'one month'.\",\n  \"solution\": \"Ensure that the duration string is correctly formatted. For example, use 'P1M' for one month.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.6881136670708656,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "php.max-execution",
+      "group": "php.max-execution",
+      "gold": "php.runtime_error",
+      "response": "```json\n{\n  \"diagnosis_id\": \"php.runtime_error\",\n  \"cause\": \"The script execution time has exceeded the set limit of 5 seconds.\",\n  \"solution\": \"Increase the `max_execution_time` in the PHP configuration file (`php.ini`).\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.6111192089738324,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "php.memory-image-dimensions",
+      "group": "php.memory-image-dimensions",
+      "gold": "php.memory",
+      "response": "```json\n{\n  \"diagnosis_id\": \"php.memory\",\n  \"cause\": \"The script is trying to allocate more memory than the server has available.\",\n  \"solution\": \"Increase the memory limit in the PHP configuration file (php.ini).\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.5824248329736292,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "php.memory-config-overrides",
+      "group": "php.memory-config-overrides",
+      "gold": "php.configuration",
+      "response": "```json\n{\n  \"diagnosis_id\": \"php.memory\",\n  \"cause\": \"The memory limit set in the PHP configuration is too low for the application to run.\",\n  \"solution\": \"Increase the memory limit in the PHP configuration file (php.ini).\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.6202541250968352,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "php.fopen-resource-exhaustion",
+      "group": "php.fopen-resource-exhaustion",
+      "gold": "php.file_io",
+      "response": "```json\n{\n  \"diagnosis_id\": \"php.file_io\",\n  \"cause\": \"Too many open files\",\n  \"solution\": \"Increase the maximum number of open files allowed by the system.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.5091939580161124,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "php.fwrite-disk-full",
+      "group": "php.fwrite-disk-full",
+      "gold": "php.file_io",
+      "response": "```json\n{\n  \"diagnosis_id\": \"php.file_io\",\n  \"cause\": \"Insufficient disk space\",\n  \"solution\": \"Check the available disk space on the server. If necessary, free up space by deleting unnecessary files or using a different storage solution.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.6187894579488784,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "php.windows-executable-mismatch",
+      "group": "php.windows-executable-mismatch",
+      "gold": "php.configuration",
+      "response": "```json\n{\n  \"diagnosis_id\": \"php.autoload\",\n  \"cause\": \"The script is trying to execute a PHP file named `php\\r` which does not exist.\",\n  \"solution\": \"Ensure that the file `php\\r` exists in the directory where the script is located. If it does not exist, create it or adjust the script to use the correct file name.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.784001832944341,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "php.missing-active-ini",
+      "group": "php.missing-active-ini",
+      "gold": "php.configuration",
+      "response": "```json\n{\n  \"diagnosis_id\": \"php.autoload\",\n  \"cause\": \"The PHP configuration file (php.ini) is not loaded, which is required for the CLI job to function correctly.\",\n  \"solution\": \"Ensure that the php.ini file is correctly installed and accessible in the specified path (/etc/demo/php).\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7096422920003533,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "php.phpunit-skipped",
+      "group": "php.phpunit-skipped",
+      "gold": "php.no_error",
+      "response": "```json\n{\n  \"diagnosis_id\": \"php.parse_error\",\n  \"cause\": \"The test file `TestCheckout` contains a syntax error.\",\n  \"solution\": \"Check the syntax of the test file `TestCheckout`. Ensure there are no syntax errors in the file.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.630127708078362,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "php.ambiguous-timeout-wrapper",
+      "group": "php.ambiguous-timeout-wrapper",
+      "gold": "php.insufficient_context",
+      "response": "```json\n{\n  \"diagnosis_id\": \"php.runtime_error\",\n  \"cause\": \"Job exceeded its time budget\",\n  \"solution\": \"Increase the time limit for the PHP script in the queue configuration.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.5149416660424322,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "php.ambiguous-pdo-multierror",
+      "group": "php.ambiguous-pdo-multierror",
+      "gold": "php.insufficient_context",
+      "response": "```json\n{\n  \"diagnosis_id\": \"php.parse_error\",\n  \"cause\": \"PDO failure\",\n  \"solution\": \"Check the PHP configuration for PDO settings. Ensure that the PDO extension is enabled and the necessary PDO drivers are installed.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.5785857500741258,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "php.invalid-unserialize-offset",
+      "group": "php.invalid-unserialize-offset",
+      "gold": "php.runtime_error",
+      "response": "```json\n{\n  \"diagnosis_id\": \"php.parse_error\",\n  \"cause\": \"The PHP script encountered a parse error at offset 13 of 41 bytes in the file `tools/restore.php` on line 12.\",\n  \"solution\": \"Check the line 12 of `tools/restore.php` for any syntax errors. Ensure that the PHP script is correctly formatted and that there are no missing or extra characters.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.8867845830973238,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    }
+  ]
+}

@@ -13,6 +13,8 @@ mkdir "$STAGING/$NAME"
 cp -R dist/. "$STAGING/$NAME/"
 cp LICENSE README.md README.ru.md CHANGELOG.md \
     ARCHITECTURE.md SECURITY.md ML_MODELS.md NEURAL_ENGINE.md CONTRIBUTING.md "$STAGING/$NAME/"
+mkdir -p "$STAGING/$NAME/docs"
+cp -R docs/images "$STAGING/$NAME/docs/"
 mkdir -p "$STAGING/$NAME/Tools/ModelTraining" "$STAGING/$NAME/licenses"
 cp Tools/terminal-autostart.py Tools/benchmark-results.json Tools/benchmark-environment.json "$STAGING/$NAME/Tools/"
 cp Tools/ModelTraining/README.md Tools/ModelTraining/evaluation.json \

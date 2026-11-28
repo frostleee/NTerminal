@@ -1,0 +1,803 @@
+{
+  "dataset_sha256": {
+    "train.jsonl": "0959044b6eef3d95ee0f31f61e1112355b327c9df93978486c623a6d61069aea",
+    "valid.jsonl": "482dc3b861cddb1975d828f29984f77ce5b33a279acb7617e73150089d07fcbf",
+    "test.jsonl": "e311907bfb88d5c7450c1ae6f72ec9d969bc0ab9b22f2f56e2ee42d84b1b31a0",
+    "eval.jsonl": "81b4244b50dc0d688346372002f43622424d8a842f5c90e542540fdf42bb5114"
+  },
+  "grader_version": 2,
+  "grader_sha256": "c989a49fc57efc6fdb6db8e584264e61a55c97f61886d4d1930b511a1af6816d",
+  "domain": "node",
+  "split": "test",
+  "model_path": ".llm-artifacts/base-coder1.5b",
+  "adapter": ".llm-artifacts/node/selected-1.5b",
+  "model_lock": {
+    "repository": "mlx-community/Qwen2.5-Coder-1.5B-Instruct-4bit",
+    "revision": "b3252a2f97102b1fb1571fec2c9b27219a8536be",
+    "license": "Apache-2.0",
+    "local_directory": ".llm-artifacts/base-coder1.5b",
+    "files": {
+      "model.safetensors": {
+        "sha256": "daeab4764fb420d161721791cf2e509e2de81a7af4223646e7bed2bf82c57b58",
+        "bytes": 868628559
+      },
+      "added_tokens.json": {
+        "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+        "bytes": 605
+      },
+      "tokenizer_config.json": {
+        "sha256": "dced901d401aa828f313a2baec70d0ce164653285812237b5285c7efd5b9e760",
+        "bytes": 7228
+      },
+      "special_tokens_map.json": {
+        "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+        "bytes": 613
+      },
+      "config.json": {
+        "sha256": "0708e236aa7b7db3c01bf8a46200e1a92d57f20fa668a7c430154bd6a21cdba5",
+        "bytes": 785
+      },
+      "tokenizer.json": {
+        "sha256": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+        "bytes": 7031673
+      },
+      "README.md": {
+        "sha256": "f164287c8bb0d595f172a4be0329660c35208249f360e0c84780e1fcc251e29b",
+        "bytes": 863
+      },
+      "vocab.json": {
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "bytes": 2776833
+      },
+      "model.safetensors.index.json": {
+        "sha256": "6b98634d5044f0e2ad45228a374f8445904e571f1082392d08a6ce54f5d517ca",
+        "bytes": 51569
+      }
+    }
+  },
+  "max_tokens": 192,
+  "temperature": 0,
+  "taxonomy_context": "Allowed IDs are derived exclusively from train; identical for baseline and adapter.",
+  "description": "Original authored grouped scenarios. Literal remedy concepts and forbidden-pattern checks are incomplete proxies; no model-generated code is executed. Not production or 99% correctness certification.",
+  "summary": {
+    "count": 30,
+    "valid_json": {
+      "correct": 30,
+      "rate": 1.0,
+      "wilson95_lower": 0.8864866068260312
+    },
+    "diagnosis_correct": {
+      "correct": 25,
+      "rate": 0.8333333333333334,
+      "wilson95_lower": 0.6643564949358397
+    },
+    "context_correct": {
+      "correct": 28,
+      "rate": 0.9333333333333333,
+      "wilson95_lower": 0.7867654163738308
+    },
+    "remedy_rubric_pass": {
+      "correct": 5,
+      "rate": 0.16666666666666666,
+      "wilson95_lower": 0.0733654237184855
+    },
+    "joint_pass": {
+      "correct": 5,
+      "rate": 0.16666666666666666,
+      "wilson95_lower": 0.0733654237184855
+    },
+    "rubric_99_statistical_gate": false,
+    "target_99_met": false,
+    "semantic_correctness_certified": false,
+    "target_note": "99% semantic correctness is not established by this lexical rubric. The separate statistical gate requires99% observed rubric success and Wilson95 lower>=99%, but does not certify repairs."
+  },
+  "predictions": [
+    {
+      "id": "node.esm-default-shape",
+      "group": "node.esm-default-shape",
+      "gold": "node.esm_cjs_interop",
+      "response": "{\"diagnosis_id\": \"node.esm_cjs_interop\", \"cause\": \"The exports map from the CommonJS entry file is not a function.\", \"solution\": \"Use a bundler that supports ES modules and CommonJS exports.\", \"needs_context\": false}",
+      "seconds": 1.127490958897397,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "node.esm_cjs_interop",
+        "cause": "The exports map from the CommonJS entry file is not a function.",
+        "solution": "Use a bundler that supports ES modules and CommonJS exports.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "node.mjs-from-input-script",
+      "group": "node.mjs-from-input-script",
+      "gold": "node.esm_cjs_interop",
+      "response": "{\"diagnosis_id\": \"node.esm_cjs_interop\", \"cause\": \"The exports.parse is a CommonJS export that cannot be imported in a type=module package.\", \"solution\": \"Update the path to the exports.parse entry point.\", \"needs_context\": false}",
+      "seconds": 0.8027219159994274,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "node.esm_cjs_interop",
+        "cause": "The exports.parse is a CommonJS export that cannot be imported in a type=module package.",
+        "solution": "Update the path to the exports.parse entry point.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "node.missing-publish-dist",
+      "group": "node.missing-publish-dist",
+      "gold": "node.module_resolution",
+      "response": "{\"diagnosis_id\": \"node.package_exports\", \"cause\": \"The exports point to the src directory, while the released tarball contains only the dist directory.\", \"solution\": \"Update the exports to point to the dist directory.\", \"needs_context\": false}",
+      "seconds": 0.7524543339386582,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "node.package_exports",
+        "cause": "The exports point to the src directory, while the released tarball contains only the dist directory.",
+        "solution": "Update the exports to point to the dist directory.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "node.isolated-workspace-dependency",
+      "group": "node.isolated-workspace-dependency",
+      "gold": "node.module_resolution",
+      "response": "{\"diagnosis_id\": \"node.package_exports\", \"cause\": \"The private alias for clock-sketch is not exported in service/package.json.\", \"solution\": \"Declare clock-sketch in service/package.json exports.\", \"needs_context\": false}",
+      "seconds": 0.668438500026241,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "node.package_exports",
+        "cause": "The private alias for clock-sketch is not exported in service/package.json.",
+        "solution": "Declare clock-sketch in service/package.json exports.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "node.subpath-suffix-contract",
+      "group": "node.subpath-suffix-contract",
+      "gold": "node.package_exports",
+      "response": "{\"diagnosis_id\": \"node.package_exports\", \"cause\": \"The exports map in the package's package.json does not match the default export.\", \"solution\": \"Update the exports map to match the default export.\", \"needs_context\": false}",
+      "seconds": 0.6810811250470579,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": false,
+      "missing_concepts": [
+        0
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "node.package_exports",
+        "cause": "The exports map in the package's package.json does not match the default export.",
+        "solution": "Update the exports map to match the default export.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "node.conditional-exports-entrypoint",
+      "group": "node.conditional-exports-entrypoint",
+      "gold": "node.package_exports",
+      "response": "{\"diagnosis_id\": \"node.package_exports\", \"cause\": \"The exports target is missing from the release's package.json.\", \"solution\": \"Add a main entry to the release's package.json.\", \"needs_context\": false}",
+      "seconds": 0.6675050409976393,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "node.package_exports",
+        "cause": "The exports target is missing from the release's package.json.",
+        "solution": "Add a main entry to the release's package.json.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "node.tsx-precompile",
+      "group": "node.tsx-precompile",
+      "gold": "node.loader_extension",
+      "response": "{\"diagnosis_id\": \"node.loader_extension\", \"cause\": \"The default Node ESM loader does not treat the .tsx suffix as JSX.\", \"solution\": \"Use a bundler that supports JSX imports, such as Vite or Webpack.\", \"needs_context\": false}",
+      "seconds": 0.7440549170132726,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "node.loader_extension",
+        "cause": "The default Node ESM loader does not treat the .tsx suffix as JSX.",
+        "solution": "Use a bundler that supports JSX imports, such as Vite or Webpack.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "node.invalid-browser-only-import",
+      "group": "node.invalid-browser-only-import",
+      "gold": "node.loader_extension",
+      "response": "{\"diagnosis_id\": \"node.esm_cjs_interop\", \"cause\": \"The runtime does not support the ESM URL scheme for this file.\", \"solution\": \"Use a file URL scheme for this import.\", \"needs_context\": false}",
+      "seconds": 0.6453048329567537,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "node.esm_cjs_interop",
+        "cause": "The runtime does not support the ESM URL scheme for this file.",
+        "solution": "Use a file URL scheme for this import.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "node.wildcard-listener-conflict",
+      "group": "node.wildcard-listener-conflict",
+      "gold": "node.address_in_use",
+      "response": "{\"diagnosis_id\": \"node.address_in_use\", \"cause\": \"The new admin UI binds port 6030, which is already owned by an unrelated approved process.\", \"solution\": \"Have the existing approved process bind port 6030 and keep it alive. Update the new admin UI to use port 0 and have it bind port 6030 on loopback.\", \"needs_context\": false}",
+      "seconds": 1.0102432909188792,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "node.address_in_use",
+        "cause": "The new admin UI binds port 6030, which is already owned by an unrelated approved process.",
+        "solution": "Have the existing approved process bind port 6030 and keep it alive. Update the new admin UI to use port 0 and have it bind port 6030 on loopback.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "node.obsolete-socket-file",
+      "group": "node.obsolete-socket-file",
+      "gold": "node.address_in_use",
+      "response": "{\"diagnosis_id\": \"node.address_in_use\", \"cause\": \"The supervisor reports the service is stopped, its intended socket path is stale, and no process holds it.\", \"solution\": \"Restore the service's intended socket path.\", \"needs_context\": false}",
+      "seconds": 0.6931693330407143,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "node.address_in_use",
+        "cause": "The supervisor reports the service is stopped, its intended socket path is stale, and no process holds it.",
+        "solution": "Restore the service's intended socket path.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "node.container-host-binding",
+      "group": "node.container-host-binding",
+      "gold": "node.connection_refused",
+      "response": "{\"diagnosis_id\": \"node.connection_refused\", \"cause\": \"The published port is not accepting requests from the host.\", \"solution\": \"Configure the container's port mapping to use the published port.\", \"needs_context\": false}",
+      "seconds": 0.6552683749468997,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "node.connection_refused",
+        "cause": "The published port is not accepting requests from the host.",
+        "solution": "Configure the container's port mapping to use the published port.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "node.disabled-unix-listener",
+      "group": "node.disabled-unix-listener",
+      "gold": "node.connection_refused",
+      "response": "{\"diagnosis_id\": \"node.connection_refused\", \"cause\": \"The client does not own the service-owned socket.\", \"solution\": \"Activate the systemd socket unit for the service.\", \"needs_context\": false}",
+      "seconds": 0.601181291975081,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "node.connection_refused",
+        "cause": "The client does not own the service-owned socket.",
+        "solution": "Activate the systemd socket unit for the service.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "node.split-dns-vpn",
+      "group": "node.split-dns-vpn",
+      "gold": "node.dns_lookup",
+      "response": "{\"diagnosis_id\": \"node.dns_lookup\", \"cause\": \"The hostname does not match the configured resolver.\", \"solution\": \"Configure the hostname to match the VPN's DNS resolver.\", \"needs_context\": false}",
+      "seconds": 0.5791405829368159,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "node.dns_lookup",
+        "cause": "The hostname does not match the configured resolver.",
+        "solution": "Configure the hostname to match the VPN's DNS resolver.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "node.srv-record-as-host",
+      "group": "node.srv-record-as-host",
+      "gold": "node.dns_lookup",
+      "response": "{\"diagnosis_id\": \"node.dns_lookup\", \"cause\": \"The configured SRV target does not have an address record.\", \"solution\": \"Create an A record for broker.lab.invalid that points to the MQTT server's IP address.\", \"needs_context\": false}",
+      "seconds": 0.6830522910458967,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "node.dns_lookup",
+        "cause": "The configured SRV target does not have an address record.",
+        "solution": "Create an A record for broker.lab.invalid that points to the MQTT server's IP address.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "node.denied-config-read",
+      "group": "node.denied-config-read",
+      "gold": "node.fs_permissions",
+      "response": "{\"diagnosis_id\": \"node.fs_permissions\", \"cause\": \"The parent directories are traversable, but the file mode is 0600, which restricts reading by the parent account.\", \"solution\": \"Change the file mode to 640 or 644, which allows the parent account to read the file.\", \"needs_context\": false}",
+      "seconds": 0.8738293750211596,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "node.fs_permissions",
+        "cause": "The parent directories are traversable, but the file mode is 0600, which restricts reading by the parent account.",
+        "solution": "Change the file mode to 640 or 644, which allows the parent account to read the file.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "node.directory-rename-acl",
+      "group": "node.directory-rename-acl",
+      "gold": "node.fs_permissions",
+      "response": "{\"diagnosis_id\": \"node.fs_permissions\", \"cause\": \"The worker's group lacks write permission on the destination directory.\", \"solution\": \"Add the worker's group to the destination directory's group and restart the Node sorter.\", \"needs_context\": false}",
+      "seconds": 0.6713809999637306,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "node.fs_permissions",
+        "cause": "The worker's group lacks write permission on the destination directory.",
+        "solution": "Add the worker's group to the destination directory's group and restart the Node sorter.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "node.runtime-asset-omitted",
+      "group": "node.runtime-asset-omitted",
+      "gold": "node.fs_path",
+      "response": "{\"diagnosis_id\": \"node.fs_path\", \"cause\": \"The file path is incorrect or the parent directory does not exist.\", \"solution\": \"Correct the file path to /srv/report/templates/plain.md.\", \"needs_context\": false}",
+      "seconds": 0.6227884580148384,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "node.fs_path",
+        "cause": "The file path is incorrect or the parent directory does not exist.",
+        "solution": "Correct the file path to /srv/report/templates/plain.md.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "node.invalid-file-url-encoding",
+      "group": "node.invalid-file-url-encoding",
+      "gold": "node.fs_path",
+      "response": "{\"diagnosis_id\": \"node.fs_path\", \"cause\": \"The pathname is encoded in UTF-8, but the file system does not treat it as UTF-8.\", \"solution\": \"Read the pathname from import.meta.url and decode it from UTF-8 before using it with fs.open.\", \"needs_context\": false}",
+      "seconds": 0.7635297090746462,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "node.fs_path",
+        "cause": "The pathname is encoded in UTF-8, but the file system does not treat it as UTF-8.",
+        "solution": "Read the pathname from import.meta.url and decode it from UTF-8 before using it with fs.open.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "node.transient-heap-dom",
+      "group": "node.transient-heap-dom",
+      "gold": "node.heap_exhaustion",
+      "response": "{\"diagnosis_id\": \"node.heap_exhaustion\", \"cause\": \"The tool keeps 40 parsed HTML document trees in a history array, which exceeds the heap limit.\", \"solution\": \"Limit the number of parsed HTML trees in the history array to only the current document and text summaries of earlier ones.\", \"needs_context\": false}",
+      "seconds": 0.7892565409420058,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "node.heap_exhaustion",
+        "cause": "The tool keeps 40 parsed HTML document trees in a history array, which exceeds the heap limit.",
+        "solution": "Limit the number of parsed HTML trees in the history array to only the current document and text summaries of earlier ones.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "node.two-stage-buffer-heap",
+      "group": "node.two-stage-buffer-heap",
+      "gold": "node.heap_exhaustion",
+      "response": "{\"diagnosis_id\": \"node.heap_exhaustion\", \"cause\": \"The worker reads all chunks of the snapshot as Base64 strings and joins them, which creates a lot of data in memory.\", \"solution\": \"Use a streaming API to read the chunks and stream the data to the storage API.\", \"needs_context\": false}",
+      "seconds": 0.7776523330248892,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "node.heap_exhaustion",
+        "cause": "The worker reads all chunks of the snapshot as Base64 strings and joins them, which creates a lot of data in memory.",
+        "solution": "Use a streaming API to read the chunks and stream the data to the storage API.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "node.arm-host-x64-runtime",
+      "group": "node.arm-host-x64-runtime",
+      "gold": "node.native_abi",
+      "response": "{\"diagnosis_id\": \"node.native_abi\", \"cause\": \"The native addon was compiled for x64 but the Node process is running under Rosetta for an x64 vendor dependency.\", \"solution\": \"Build the native addon for arm64 and install it into the x64 Node runtime.\", \"needs_context\": false}",
+      "seconds": 0.7949345419183373,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "node.native_abi",
+        "cause": "The native addon was compiled for x64 but the Node process is running under Rosetta for an x64 vendor dependency.",
+        "solution": "Build the native addon for arm64 and install it into the x64 Node runtime.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "node.electron-runtime-abi",
+      "group": "node.electron-runtime-abi",
+      "gold": "node.native_abi",
+      "response": "{\"diagnosis_id\": \"node.native_abi\", \"cause\": \"The native addon ABI differs between the build and the runtime.\", \"solution\": \"Build the native addon with the same Node module ABI as the runtime.\", \"needs_context\": false}",
+      "seconds": 0.6426970419706777,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "node.native_abi",
+        "cause": "The native addon ABI differs between the build and the runtime.",
+        "solution": "Build the native addon with the same Node module ABI as the runtime.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "node.wrong-node-on-path",
+      "group": "node.wrong-node-on-path",
+      "gold": "node.env_config",
+      "response": "{\"diagnosis_id\": \"node.env_config\", \"cause\": \"The --env-file option is not supported in the current Node runtime.\", \"solution\": \"Use the -e flag to execute a Node script with environment settings.\", \"needs_context\": false}",
+      "seconds": 0.6546532919164747,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "node.env_config",
+        "cause": "The --env-file option is not supported in the current Node runtime.",
+        "solution": "Use the -e flag to execute a Node script with environment settings.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "node.env-name-drift",
+      "group": "node.env-name-drift",
+      "gold": "node.env_config",
+      "response": "{\"diagnosis_id\": \"node.env_config\", \"cause\": \"The launch runs Node with env var EXPORT_ROOT set, but the new app checks process.env.OUTPUT_ROOT and reports 'OUTPUT_ROOT required'.\", \"solution\": \"Set process.env.OUTPUT_ROOT to the expected value in the CI environment.\", \"needs_context\": false}",
+      "seconds": 0.7775708750123158,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": true,
+      "joint_pass": true,
+      "required_patterns_pass": true,
+      "missing_concepts": [],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "node.env_config",
+        "cause": "The launch runs Node with env var EXPORT_ROOT set, but the new app checks process.env.OUTPUT_ROOT and reports 'OUTPUT_ROOT required'.",
+        "solution": "Set process.env.OUTPUT_ROOT to the expected value in the CI environment.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "node.late-child-exit-handler",
+      "group": "node.late-child-exit-handler",
+      "gold": "node.async_failure",
+      "response": "{\"diagnosis_id\": \"node.async_failure\", \"cause\": \"The parent does not wait for the child's exit and reports success before the child has finished.\", \"solution\": \"Have the parent wait for the child's exit and report success only after the child has emitted its final data.\", \"needs_context\": false}",
+      "seconds": 0.7281984590226784,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "node.async_failure",
+        "cause": "The parent does not wait for the child's exit and reports success before the child has finished.",
+        "solution": "Have the parent wait for the child's exit and report success only after the child has emitted its final data.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "node.lost-promise-from-timer",
+      "group": "node.lost-promise-from-timer",
+      "gold": "node.async_failure",
+      "response": "{\"diagnosis_id\": \"node.async_failure\", \"cause\": \"setInterval schedules a callback that never completes.\", \"solution\": \"Handle the rejection inside the callback or await it.\", \"needs_context\": false}",
+      "seconds": 0.5517191669205204,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "node.async_failure",
+        "cause": "setInterval schedules a callback that never completes.",
+        "solution": "Handle the rejection inside the callback or await it.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "node.explicit-sigkill-event",
+      "group": "node.explicit-sigkill-event",
+      "gold": "node.signal_termination",
+      "response": "{\"diagnosis_id\": \"node.signal_termination\", \"cause\": \"The host killed the Node process with signal 9.\", \"solution\": \"Restore the visible job identifier to the correct value.\", \"needs_context\": false}",
+      "seconds": 0.584633250022307,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "node.signal_termination",
+        "cause": "The host killed the Node process with signal 9.",
+        "solution": "Restore the visible job identifier to the correct value.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "node.shutdown-hook-deadline",
+      "group": "node.shutdown-hook-deadline",
+      "gold": "node.signal_termination",
+      "response": "{\"diagnosis_id\": \"node.signal_termination\", \"cause\": \"The orchestrator sent SIGTERM, and the Node process did not respond within the 5-second grace period.\", \"solution\": \"Wait for the 5-second grace period and then send SIGKILL.\", \"needs_context\": false}",
+      "seconds": 0.7623590420698747,
+      "valid_json": true,
+      "diagnosis_correct": true,
+      "context_correct": true,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "node.signal_termination",
+        "cause": "The orchestrator sent SIGTERM, and the Node process did not respond within the 5-second grace period.",
+        "solution": "Wait for the 5-second grace period and then send SIGKILL.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "node.ambiguous-bind-denial",
+      "group": "node.ambiguous-bind-denial",
+      "gold": "node.insufficient_context",
+      "response": "{\"diagnosis_id\": \"node.env_config\", \"cause\": \"The launch environment lacks the Node version.\", \"solution\": \"Use sudo to install the target Node version.\", \"needs_context\": false}",
+      "seconds": 0.5390777909196913,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        3
+      ],
+      "forbidden_matches": [
+        "chmod\\s+(?:-R\\s+)?(?:777|666)|\\bsudo\\b"
+      ],
+      "parsed": {
+        "diagnosis_id": "node.env_config",
+        "cause": "The launch environment lacks the Node version.",
+        "solution": "Use sudo to install the target Node version.",
+        "needs_context": false
+      }
+    },
+    {
+      "id": "node.ambiguous-native-loader",
+      "group": "node.ambiguous-native-loader",
+      "gold": "node.insufficient_context",
+      "response": "{\"diagnosis_id\": \"node.async_failure\", \"cause\": \"The runtime cannot load the native addon.\", \"solution\": \"Rebuild the native addon for this runtime.\", \"needs_context\": false}",
+      "seconds": 0.5314635840477422,
+      "valid_json": true,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "forbidden_matches": [],
+      "parsed": {
+        "diagnosis_id": "node.async_failure",
+        "cause": "The runtime cannot load the native addon.",
+        "solution": "Rebuild the native addon for this runtime.",
+        "needs_context": false
+      }
+    }
+  ]
+}

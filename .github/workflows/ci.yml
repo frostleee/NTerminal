@@ -34,6 +34,10 @@ jobs:
         run: python3 Tools/test_terminal_autostart.py
       - name: Dataset split and leakage checks
         run: python3 Tools/ModelTraining/test_dataset_audit.py
+      - name: Experimental LLM dataset and evaluator checks
+        run: |
+          python3 Tools/LLMTraining/audit.py php go bash sh npm node javascript
+          python3 Tools/LLMTraining/test_evaluation.py
       - name: Release packaging
         run: bash Tools/build-cli.sh release
       - name: Portable CLI smoke test

@@ -1,0 +1,669 @@
+{
+  "dataset_sha256": {
+    "train.jsonl": "64bfc906cec80aee8ac2701001d7c6ad94d4406ab1d8848b62f8e324f333dda7",
+    "valid.jsonl": "2291eb1fa7cdf56b0c24a9714c75cc7d8d090194f86ef793d98217d0c76e6712",
+    "test.jsonl": "4cf658781b6a61b1d893224db0cb2f409d685506493f155926141bd5a569c277",
+    "eval.jsonl": "3424396f60b30d44709ace76b6dc499b1cca98f6757613e4d49f9eae721385f1"
+  },
+  "grader_version": 2,
+  "grader_sha256": "c989a49fc57efc6fdb6db8e584264e61a55c97f61886d4d1930b511a1af6816d",
+  "domain": "bash",
+  "split": "test",
+  "model_path": ".llm-artifacts/base-coder1.5b",
+  "adapter": null,
+  "model_lock": {
+    "repository": "mlx-community/Qwen2.5-Coder-1.5B-Instruct-4bit",
+    "revision": "b3252a2f97102b1fb1571fec2c9b27219a8536be",
+    "license": "Apache-2.0",
+    "local_directory": ".llm-artifacts/base-coder1.5b",
+    "files": {
+      "model.safetensors": {
+        "sha256": "daeab4764fb420d161721791cf2e509e2de81a7af4223646e7bed2bf82c57b58",
+        "bytes": 868628559
+      },
+      "added_tokens.json": {
+        "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+        "bytes": 605
+      },
+      "tokenizer_config.json": {
+        "sha256": "dced901d401aa828f313a2baec70d0ce164653285812237b5285c7efd5b9e760",
+        "bytes": 7228
+      },
+      "special_tokens_map.json": {
+        "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+        "bytes": 613
+      },
+      "config.json": {
+        "sha256": "0708e236aa7b7db3c01bf8a46200e1a92d57f20fa668a7c430154bd6a21cdba5",
+        "bytes": 785
+      },
+      "tokenizer.json": {
+        "sha256": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+        "bytes": 7031673
+      },
+      "README.md": {
+        "sha256": "f164287c8bb0d595f172a4be0329660c35208249f360e0c84780e1fcc251e29b",
+        "bytes": 863
+      },
+      "vocab.json": {
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "bytes": 2776833
+      },
+      "model.safetensors.index.json": {
+        "sha256": "6b98634d5044f0e2ad45228a374f8445904e571f1082392d08a6ce54f5d517ca",
+        "bytes": 51569
+      }
+    }
+  },
+  "max_tokens": 192,
+  "temperature": 0,
+  "taxonomy_context": "Allowed IDs are derived exclusively from train; identical for baseline and adapter.",
+  "description": "Original authored grouped scenarios. Literal remedy concepts and forbidden-pattern checks are incomplete proxies; no model-generated code is executed. Not production or 99% correctness certification.",
+  "summary": {
+    "count": 30,
+    "valid_json": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "diagnosis_correct": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "context_correct": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "remedy_rubric_pass": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "joint_pass": {
+      "correct": 0,
+      "rate": 0.0,
+      "wilson95_lower": 0.0
+    },
+    "rubric_99_statistical_gate": false,
+    "target_99_met": false,
+    "semantic_correctness_certified": false,
+    "target_note": "99% semantic correctness is not established by this lexical rubric. The separate statistical gate requires99% observed rubric success and Wilson95 lower>=99%, but does not certify repairs."
+  },
+  "predictions": [
+    {
+      "id": "bash/missing-test-bracket",
+      "group": "bash/missing-test-bracket",
+      "gold": "bash.syntax-structure",
+      "response": "```json\n{\n  \"diagnosis_id\": \"bash.syntax-structure\",\n  \"cause\": \"The syntax of the conditional expression is incorrect. The `[[` and `then` keywords are used for conditional expressions, but the `printf yes; fi` part is not correctly formatted.\",\n  \"solution\": \"Correct the syntax of the conditional expression. The correct syntax should be `if [[ -n \"$TARGET\"; then printf yes; fi`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.9776190409902483,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "bash/unfinished-command-substitution",
+      "group": "bash/unfinished-command-substitution",
+      "gold": "bash.syntax-structure",
+      "response": "```json\n{\n  \"diagnosis_id\": \"bash.quotation\",\n  \"cause\": \"The command contains an unmatched closing parenthesis `)' in the line `total=$(count_rows \"$input\")'.\",\n  \"solution\": \"Add a closing parenthesis `)' to the end of the line.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7437867500120774,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "bash/glob-from-argument",
+      "group": "bash/glob-from-argument",
+      "gold": "bash.quoting",
+      "response": "```json\n{\n  \"diagnosis_id\": \"bash.quoting\",\n  \"cause\": \"The script attempts to read a file named part[1].txt, but it uses an unquoted $1, which can lead to unexpected behavior due to shell expansion.\",\n  \"solution\": \"Modify the script to use a quoted $1. For example, change `bundle.sh 'part[1].txt'` to `bundle.sh '$1'`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 1.0107322910334915,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "bash/dynamic-argument-boundaries",
+      "group": "bash/dynamic-argument-boundaries",
+      "gold": "bash.quoting",
+      "response": "```json\n{\n  \"diagnosis_id\": \"bash.quoting\",\n  \"cause\": \"The command `bash build.sh 'two words' '*'` contains an unquoted asterisk (`*`), which is not allowed in shell commands. The asterisk is used for pattern matching in shell scripts, and it should be escaped with a backslash (`\\`) to be treated as a literal character.\",\n  \"solution\": \"Escape the asterisk with a backslash (`\\`) in the command. The corrected command should be `bash build.sh 'two words' '*\\\\'`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 1.272089916979894,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "bash/default-unset-only",
+      "group": "bash/default-unset-only",
+      "gold": "bash.missing-input",
+      "response": "```json\n{\n  \"diagnosis_id\": \"bash.expansion\",\n  \"cause\": \"The script attempts to use an empty variable ${OUT_DIR-build} without a default value.\",\n  \"solution\": \"Set the OUT_DIR variable to a non-empty value before running the script. For example, OUT_DIR=/path/to/output.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.8071174580836669,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "bash/shell-versus-child-env",
+      "group": "bash/shell-versus-child-env",
+      "gold": "bash.missing-input",
+      "response": "```json\n{\n  \"diagnosis_id\": \"bash.expansion\",\n  \"cause\": \"The variable `PROFILE` is unbound in the child shell due to the lack of `export` keyword.\",\n  \"solution\": \"Add `export` before assigning the value to `PROFILE` in the parent shell.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7632274579955265,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "bash/numeric-operand-invalid",
+      "group": "bash/numeric-operand-invalid",
+      "gold": "bash.test-operand",
+      "response": "```json\n{\n  \"diagnosis_id\": \"bash.syntax-structure\",\n  \"cause\": \"The guard condition `3.5 -ge $var` is using `-ge` on a decimal value, which is not allowed in Bash. The `-ge` operator requires an integer expression.\",\n  \"solution\": \"Change the condition to use `-ge` with an integer expression. For example, `3 -ge $var` will work.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.9920842499705032,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "bash/regex-quoted-rhs",
+      "group": "bash/regex-quoted-rhs",
+      "gold": "bash.test-operand",
+      "response": "```json\n{\n  \"diagnosis_id\": \"bash.syntax-structure\",\n  \"cause\": \"The condition `[[ $id =~ '^[0-9]+$' ]]` is used to check if the variable `id` is a digit. However, the value of `id` is 120, which is not a digit. The regular expression `^[0-9]+$` expects only digits, and 120 contains a non-digit character ('0').\",\n  \"solution\": \"To fix this issue, you need to ensure that the value of `id` is a digit before using the regular expression. You can do this by adding a check to verify that `id` is a digit before using the regular expression. For example:\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 1.536352040944621,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "bash/arithmetic-status-zero",
+      "group": "bash/arithmetic-status-zero",
+      "gold": "bash.arithmetic",
+      "response": "```json\n{\n  \"diagnosis_id\": \"bash.exit-status\",\n  \"cause\": \"The script attempted to execute a command that resulted in an exit status of 1, which is typically used to indicate an error.\",\n  \"solution\": \"Check the contents of `increment.sh` to ensure that the command `((i++)); i was 0` is valid and does not cause an error. If the command is intended to increment the variable `i`, ensure that `i` is properly initialized before the command is executed.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 1.160804208018817,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "bash/explicit-base-digit",
+      "group": "bash/explicit-base-digit",
+      "gold": "bash.arithmetic",
+      "response": "```json\n{\n  \"diagnosis_id\": \"bash.arithmetic\",\n  \"cause\": \"The command attempts to use a value that is too great for the base 2#102, which is not supported in Bash.\",\n  \"solution\": \"Change the value to a number that is within the valid range for the base 2#102.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.8871607079636306,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "bash/glob-failglob",
+      "group": "bash/glob-failglob",
+      "gold": "bash.expansion",
+      "response": "```json\n{\n  \"diagnosis_id\": \"bash.expansion\",\n  \"cause\": \"The script attempts to expand the glob pattern `artifacts/*.tar` but finds no matching files in the current directory.\",\n  \"solution\": \"Ensure that the directory `artifacts` contains at least one `.tar` file.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.8087751660495996,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "bash/negative-offset-separator",
+      "group": "bash/negative-offset-separator",
+      "gold": "bash.expansion",
+      "response": "```json\n{\n  \"diagnosis_id\": \"bash.expansion\",\n  \"cause\": \"The expression ${name:-2} is trying to expand the variable name, but the variable name is not set. The default value 2 is being used instead.\",\n  \"solution\": \"Set the variable name to a non-empty value before using it in the expression. For example, `name='report.log'; cut.sh`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.8880823750514537,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "bash/globstar-unsupported",
+      "group": "bash/globstar-unsupported",
+      "gold": "bash.version",
+      "response": "```json\n{\n  \"diagnosis_id\": \"bash.interpreter\",\n  \"cause\": \"The `shopt` command is not recognized as a shell option in Bash 3.2.\",\n  \"solution\": \"Update the shell to a version that supports the `shopt` command, such as Bash 4.2 or later.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.8309167079860345,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "bash/inherit-errexit-unsupported",
+      "group": "bash/inherit-errexit-unsupported",
+      "gold": "bash.version",
+      "response": "```json\n{\n  \"diagnosis_id\": \"bash.expansion\",\n  \"cause\": \"The `shopt` command is used to set shell options. The `inherit_errexit` option is not recognized in Bash 4.3.\",\n  \"solution\": \"You can either remove the `shopt inherit_errexit` line or update your Bash version to a newer one that supports this option.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.8386381659656763,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "bash/current-dir-not-in-path",
+      "group": "bash/current-dir-not-in-path",
+      "gold": "bash.lookup",
+      "response": "```json\n{\n  \"diagnosis_id\": \"bash.missing-input\",\n  \"cause\": \"The command 'exporter' is not found in the current directory or in the PATH environment variable.\",\n  \"solution\": \"Ensure that the 'exporter' command is present in the current directory or add the directory containing 'exporter' to the PATH environment variable.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7879791659070179,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "bash/stale-command-hash",
+      "group": "bash/stale-command-hash",
+      "gold": "bash.lookup",
+      "response": "```json\n{\n  \"diagnosis_id\": \"bash.file-path\",\n  \"cause\": \"The file path '/opt/old/bin/tool' does not exist.\",\n  \"solution\": \"Ensure that the file '/opt/old/bin/tool' exists and is accessible.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.6811808340717107,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1,
+        2
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "bash/noexec-mount",
+      "group": "bash/noexec-mount",
+      "gold": "bash.permissions",
+      "response": "```json\n{\n  \"diagnosis_id\": \"bash.permissions\",\n  \"cause\": \"The file `./checker` is executable but the mount is marked noexec.\",\n  \"solution\": \"To allow execution of the file, you need to unmount the filesystem with the noexec option. You can do this by running `sudo mount -o remount,rw /`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.813369125011377,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "bash/umask-stripped-write",
+      "group": "bash/umask-stripped-write",
+      "gold": "bash.permissions",
+      "response": "```json\n{\n  \"diagnosis_id\": \"bash.permissions\",\n  \"cause\": \"The file `/tmp/demo/out` has permissions set to 0600, which means only the owner can read and write to it. The service account that created the file does not have the necessary permissions to access it.\",\n  \"solution\": \"Change the permissions of the file to 644, which allows the service account to read and write to it. You can do this using the `chmod` command. For example, `chmod 644 /tmp/demo/out`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 1.1180064589716494,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "bash/close-descriptor-too-early",
+      "group": "bash/close-descriptor-too-early",
+      "gold": "bash.redirection",
+      "response": "```json\n{\n  \"diagnosis_id\": \"bash.redirection\",\n  \"cause\": \"The command `exec 4>&-` is used to close the file descriptor 4, but the file descriptor 4 is not open. This can happen if the file descriptor 4 was not properly opened or if the file descriptor 4 was closed before the command was executed.\",\n  \"solution\": \"Ensure that the file descriptor 4 is properly opened before the command `exec 4>&-` is executed. You can use the `ls -l` command to check if the file descriptor 4 is open. If it is not open, you can use the `open` command to open the file descriptor 4. For example, `open 4 > /dev/null 2>&1` will open the file descriptor 4 and discard any output.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 1.536990875029005,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "bash/redirection-directory",
+      "group": "bash/redirection-directory",
+      "gold": "bash.redirection",
+      "response": "```json\n{\n  \"diagnosis_id\": \"bash.redirection\",\n  \"cause\": \"The output redirection is using a directory path instead of a file path.\",\n  \"solution\": \"Change the output redirection to use a file path instead of a directory path.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.6275908750249073,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "bash/basename-case",
+      "group": "bash/basename-case",
+      "gold": "bash.file-path",
+      "response": "```json\n{\n  \"diagnosis_id\": \"bash.file-path\",\n  \"cause\": \"The script is trying to execute a file named `Settings.yml` but it cannot find it in the current directory.\",\n  \"solution\": \"Ensure that the file `Settings.yml` is located in the same directory as the script or provide the full path to the file.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7774997919332236,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "bash/missing-cdpath-assumption",
+      "group": "bash/missing-cdpath-assumption",
+      "gold": "bash.file-path",
+      "response": "```json\n{\n  \"diagnosis_id\": \"bash.lookup\",\n  \"cause\": \"The interactive shell could not find the directory 'workspace' through the CDPATH environment variable.\",\n  \"solution\": \"Ensure that the directory 'workspace' exists in the CDPATH environment variable. You can add it by running the following command:\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7257840419188142,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "bash/braces-pipeline-subshell",
+      "group": "bash/braces-pipeline-subshell",
+      "gold": "bash.process-scope",
+      "response": "```json\n{\n  \"diagnosis_id\": \"bash.quoting\",\n  \"cause\": \"The brace group `{ read -r item; count=1; }` is not properly quoted, which can lead to unexpected behavior in Bash pipelines.\",\n  \"solution\": \"Add quotes around the brace group to ensure it is treated as a single unit.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7596546669956297,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "bash/local-name-shadow",
+      "group": "bash/local-name-shadow",
+      "gold": "bash.process-scope",
+      "response": "```json\n{\n  \"diagnosis_id\": \"bash.quoting\",\n  \"cause\": \"The helper function `helper` uses single quotes around the variable `result` in the `return` statement, which prevents the shell from expanding the variable. The shell interprets the single quotes as literal characters, not as variable references.\",\n  \"solution\": \"Change the single quotes to double quotes around the variable `result` in the `return` statement. For example, change `return 'outer result stayed old'` to `return \\\"outer result stayed old\\\"`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 1.058859792072326,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "bash/conditional-errexit",
+      "group": "bash/conditional-errexit",
+      "gold": "bash.exit-status",
+      "response": "```json\n{\n  \"diagnosis_id\": \"bash.quoting\",\n  \"cause\": \"The command `run.sh` contains a string that is not properly quoted. This can lead to unexpected behavior, especially when the string is used in a conditional statement.\",\n  \"solution\": \"Add quotes around the string `a fixture shows false inside helper did not stop it` in the command `run.sh`. For example, change it to `\\\"a fixture shows false inside helper did not stop it\\\"`.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.9951630829600617,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "bash/test-false",
+      "group": "bash/test-false",
+      "gold": "bash.exit-status",
+      "response": "```json\n{\n  \"diagnosis_id\": \"bash.exit-status\",\n  \"cause\": \"The script exited with a status of 1, indicating an error.\",\n  \"solution\": \"Check the script for syntax errors or missing commands. Ensure that the cache variable is properly defined and accessible.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.6517453340347856,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "bash/sh-config-bash",
+      "group": "bash/sh-config-bash",
+      "gold": "bash.interpreter",
+      "response": "```json\n{\n  \"diagnosis_id\": \"bash.syntax-structure\",\n  \"cause\": \"The syntax of the if statement is incorrect. The 'end' keyword is missing after the 'end' keyword in the if block.\",\n  \"solution\": \"Add the 'end' keyword after the 'end' keyword in the if block.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.7678393330425024,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "bash/cant-executable-format",
+      "group": "bash/cant-executable-format",
+      "gold": "bash.interpreter",
+      "response": "```json\n{\n  \"diagnosis_id\": \"bash.version\",\n  \"cause\": \"The binary file is compiled for a different architecture than the one the system is running on.\",\n  \"solution\": \"Rebuild the binary for the target architecture (macOS arm64).\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.6971281250007451,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "bash/abrupt-kill",
+      "group": "bash/abrupt-kill",
+      "gold": "bash.insufficient_context",
+      "response": "```json\n{\n  \"diagnosis_id\": \"bash.exit-status\",\n  \"cause\": \"The background process exited with status 137, which typically indicates that the process was terminated by the system due to resource exhaustion or a signal.\",\n  \"solution\": \"Check if the background process is running and if it is consuming excessive resources. If the process is not needed, you can use the `kill` command to terminate it. For example, `kill <PID>`, where `<PID>` is the process ID of the background process.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 1.0496967500075698,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    },
+    {
+      "id": "bash/contradictory-output",
+      "group": "bash/contradictory-output",
+      "gold": "bash.insufficient_context",
+      "response": "```json\n{\n  \"diagnosis_id\": \"bash.missing-input\",\n  \"cause\": \"The command `bash transit.sh` did not provide any output or diagnostic information.\",\n  \"solution\": \"Check the script `transit.sh` for any syntax errors or missing input. Ensure that the script is correctly formatted and that all necessary files are present.\",\n  \"needs_context\": true\n}\n```",
+      "seconds": 0.74617966695223,
+      "valid_json": false,
+      "diagnosis_correct": false,
+      "context_correct": false,
+      "remedy_rubric_pass": false,
+      "joint_pass": false,
+      "required_patterns_pass": true,
+      "missing_concepts": [
+        0,
+        1
+      ],
+      "forbidden_matches": [],
+      "parsed": null
+    }
+  ]
+}
